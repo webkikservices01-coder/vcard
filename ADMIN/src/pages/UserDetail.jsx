@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Infinity as InfinityIcon, ArrowLeft, Ban, CheckCircle2, ExternalLink, Gift, Layers, RotateCcw, Trash2, UserX, CalendarPlus, Repeat, XCircle, Pencil, LogIn, LogOut, Mail, MailCheck, Send, FlaskConical } from 'lucide-react';
+import { Infinity as InfinityIcon, ArrowLeft, Ban, CheckCircle2, ExternalLink, Gift, Layers, RotateCcw, Trash2, UserX, CalendarPlus, Repeat, XCircle, Pencil, LogIn, LogOut, Mail, MailCheck, Send, FlaskConical, Receipt, Plus } from 'lucide-react';
 import { api } from '../lib/api';
 import { useApi } from '../lib/hooks';
 import { useAuth } from '../lib/auth';
@@ -77,6 +77,13 @@ export default function UserDetail() {
     setForm((f) => ({ ...f, tier, period, planId: plan?._id || '', days: String(days) }));
   };
   const chip = (on) => `rounded-xl border px-3 py-2 text-sm font-semibold transition ${on ? 'border-brand-500 bg-brand-50 text-brand-700 ring-2 ring-brand-500/20' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+  // "Record payment": line items (before GST) + 18% GST must match the amount received.
+  const setItem = (i, key, value) => setForm((f) => ({ ...f, items: f.items.map((it, n) => (n === i ? { ...it, [key]: value } : it)) }));
+  const recordItems = (form.items || []).filter((it) => it.name.trim() && Number(it.amount) > 0).map((it) => ({ name: it.name.trim(), amount: Number(it.amount) }));
+  const recordBase = recordItems.reduce((t, it) => t + it.amount, 0);
+  const recordGst = Math.round(recordBase * 18) / 100;
+  const recordMatches = Math.abs(recordBase + recordGst - Number(form.amountPaid || 0)) <= 1;
+  const recordOk = recordItems.length > 0 && recordItems.length === (form.items || []).length && recordMatches;
   const planPicker = (
     <>
       <Field label="Plan">
@@ -230,6 +237,7 @@ export default function UserDetail() {
             can('users.plan') && (
               <div className="flex flex-wrap gap-1">
                 <Button size="sm" onClick={() => open('grant', { type: 'free' })}><Gift className="h-3.5 w-3.5" /> Grant</Button>
+                <Button size="sm" variant="secondary" onClick={() => open('record', { items: [{ name: '', amount: '' }], addTime: !user.planActive })}><Receipt className="h-3.5 w-3.5" /> Record payment</Button>
                 {user.planActive && <Button size="sm" variant="secondary" onClick={() => open('extend')}><CalendarPlus className="h-3.5 w-3.5" /> Extend</Button>}
                 <Button size="sm" variant="secondary" onClick={() => open('change')}><Repeat className="h-3.5 w-3.5" /> Change</Button>
                 {user.planActive && <Button size="sm" variant="secondary" onClick={() => open('revoke')}><XCircle className="h-3.5 w-3.5" /> Revoke</Button>}
@@ -413,6 +421,64 @@ export default function UserDetail() {
             <option value="complimentary">Complimentary</option>
           </Select>
         </Field>
+      </ActionDialog>
+      <ActionDialog
+        open={dialog === 'record'}
+        onClose={close}
+        title="Record a payment"
+        description="For money received outside the site (e.g. a Cashfree link made in the Cashfree dashboard, or a bank transfer). Starts the plan and makes the GST invoice, which goes to them by email and WhatsApp."
+        confirmLabel="Record payment"
+        canSubmit={!!form.planId && !!form.period && recordOk}
+        onSubmit={run('/record-payment', {
+          planId: form.planId,
+          days: form.days ? Number(form.days) : undefined,
+          items: recordItems,
+          amountPaid: Number(form.amountPaid),
+          paymentRef: (form.paymentRef || '').trim(),
+          addTime: !!form.addTime,
+        })}
+      >
+        {planPicker}
+        <Field label="What they paid for" hint="Amounts before GST. 18% GST is added on top.">
+          <div className="space-y-2">
+            {(form.items || []).map((it, i) => (
+              <div key={i} className="flex gap-2">
+                <Input className="min-w-0 flex-1" placeholder={i === 0 ? 'e.g. Aicardly yearly fee' : 'e.g. NFC card'} value={it.name} onChange={(e) => setItem(i, 'name', e.target.value)} />
+                <Input className="shrink-0" style={{ width: 112 }} type="number" min="1" placeholder="₹" value={it.amount} onChange={(e) => setItem(i, 'amount', e.target.value)} />
+                {form.items.length > 1 && (
+                  <Button size="sm" variant="secondary" aria-label="Remove line" onClick={() => setForm((f) => ({ ...f, items: f.items.filter((_, n) => n !== i) }))}>
+                    <XCircle className="h-3.5 w-3.5" />
+                  </Button>
+                )}
+              </div>
+            ))}
+            {(form.items || []).length < 6 && (
+              <Button size="sm" variant="secondary" onClick={() => setForm((f) => ({ ...f, items: [...(f.items || []), { name: '', amount: '' }] }))}>
+                <Plus className="h-3.5 w-3.5" /> Add line
+              </Button>
+            )}
+          </div>
+        </Field>
+        <p className="rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">
+          Items {money(recordBase)} + GST 18% {money(recordGst)} = <b>{money(recordBase + recordGst)}</b>
+        </p>
+        <Field label="Amount received (₹, with GST)" error={form.amountPaid && !recordMatches ? `Should be ${money(recordBase + recordGst)}` : undefined}>
+          <Input type="number" min="1" value={form.amountPaid || ''} onChange={setField('amountPaid')} placeholder={String(recordBase + recordGst || '')} />
+        </Field>
+        <Field label="Payment reference" hint="Cashfree payment / link ID or UTR, so it can be matched later.">
+          <Input value={form.paymentRef || ''} onChange={setField('paymentRef')} placeholder="e.g. CF payment ID" />
+        </Field>
+        <label className="flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700">
+          <input type="checkbox" className="mt-1" checked={!!form.addTime} onChange={setField('addTime')} />
+          <span>
+            Add the plan time from this payment
+            <span className="block text-xs text-slate-500">
+              {user.planActive
+                ? `Their plan already runs until ${dateOnly(user.planExpiry)}. Leave this off if that time was given for this same payment, so it is only invoiced.`
+                : 'Starts the plan chosen above.'}
+            </span>
+          </span>
+        </label>
       </ActionDialog>
       <ActionDialog open={dialog === 'extend'} onClose={close} title="Extend plan" confirmLabel="Extend" canSubmit={!!form.period && Number(form.days) > 0} onSubmit={run('/plan/extend', { days: Number(form.days) })}>
         <Field label="Add" hint={`Currently until ${dateOnly(user.planExpiry)}`}>

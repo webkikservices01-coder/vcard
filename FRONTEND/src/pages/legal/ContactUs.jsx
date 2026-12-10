@@ -5,6 +5,7 @@ import MeshBackground from '../../components/ui/MeshBackground';
 import GlassCard from '../../components/ui/GlassCard';
 import Button from '../../components/ui/Button';
 import PublicNav from '../../components/PublicNav';
+import PageFaqs from '../../components/PageFaqs';
 import PublicFooter from '../../components/PublicFooter';
 import { COMPANY } from '../../components/PublicFooter';
 import axios from 'axios';
@@ -81,10 +82,10 @@ ${form.message}`;
             Contact
           </span>
           <h1 className="mt-4 text-4xl sm:text-5xl font-bold tracking-tight text-balance" style={{ color: 'var(--surface-text)' }}>
-            Let's talk
+            Contact Aicardly Support
           </h1>
           <p className="mt-3 text-lg" style={{ color: 'var(--surface-text-2)' }}>
-            Questions about plans, billing, or the AI features? We usually reply within a business day.
+            Questions about plans, your card or your account? We are happy to help. We usually reply within a business day.
           </p>
         </div>
 
@@ -209,6 +210,7 @@ ${form.message}`;
         </div>
       </section>
 
+      <PageFaqs path="/contact-us" />
       <PublicFooter />
     </div>
   );

@@ -9,7 +9,7 @@ import { COMPANY } from './PublicFooter';
 const links = [
   { label: 'Features', to: '/features' },
   { label: 'Pricing', to: '/pricing' },
-  { label: 'Metal NFC Card', to: '/metal-nfc-card' },
+  { label: 'AI Digital Card', to: '/ai-digital-card' },
   { label: 'About', to: '/about-us' },
   { label: 'FAQs', to: '/faqs' },
 ];

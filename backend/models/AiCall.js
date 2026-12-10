@@ -7,6 +7,11 @@ const AiCallSchema = new mongoose.Schema({
   userId:     { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, // card owner
   mode:       { type: String, enum: ['voice', 'video'], required: true },
   model:      { type: String, default: '' },
+  // 'openai' = OpenAI Realtime over WebRTC; 'llm' = the browser listens and speaks, and each turn
+  // goes through POST /:username/turn to the text AI (NVIDIA / Claude, utils/llm.js).
+  engine:     { type: String, default: 'openai' },
+  instructions: { type: String, default: '', select: false }, // 'llm' calls: the AI's rules for this call
+  calendlyAuto: { type: Boolean, default: false },
   maxSeconds: { type: Number, required: true },
   seconds:    { type: Number, default: null }, // set when the call ends
   endedAt:    { type: Date, default: null },

@@ -29,8 +29,9 @@ app.use((req, res, next) => {
         return next();
     }
     express.json({
-        // A scanned visiting card arrives as a photo (data URL); everything else stays small.
-        limit: req.path.startsWith('/api/ai/scan-card') ? '6mb' : '100kb',
+        // A scanned visiting card, and the photo + cover from /ai-digital-card, arrive as data URLs
+        // (Vercel caps a request at 4.5 MB); everything else stays small.
+        limit: req.path.startsWith('/api/ai/scan-card') ? '6mb' : req.path.startsWith('/api/buy') ? '4mb' : '100kb',
         verify: (req, res, buf) => { req.rawBody = buf.toString('utf8'); },
     })(req, res, next);
 });
@@ -103,6 +104,7 @@ app.use('/api/stats',           require('./routes/stats'));
 app.use('/api/settings',        require('./routes/settings'));
 app.use('/api/transactions',    require('./routes/transactions'));
 app.use('/api/upgrade',         require('./routes/upgrade'));
+app.use('/api/buy',             require('./routes/buy'));
 app.use('/api/ai',              require('./routes/ai'));
 app.use('/api/ai-call',         require('./routes/aiCall'));
 app.use('/api/geo',             require('./routes/geo'));
@@ -125,6 +127,7 @@ app.use((req, res) => res.status(404).json({ msg: 'Not found' }));
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
     logEvent(req, 'http.exception', err.message, { level: 'error', meta: { stack: String(err.stack || '').split(/\r?\n/).slice(0, 4).join(' | ') } });
+    if (err.type === 'entity.too.large') return res.status(413).json({ msg: 'Your photo is too large. Please pick a smaller image and try again.' });
     res.status(err.status || 500).json({ msg: 'Something went wrong. Please try again.' });
 });
 

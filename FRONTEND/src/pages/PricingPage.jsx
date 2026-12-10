@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Check, X as XIcon, ArrowRight } from 'lucide-react';
 import MeshBackground from '../components/ui/MeshBackground';
 import PublicNav from '../components/PublicNav';
+import PageFaqs from '../components/PageFaqs';
 import PublicFooter from '../components/PublicFooter';
 import { plans, featureSections, withGst, inr, yearlySaving, FREE_TRIAL } from '../data/plans.jsx';
 
@@ -19,10 +20,10 @@ export default function PricingPage() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff6b9d]">Pricing</p>
           <h1 className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight" style={{ color: 'var(--surface-text)' }}>
-            Simple plans for every professional
+            Digital Business Card Pricing: Simple Plans That Grow With You
           </h1>
           <p className="mx-auto mt-3 max-w-2xl" style={{ color: 'var(--surface-text-2)' }}>
-            Try it free for 24 hours, then pick the plan that fits. Prices in INR.
+            Start free for 24 hours. No credit card. Prices are per month, GST extra.
           </p>
           <div className="mt-8 inline-flex rounded-full p-1" style={{ background: 'var(--surface-2)' }}>
             {['monthly', 'yearly'].map((b) => (
@@ -139,10 +140,11 @@ export default function PricingPage() {
         </section>
 
         <p className="mt-8 text-center text-sm" style={{ color: 'var(--surface-text-2)' }}>
-          Questions about plans or metal NFC cards? <Link to="/contact-us" className="font-semibold text-[#E70C65] hover:underline">Contact us</Link> or read the{' '}
+          Questions about plans? <Link to="/contact-us" className="font-semibold text-[#E70C65] hover:underline">Contact us</Link> or read the{' '}
           <Link to="/faqs" className="font-semibold text-[#E70C65] hover:underline">FAQs</Link>.
         </p>
       </main>
+      <PageFaqs path="/pricing" />
       <PublicFooter />
     </div>
   );

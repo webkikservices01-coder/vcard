@@ -6,6 +6,7 @@ import {
   Image as ImageIcon, Loader2, Trash2, X 
 } from 'lucide-react';
 import axios from 'axios';
+import { getWithRetry } from '../../utils/getWithRetry';
 import toast from 'react-hot-toast';
 import ActionPopup from '../../components/ActionPopup';
 import VoiceFillAssistant from '../../components/VoiceFillAssistant';
@@ -16,6 +17,7 @@ import LiveCardPreview from '../../components/LiveCardPreview';
 import ScanCard from '../../components/ScanCard';
 import { useTheme } from '../../context/ThemeContext';
 import { useUsernameCheck, toUsername } from '../../utils/username';
+import PageSkeleton from '../../components/PageSkeleton';
 
 const MAX_BIO_WORDS = 50;
 
@@ -53,6 +55,7 @@ const VcardProfile = () => {
     slug: '',
     title: '',
     subTitle: '',
+    company: '',
     description: ''
   });
 
@@ -77,12 +80,15 @@ const VcardProfile = () => {
   const loaded = useRef(false);
   const lastSaved = useRef('');
   const [autoState, setAutoState] = useState('idle'); // idle | saving | saved | error
+  // First load: the form waits for the saved card (an empty form looked like a broken page).
+  const [loadState, setLoadState] = useState('loading'); // loading | ready | error
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const fetchProfileData = async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/vcard/me`, {
+        const res = await getWithRetry(`${import.meta.env.VITE_API_URL}/api/vcard/me`, {
           headers: { 'x-auth-token': token }
         });
 
@@ -94,6 +100,7 @@ const VcardProfile = () => {
             slug: res.data.username || '',
             title: res.data.personalInfo?.name || '',
             subTitle: res.data.personalInfo?.designation || '',
+            company: res.data.personalInfo?.company || '',
             description: res.data.personalInfo?.bio || ''
           });
 
@@ -102,25 +109,30 @@ const VcardProfile = () => {
             customTheme: res.data.customTheme || null
           });
         }
+        return true;
       } catch (error) {
         console.error("Error fetching data", error);
+        // 404 = no card yet: a new user starts with the empty form.
+        return error.response?.status === 404;
       }
     };
-    fetchProfileData().then(() => {
-      loaded.current = true;
+    fetchProfileData().then((ok) => {
+      // Autosave only after the real data is in, so a failed load can't save an empty form over it.
+      if (ok) loaded.current = true;
+      setLoadState(ok ? 'ready' : 'error');
     });
 
     // Our own autosave also announces a change (for the live preview); don't reload over typing.
     const onChanged = (e) => e?.detail?.from !== 'profile' && fetchProfileData();
     window.addEventListener('vcard:data-changed', onChanged);
     return () => window.removeEventListener('vcard:data-changed', onChanged);
-  }, []);
+  }, [reloadKey]);
 
   // Autosave: name, designation and bio save by themselves a moment after typing stops.
   // (Username and pictures still save with "Save & Deploy", since they need a check / upload.)
   useEffect(() => {
     if (!loaded.current) return undefined;
-    const body = { title: formData.title, designation: formData.subTitle, bio: formData.description };
+    const body = { title: formData.title, designation: formData.subTitle, company: formData.company, bio: formData.description };
     const sig = JSON.stringify(body);
     if (!lastSaved.current) {
       lastSaved.current = sig; // first values from the server: nothing to save
@@ -139,7 +151,7 @@ const VcardProfile = () => {
       }
     }, 1200);
     return () => clearTimeout(t);
-  }, [formData.title, formData.subTitle, formData.description]);
+  }, [formData.title, formData.subTitle, formData.company, formData.description]);
 
   const getImageUrl = (url) => {
     if (!url || url.trim() === '') return null;
@@ -228,6 +240,7 @@ const VcardProfile = () => {
     data.append('username', formData.slug.replace(/-+$/, ''));
     data.append('title', formData.title);
     data.append('designation', formData.subTitle);
+    data.append('company', formData.company || '');
     data.append('bio', formData.description);
 
     data.append('profilePic', formData.profileImage && !formData.profileImage.startsWith('blob:') ? formData.profileImage : '');
@@ -307,6 +320,19 @@ const VcardProfile = () => {
   const hasBg = Boolean(formData.bannerImage && formData.bannerImage.trim() !== '');
 
   const bioWordCount = countWords(formData.description);
+
+  if (loadState === 'loading') return <PageSkeleton />;
+  if (loadState === 'error') {
+    return (
+      <div className="mx-auto max-w-md rounded-2xl p-8 text-center" style={{ background: 'var(--surface-2)', color: 'var(--surface-text)' }}>
+        <p className="font-semibold">Couldn&apos;t load your profile</p>
+        <p className="mt-1 text-sm" style={{ color: 'var(--surface-text-2)' }}>Please check your internet and try again.</p>
+        <button type="button" onClick={() => { setLoadState('loading'); setReloadKey((k) => k + 1); }} className="mt-4 rounded-full bg-[#E70C65] px-5 py-2 text-sm font-semibold text-white">
+          Try again
+        </button>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -547,7 +573,7 @@ const VcardProfile = () => {
 
                   <div>
                     <label className={`block text-xs sm:text-sm font-bold mb-2 ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
-                      Designation & Company <span className="text-[#E70C65]">*</span>
+                      Designation <span className="text-[#E70C65]">*</span>
                     </label>
                     <input
                       type="text" 
@@ -559,6 +585,22 @@ const VcardProfile = () => {
                       required
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label htmlFor="profile-company" className={`block text-xs sm:text-sm font-bold mb-2 ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                    Company / Organisation
+                  </label>
+                  <input
+                    id="profile-company"
+                    type="text"
+                    name="company"
+                    value={formData.company}
+                    onChange={handleChange}
+                    maxLength={120}
+                    className="cyber-input w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm outline-none font-medium"
+                    placeholder="e.g. Webkik Services (shown after your designation)"
+                  />
                 </div>
 
                 <div>

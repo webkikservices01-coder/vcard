@@ -36,7 +36,7 @@ export const plans = [
     badge: null,
     accent: '#111827',
     features: {
-      vCards: 1, aiChats: '10 / month', themes: 1, metalNfcCard: false, qrCode: true, vcfDownload: true, linkTapTracking: true,
+      vCards: 1, aiChats: '10 / month', themes: 1, qrCode: true, vcfDownload: true, linkTapTracking: true,
       leadCaptureForm: true, whatsappButton: true, seoIndexing: true, darkLightMode: true, hideBranding: false,
       aiChatWidget: true, aiVoiceCall: false, aiVideoCall: false, aiPersonaConfig: false, animatedAvatar: false, linkedinSync: false, aiLeadScoring: false,
       aiVoiceAgent: false, whatsappBot: false, voiceNoteTranscription: false, imageRecognition: false,
@@ -56,7 +56,7 @@ export const plans = [
     badge: '★ Most Popular',
     accent: '#6366f1',
     features: {
-      vCards: 3, aiChats: '25 / month', themes: 3, metalNfcCard: false, qrCode: true, vcfDownload: true, linkTapTracking: true,
+      vCards: 3, aiChats: '25 / month', themes: 3, qrCode: true, vcfDownload: true, linkTapTracking: true,
       leadCaptureForm: true, whatsappButton: true, seoIndexing: true, darkLightMode: true, hideBranding: true,
       aiChatWidget: true, aiVoiceCall: true, aiVideoCall: false, aiPersonaConfig: true, animatedAvatar: true, linkedinSync: true, aiLeadScoring: true,
       aiVoiceAgent: false, whatsappBot: false, voiceNoteTranscription: false, imageRecognition: false,
@@ -67,9 +67,9 @@ export const plans = [
   {
     id: 'ai-agent-pro',
     name: 'AI AGENT PRO',
-    tagline: '7 cards + metal NFC card, unlimited AI, voice + video calls',
+    tagline: '7 cards, unlimited AI, voice + video calls',
     bestFor: 'For growing teams that want AI to answer and book every lead',
-    highlights: ['7 digital cards', 'Premium metal NFC card included', 'All 10 card themes', 'Unlimited AI chats (renews monthly)', 'Live AI voice + AI video calls', 'AI books meetings & sends WhatsApp details', 'WhatsApp Business bot & AI lead scoring', '24/7 dedicated support'],
+    highlights: ['7 digital cards', 'All 10 card themes', 'Unlimited AI chats (renews monthly)', 'Live AI voice + AI video calls', 'AI books meetings & sends WhatsApp details', 'WhatsApp Business bot & AI lead scoring', '24/7 dedicated support'],
     // Keep in sync with BACKEND/constants/plans.js (the server charges from there).
     price: { monthly: 1999, yearly: 9999 },
     icon: <Phone className="w-5 h-5" />,
@@ -77,7 +77,7 @@ export const plans = [
     badge: '🤖 AI Powered',
     accent: '#8b5cf6',
     features: {
-      vCards: 7, aiChats: 'Unlimited', themes: 10, metalNfcCard: true, qrCode: true, vcfDownload: true, linkTapTracking: true,
+      vCards: 7, aiChats: 'Unlimited', themes: 10, qrCode: true, vcfDownload: true, linkTapTracking: true,
       leadCaptureForm: true, whatsappButton: true, seoIndexing: true, darkLightMode: true, hideBranding: true,
       aiChatWidget: true, aiVoiceCall: true, aiVideoCall: true, aiPersonaConfig: true, animatedAvatar: true, linkedinSync: true, aiLeadScoring: true,
       aiVoiceAgent: true, whatsappBot: true, voiceNoteTranscription: true, imageRecognition: true,
@@ -93,7 +93,6 @@ export const featureSections = [
     features: [
       { key: 'vCards', label: 'Digital cards', type: 'count' },
       { key: 'themes', label: 'Card Themes', type: 'count' },
-      { key: 'metalNfcCard', label: 'Premium Metal NFC Card', type: 'bool' },
       { key: 'qrCode', label: 'QR Code', type: 'bool' },
       { key: 'vcfDownload', label: 'Add to Phonebook (.vcf)', type: 'bool' },
       { key: 'linkTapTracking', label: 'Link Tap Analytics', type: 'bool' },

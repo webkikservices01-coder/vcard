@@ -13745,7 +13745,7 @@ var init_webcard_shared = __esmMin((() => {
 }));
 //#endregion
 //#region src/utils/media.js
-var CLOUDINARY_RE, optimizeImage, coverImageUrl, avatarUrl, tileImageUrl, getImageUrl, getYoutubeId, isDirectVideo, siteShot;
+var CLOUDINARY_RE, optimizeImage, coverImageUrl, avatarUrl, tileImageUrl, cloudinarySrcSet, COVER_WIDTHS, COVER_SIZES, getImageUrl, getYoutubeId, isDirectVideo, siteShot;
 var init_media = __esmMin((() => {
 	CLOUDINARY_RE = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(v\d+\/)/;
 	optimizeImage = (url) => CLOUDINARY_RE.test(url) ? url.replace(CLOUDINARY_RE, "$1f_auto,q_auto,c_limit,w_1200/$2") : url;
@@ -13761,6 +13761,13 @@ var init_media = __esmMin((() => {
 		const url = getImageUrl(imgPath);
 		return url ? url.replace("/image/upload/f_auto,q_auto,c_limit,w_1200/", "/image/upload/f_auto,q_auto,c_limit,w_720/") : url;
 	};
+	cloudinarySrcSet = (url, widths) => url && /\/image\/upload\/(?:[^/]+\/)*?[^/]*c_limit,w_\d+/.test(url) ? widths.map((w) => `${url.replace(/c_limit,w_\d+/, `c_limit,w_${w}`)} ${w}w`).join(", ") : "";
+	COVER_WIDTHS = [
+		480,
+		800,
+		1200
+	];
+	COVER_SIZES = "(max-width: 480px) 100vw, 480px";
 	getImageUrl = (imgPath) => {
 		if (!imgPath) return null;
 		if (imgPath.startsWith("http")) return optimizeImage(imgPath);
@@ -13929,10 +13936,12 @@ function buildCard(payload = {}, { origin = globalThis.__wcWin.location.origin, 
 	const testimonials = (payload.testimonials || []).map((t) => ({
 		q: t.review || "",
 		n: t.name || "",
-		c: "",
+		c: t.role || "",
 		i: initialsOf(t.name || ""),
 		photo: avatarUrl(t.photo),
-		rating: t.rating || 5
+		rating: t.rating || 5,
+		kind: t.kind === "story" ? "story" : "review",
+		h: t.headline || ""
 	}));
 	const slug = card.username || "";
 	return {
@@ -13946,6 +13955,7 @@ function buildCard(payload = {}, { origin = globalThis.__wcWin.location.origin, 
 		company,
 		roleLine: [role, company].filter(Boolean).join(" · "),
 		bio,
+		heroBio: card.themeOptions?.heroBio !== false,
 		location,
 		phone,
 		email,
@@ -15829,6 +15839,12 @@ function CoverFit({ src, alt = "", style }) {
 	};
 	const whole = fit !== "fill";
 	const inset = fit === "tall" ? "8% 6%" : 0;
+	const srcSet = cloudinarySrcSet(src, COVER_WIDTHS) || void 0;
+	const pick = {
+		srcSet,
+		sizes: srcSet ? COVER_SIZES : void 0,
+		fetchPriority: "high"
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("div", {
 		ref,
 		"aria-hidden": alt ? void 0 : true,
@@ -15840,6 +15856,7 @@ function CoverFit({ src, alt = "", style }) {
 		},
 		children: [whole && /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("img", {
 			src,
+			...pick,
 			alt: "",
 			"aria-hidden": "true",
 			style: {
@@ -15852,6 +15869,7 @@ function CoverFit({ src, alt = "", style }) {
 			}
 		}), /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("img", {
 			src,
+			...pick,
 			alt,
 			onLoad,
 			style: {
@@ -16419,7 +16437,7 @@ function ProductCatalog({ items }) {
 			padding: "28px 16px 0",
 			scrollMarginTop: "16px"
 		},
-		children: [/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("h3", {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("h2", {
 			id: "wc-products-heading",
 			style: {
 				margin: "0 0 12px",
@@ -16574,70 +16592,107 @@ function TestimonialSlides({ items, pad = 16 }) {
 				background: tint(5),
 				minWidth: 0
 			},
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("div", {
-					"aria-label": `${t.rating || 5} out of 5 stars`,
+			children: [t.kind === "story" ? /* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)(import_jsx_runtime$7.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", {
 					style: {
-						display: "flex",
-						gap: "2px",
-						color: "#F5B400",
-						fontSize: "15px",
-						letterSpacing: "1px"
+						fontSize: "11px",
+						fontWeight: 800,
+						letterSpacing: ".08em",
+						textTransform: "uppercase",
+						opacity: .6
 					},
-					children: ["★★★★★".slice(0, Math.max(1, Math.min(5, t.rating || 5))), /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", {
-						style: { opacity: .25 },
-						children: "★★★★★".slice(0, 5 - Math.max(1, Math.min(5, t.rating || 5)))
-					})]
+					children: "Client story"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("blockquote", {
+				t.h ? /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("p", {
+					style: {
+						margin: 0,
+						fontSize: "16px",
+						fontWeight: 700,
+						lineHeight: 1.35
+					},
+					children: t.h
+				}) : null,
+				/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("p", {
 					style: {
 						margin: 0,
 						flex: 1,
 						fontSize: "14px",
 						lineHeight: 1.6,
-						opacity: .88,
+						opacity: .85,
 						display: "-webkit-box",
-						WebkitLineClamp: 7,
+						WebkitLineClamp: 6,
 						WebkitBoxOrient: "vertical",
 						overflow: "hidden"
 					},
-					children: [
-						"“",
-						t.q,
-						"”"
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("figcaption", {
+					children: t.q
+				})
+			] }) : /* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)(import_jsx_runtime$7.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("div", {
+				"aria-label": `${t.rating || 5} out of 5 stars`,
+				style: {
+					display: "flex",
+					gap: "2px",
+					color: "#F5B400",
+					fontSize: "15px",
+					letterSpacing: "1px"
+				},
+				children: ["★★★★★".slice(0, Math.max(1, Math.min(5, t.rating || 5))), /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", {
+					style: { opacity: .25 },
+					children: "★★★★★".slice(0, 5 - Math.max(1, Math.min(5, t.rating || 5)))
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("blockquote", {
+				style: {
+					margin: 0,
+					flex: 1,
+					fontSize: "14px",
+					lineHeight: 1.6,
+					opacity: .88,
+					display: "-webkit-box",
+					WebkitLineClamp: 7,
+					WebkitBoxOrient: "vertical",
+					overflow: "hidden"
+				},
+				children: [
+					"“",
+					t.q,
+					"”"
+				]
+			})] }), /* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("figcaption", {
+				style: {
+					display: "flex",
+					alignItems: "center",
+					gap: "10px",
+					minWidth: 0
+				},
+				children: [/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", {
+					style: {
+						width: "36px",
+						height: "36px",
+						borderRadius: "50%",
+						flexShrink: 0,
+						overflow: "hidden",
+						display: "grid",
+						placeItems: "center",
+						fontSize: "13px",
+						fontWeight: 800,
+						background: tint(14)
+					},
+					children: t.photo ? /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("img", {
+						src: t.photo,
+						alt: "",
+						loading: "lazy",
+						style: {
+							width: "100%",
+							height: "100%",
+							objectFit: "cover"
+						}
+					}) : t.i || "★"
+				}), /* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("span", {
 					style: {
 						display: "flex",
-						alignItems: "center",
-						gap: "10px",
+						flexDirection: "column",
 						minWidth: 0
 					},
 					children: [/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", {
-						style: {
-							width: "36px",
-							height: "36px",
-							borderRadius: "50%",
-							flexShrink: 0,
-							overflow: "hidden",
-							display: "grid",
-							placeItems: "center",
-							fontSize: "13px",
-							fontWeight: 800,
-							background: tint(14)
-						},
-						children: t.photo ? /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("img", {
-							src: t.photo,
-							alt: "",
-							loading: "lazy",
-							style: {
-								width: "100%",
-								height: "100%",
-								objectFit: "cover"
-							}
-						}) : t.i || "★"
-					}), /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", {
 						style: {
 							fontSize: "14px",
 							fontWeight: 700,
@@ -16646,9 +16701,18 @@ function TestimonialSlides({ items, pad = 16 }) {
 							whiteSpace: "nowrap"
 						},
 						children: t.n || "Client"
-					})]
-				})
-			]
+					}), t.c ? /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", {
+						style: {
+							fontSize: "12px",
+							opacity: .65,
+							overflow: "hidden",
+							textOverflow: "ellipsis",
+							whiteSpace: "nowrap"
+						},
+						children: t.c
+					}) : null]
+				})]
+			})]
 		}, i))
 	});
 }
@@ -16777,10 +16841,11 @@ function SwipeRow({ style, children, label = "Projects", itemLabel = "Project" }
 		]
 	}), pos.n > 1 && /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("div", {
 		className: "wc-swipe-dots",
-		role: "tablist",
+		role: pos.n <= 10 ? "tablist" : void 0,
 		"aria-label": label,
 		children: pos.n <= 10 ? Array.from({ length: pos.n }, (_, k) => /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("button", {
 			type: "button",
+			role: "tab",
 			"aria-label": `${itemLabel} ${k + 1}`,
 			"aria-selected": k === pos.i,
 			className: k === pos.i ? "on" : "",
@@ -17345,7 +17410,7 @@ function CustomSections({ headStyle, boxStyle, pad = "28px 16px 0" }) {
 	return list.map((s) => /* @__PURE__ */ (0, import_jsx_runtime$7.jsxs)("div", {
 		style: { padding: pad },
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("h3", {
+			/* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("h2", {
 				style: {
 					margin: "0 0 12px",
 					fontSize: "19px",
@@ -18985,10 +19050,14 @@ function AuroraAI$1(props) {
 				})]
 			}),
 			f?.profile ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)(import_jsx_runtime$5.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "6px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "18px 16px 10px",
 					marginTop: "6px",
 					borderBottom: "1px solid rgba(255,255,255,.08)",
@@ -19019,7 +19088,7 @@ function AuroraAI$1(props) {
 				}) }, $index))
 			}), CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 				style: { padding: "24px 16px 0" },
-				children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 					style: {
 						margin: "0 0 12px",
 						fontFamily: "'Space Grotesk',sans-serif",
@@ -19131,7 +19200,7 @@ function AuroraAI$1(props) {
 			f?.rest ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)(import_jsx_runtime$5.Fragment, { children: [
 				CARD.services.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Space Grotesk',sans-serif",
@@ -19144,7 +19213,7 @@ function AuroraAI$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Space Grotesk',sans-serif",
@@ -19156,7 +19225,7 @@ function AuroraAI$1(props) {
 				}) : null,
 				CARD.projects.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Space Grotesk',sans-serif",
@@ -19271,7 +19340,7 @@ function AuroraAI$1(props) {
 				}) : null,
 				CARD.reels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Space Grotesk',sans-serif",
@@ -19360,7 +19429,7 @@ function AuroraAI$1(props) {
 				}) : null,
 				CARD.photos.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Space Grotesk',sans-serif",
@@ -19372,7 +19441,7 @@ function AuroraAI$1(props) {
 				}) : null,
 				CARD.showEnquiry ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Space Grotesk',sans-serif",
@@ -19433,7 +19502,7 @@ function AuroraAI$1(props) {
 				}) : null,
 				CARD.showQr ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "20px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Space Grotesk',sans-serif",
@@ -20325,10 +20394,14 @@ function MinimalPro$1(props) {
 				})]
 			}),
 			f?.profile ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)(import_jsx_runtime$5.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "18px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "0 16px",
 					marginTop: "20px",
 					borderBottom: "1px solid #E2E8F0",
@@ -20355,7 +20428,7 @@ function MinimalPro$1(props) {
 			}), CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 				style: { padding: "28px 16px 0" },
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 10px",
 							fontSize: "18px",
@@ -20454,7 +20527,7 @@ function MinimalPro$1(props) {
 			f?.rest ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)(import_jsx_runtime$5.Fragment, { children: [
 				CARD.services.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 4px",
 							fontSize: "18px",
@@ -20466,7 +20539,7 @@ function MinimalPro$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 4px",
 							fontSize: "18px",
@@ -20477,7 +20550,7 @@ function MinimalPro$1(props) {
 				}) : null,
 				CARD.projects.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 4px",
 							fontSize: "18px",
@@ -20595,7 +20668,7 @@ function MinimalPro$1(props) {
 				}) : null,
 				CARD.reels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "18px",
@@ -20683,7 +20756,7 @@ function MinimalPro$1(props) {
 				}) : null,
 				CARD.photos.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "18px",
@@ -20694,7 +20767,7 @@ function MinimalPro$1(props) {
 				}) : null,
 				CARD.showEnquiry ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "18px",
@@ -20753,7 +20826,7 @@ function MinimalPro$1(props) {
 				}) : null,
 				CARD.showQr ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "24px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "18px",
@@ -21678,10 +21751,14 @@ function NeoBrutal$1(props) {
 				})]
 			}),
 			f?.profile ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)(import_jsx_runtime$5.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "8px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "12px 16px",
 					marginTop: "18px",
 					borderTop: "2px solid #111",
@@ -21712,7 +21789,7 @@ function NeoBrutal$1(props) {
 				}) }, $index))
 			}), CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 				style: { padding: "28px 16px 0" },
-				children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 					style: {
 						display: "inline-block",
 						margin: "0 0 14px",
@@ -21814,7 +21891,7 @@ function NeoBrutal$1(props) {
 			f?.rest ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)(import_jsx_runtime$5.Fragment, { children: [
 				CARD.services.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							display: "inline-block",
 							margin: "0 0 14px",
@@ -21832,7 +21909,7 @@ function NeoBrutal$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							display: "inline-block",
 							margin: "0 0 14px",
@@ -21849,7 +21926,7 @@ function NeoBrutal$1(props) {
 				}) : null,
 				CARD.projects.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							display: "inline-block",
 							margin: "0 0 14px",
@@ -21970,7 +22047,7 @@ function NeoBrutal$1(props) {
 				}) : null,
 				CARD.reels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							display: "inline-block",
 							margin: "0 0 14px",
@@ -22066,7 +22143,7 @@ function NeoBrutal$1(props) {
 				}) : null,
 				CARD.photos.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							display: "inline-block",
 							margin: "0 0 14px",
@@ -22083,7 +22160,7 @@ function NeoBrutal$1(props) {
 				}) : null,
 				CARD.showEnquiry ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							display: "inline-block",
 							margin: "0 0 14px",
@@ -22150,7 +22227,7 @@ function NeoBrutal$1(props) {
 				}) : null,
 				CARD.showQr ? /* @__PURE__ */ (0, import_jsx_runtime$5.jsxs)("div", {
 					style: { padding: "24px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$5.jsx)("h2", {
 						style: {
 							display: "inline-block",
 							margin: "0 0 14px",
@@ -23388,10 +23465,14 @@ function LuxeNoir$1(props) {
 				})]
 			}),
 			f?.profile ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)(import_jsx_runtime$4.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "20px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "0 20px",
 					marginTop: "22px",
 					borderTop: "1px solid #1F1D19",
@@ -23441,7 +23522,7 @@ function LuxeNoir$1(props) {
 								},
 								children: "01"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 								style: {
 									margin: "0",
 									fontFamily: "'Cormorant Garamond',serif",
@@ -23542,7 +23623,7 @@ function LuxeNoir$1(props) {
 								},
 								children: "02"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 								style: {
 									margin: "0",
 									fontFamily: "'Cormorant Garamond',serif",
@@ -23582,7 +23663,7 @@ function LuxeNoir$1(props) {
 								},
 								children: "—"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 								style: {
 									margin: "0",
 									fontFamily: "'Cormorant Garamond',serif",
@@ -23621,7 +23702,7 @@ function LuxeNoir$1(props) {
 								},
 								children: "03"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 								style: {
 									margin: "0",
 									fontFamily: "'Cormorant Garamond',serif",
@@ -23761,7 +23842,7 @@ function LuxeNoir$1(props) {
 								},
 								children: "04"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 								style: {
 									margin: "0",
 									fontFamily: "'Cormorant Garamond',serif",
@@ -23869,7 +23950,7 @@ function LuxeNoir$1(props) {
 								},
 								children: "05"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 								style: {
 									margin: "0",
 									fontFamily: "'Cormorant Garamond',serif",
@@ -23908,7 +23989,7 @@ function LuxeNoir$1(props) {
 								},
 								children: "06"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 								style: {
 									margin: "0",
 									fontFamily: "'Cormorant Garamond',serif",
@@ -23993,7 +24074,7 @@ function LuxeNoir$1(props) {
 								},
 								children: "07"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 								style: {
 									margin: "0",
 									fontFamily: "'Cormorant Garamond',serif",
@@ -24932,10 +25013,14 @@ function SplitHeroCorporate$1(props) {
 				})]
 			}),
 			f?.profile ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)(import_jsx_runtime$4.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "6px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "12px 16px",
 					marginTop: "16px",
 					background: "#F6F8FB",
@@ -24967,7 +25052,7 @@ function SplitHeroCorporate$1(props) {
 			}), CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 				style: { padding: "24px 16px 0" },
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Manrope',sans-serif",
@@ -25144,7 +25229,7 @@ function SplitHeroCorporate$1(props) {
 								},
 								children: "Projects"
 							})]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+						}) : /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 							style: {
 								margin: "12px 0 0",
 								fontFamily: "'Manrope',sans-serif",
@@ -25245,7 +25330,7 @@ function SplitHeroCorporate$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 0 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 16px 12px",
 							fontFamily: "'Manrope',sans-serif",
@@ -25260,7 +25345,7 @@ function SplitHeroCorporate$1(props) {
 				}) : null,
 				CARD.reels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Manrope',sans-serif",
@@ -25348,7 +25433,7 @@ function SplitHeroCorporate$1(props) {
 				}) : null,
 				CARD.photos.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Manrope',sans-serif",
@@ -25360,7 +25445,7 @@ function SplitHeroCorporate$1(props) {
 				}) : null,
 				CARD.showEnquiry ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Manrope',sans-serif",
@@ -25422,7 +25507,7 @@ function SplitHeroCorporate$1(props) {
 				}) : null,
 				CARD.showQr ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "24px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Manrope',sans-serif",
@@ -26338,10 +26423,14 @@ function SoftBentoWellness$1(props) {
 				})]
 			}),
 			f?.profile ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)(import_jsx_runtime$4.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "6px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "12px 16px",
 					marginTop: "14px",
 					position: "sticky",
@@ -26371,7 +26460,7 @@ function SoftBentoWellness$1(props) {
 				}) }, $index))
 			}), CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 				style: { padding: "14px 16px 0" },
-				children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 					style: {
 						margin: "0 0 12px",
 						fontSize: "19px",
@@ -26473,7 +26562,7 @@ function SoftBentoWellness$1(props) {
 			f?.rest ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)(import_jsx_runtime$4.Fragment, { children: [
 				CARD.services.length > 0 || CARD.href.Location || CARD.timings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "19px",
@@ -26652,7 +26741,7 @@ function SoftBentoWellness$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "19px",
@@ -26663,7 +26752,7 @@ function SoftBentoWellness$1(props) {
 				}) : null,
 				CARD.projects.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "19px",
@@ -26775,7 +26864,7 @@ function SoftBentoWellness$1(props) {
 				}) : null,
 				CARD.reels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "19px",
@@ -26860,7 +26949,7 @@ function SoftBentoWellness$1(props) {
 				}) : null,
 				CARD.photos.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "19px",
@@ -26871,7 +26960,7 @@ function SoftBentoWellness$1(props) {
 				}) : null,
 				CARD.showEnquiry ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "19px",
@@ -26932,7 +27021,7 @@ function SoftBentoWellness$1(props) {
 				}) : null,
 				CARD.showQr ? /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					style: { padding: "24px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontSize: "19px",
@@ -27900,9 +27989,10 @@ var init_Templates04to06 = __esmMin((() => {
 						icon: ic.trend
 					}
 				]),
-				rating: CARD.testimonials.length ? (() => {
-					const avg = CARD.testimonials.reduce((a, t) => a + (t.rating || 5), 0) / CARD.testimonials.length;
-					const n = CARD.testimonials.length;
+				rating: CARD.testimonials.some((t) => t.kind !== "story") ? (() => {
+					const rv = CARD.testimonials.filter((t) => t.kind !== "story");
+					const avg = rv.reduce((a, t) => a + (t.rating || 5), 0) / rv.length;
+					const n = rv.length;
 					return {
 						avg: avg.toFixed(1),
 						stars: "★".repeat(Math.round(avg)),
@@ -28356,10 +28446,14 @@ function CreatorReel$1(props) {
 				})]
 			}),
 			f?.above ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)(import_jsx_runtime$3.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "6px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "16px 16px 10px",
 					marginTop: "6px",
 					borderBottom: "1px solid #1F1F1F",
@@ -28397,7 +28491,7 @@ function CreatorReel$1(props) {
 						padding: "0 16px",
 						marginBottom: "12px"
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: /* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0",
 							fontFamily: "'Sora',sans-serif",
@@ -28502,7 +28596,7 @@ function CreatorReel$1(props) {
 			f?.rest ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)(import_jsx_runtime$3.Fragment, { children: [
 				CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Sora',sans-serif",
@@ -28605,7 +28699,7 @@ function CreatorReel$1(props) {
 				}) : null,
 				CARD.services.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					style: { padding: "28px 0 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0 16px 12px",
 							fontFamily: "'Sora',sans-serif",
@@ -28621,7 +28715,7 @@ function CreatorReel$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					style: { padding: "28px 0 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0 16px 12px",
 							fontFamily: "'Sora',sans-serif",
@@ -28636,7 +28730,7 @@ function CreatorReel$1(props) {
 				}) : null,
 				V.brands?.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Sora',sans-serif",
@@ -28674,7 +28768,7 @@ function CreatorReel$1(props) {
 				}) : null,
 				CARD.projects.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Sora',sans-serif",
@@ -28771,7 +28865,7 @@ function CreatorReel$1(props) {
 				}) : null,
 				CARD.photos.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Sora',sans-serif",
@@ -28783,7 +28877,7 @@ function CreatorReel$1(props) {
 				}) : null,
 				CARD.showEnquiry ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Sora',sans-serif",
@@ -28841,7 +28935,7 @@ function CreatorReel$1(props) {
 				}) : null,
 				CARD.showQr ? /* @__PURE__ */ (0, import_jsx_runtime$3.jsxs)("div", {
 					style: { padding: "24px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$3.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Sora',sans-serif",
@@ -30079,9 +30173,13 @@ function DevTerminal$1(props) {
 				})]
 			}),
 			f?.above ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)(import_jsx_runtime$2.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					marginTop: "18px",
 					background: "#0D1117",
 					borderTop: "1px solid #30363D",
@@ -30139,7 +30237,7 @@ function DevTerminal$1(props) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
 						style: { padding: "16px" },
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("h3", {
+							/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)("h2", {
 								style: {
 									margin: "0 0 8px",
 									fontFamily: "'JetBrains Mono',monospace",
@@ -30315,7 +30413,7 @@ function DevTerminal$1(props) {
 			f?.rest ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)(import_jsx_runtime$2.Fragment, { children: [
 				CARD.services.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'JetBrains Mono',monospace",
@@ -30331,7 +30429,7 @@ function DevTerminal$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'JetBrains Mono',monospace",
@@ -30346,7 +30444,7 @@ function DevTerminal$1(props) {
 				}) : null,
 				CARD.projects.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'JetBrains Mono',monospace",
@@ -30485,7 +30583,7 @@ function DevTerminal$1(props) {
 				}) : null,
 				CARD.reels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'JetBrains Mono',monospace",
@@ -30568,7 +30666,7 @@ function DevTerminal$1(props) {
 				}) : null,
 				CARD.photos.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'JetBrains Mono',monospace",
@@ -30583,7 +30681,7 @@ function DevTerminal$1(props) {
 				}) : null,
 				CARD.showEnquiry ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'JetBrains Mono',monospace",
@@ -30643,7 +30741,7 @@ function DevTerminal$1(props) {
 				}) : null,
 				CARD.showQr ? /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("div", {
 					style: { padding: "24px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'JetBrains Mono',monospace",
@@ -31762,10 +31860,14 @@ function EditorialArchitect$1(props) {
 				})]
 			}),
 			f?.above ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)(import_jsx_runtime$1.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "20px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "0 16px",
 					marginTop: "18px",
 					borderTop: "1px solid #1C1C1C",
@@ -31801,7 +31903,7 @@ function EditorialArchitect$1(props) {
 						justifyContent: "space-between",
 						marginBottom: "12px"
 					},
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("h2", {
 						style: {
 							margin: "0",
 							fontFamily: "'DM Serif Display',serif",
@@ -31824,7 +31926,7 @@ function EditorialArchitect$1(props) {
 				CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("div", {
 					style: { padding: "32px 16px 0" },
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h3", {
+						/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h2", {
 							style: {
 								margin: "0 0 12px",
 								fontFamily: "'DM Serif Display',serif",
@@ -31906,7 +32008,7 @@ function EditorialArchitect$1(props) {
 				}) : null,
 				CARD.services.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("div", {
 					style: { padding: "36px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h2", {
 						style: {
 							margin: "0 0 4px",
 							fontFamily: "'DM Serif Display',serif",
@@ -31919,7 +32021,7 @@ function EditorialArchitect$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("div", {
 					style: { padding: "36px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h2", {
 						style: {
 							margin: "0 0 4px",
 							fontFamily: "'DM Serif Display',serif",
@@ -31931,7 +32033,7 @@ function EditorialArchitect$1(props) {
 				}) : null,
 				CARD.projects.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("div", {
 					style: { padding: "36px 0 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h2", {
 						style: {
 							margin: "0 16px 14px",
 							fontFamily: "'DM Serif Display',serif",
@@ -32065,7 +32167,7 @@ function EditorialArchitect$1(props) {
 				}) : null,
 				CARD.reels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("div", {
 					style: { padding: "8px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'DM Serif Display',serif",
@@ -32142,7 +32244,7 @@ function EditorialArchitect$1(props) {
 				CARD.showEnquiry ? /* @__PURE__ */ (0, import_jsx_runtime$1.jsxs)("div", {
 					style: { padding: "36px 16px 0" },
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h3", {
+						/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("h2", {
 							style: {
 								margin: "0 0 4px",
 								fontFamily: "'DM Serif Display',serif",
@@ -32924,7 +33026,7 @@ function WebkikSignature$1(props) {
 						},
 						children: initialOf()
 					}),
-					CARD.company ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					CARD.company && !CARD.cover ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						style: {
 							position: "absolute",
 							top: `${f?.chipTop}px`,
@@ -33227,10 +33329,14 @@ function WebkikSignature$1(props) {
 				})]
 			}),
 			f?.above ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "wc-hscroll",
 				style: {
 					display: "flex",
 					gap: "6px",
-					overflow: "hidden",
+					overflowX: "auto",
+					overflowY: "hidden",
+					WebkitOverflowScrolling: "touch",
+					scrollbarWidth: "none",
 					padding: "16px 16px 10px",
 					marginTop: "6px",
 					borderBottom: `1px solid ${f?.t?.line}`,
@@ -33260,7 +33366,7 @@ function WebkikSignature$1(props) {
 				}) }, $index))
 			}), !!(CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				style: { padding: "22px 16px 0" },
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					style: {
 						margin: "0 0 12px",
 						fontFamily: "'Poppins',sans-serif",
@@ -33361,7 +33467,7 @@ function WebkikSignature$1(props) {
 			f?.rest ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 				CARD.services.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					style: { padding: "28px 0 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						style: {
 							margin: "0 16px 12px",
 							fontFamily: "'Poppins',sans-serif",
@@ -33377,7 +33483,7 @@ function WebkikSignature$1(props) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCatalog, { items: CARD.products }),
 				CARD.testimonials.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					style: { padding: "28px 0 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						style: {
 							margin: "0 16px 12px",
 							fontFamily: "'Poppins',sans-serif",
@@ -33392,7 +33498,7 @@ function WebkikSignature$1(props) {
 				}),
 				CARD.projects.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Poppins',sans-serif",
@@ -33499,7 +33605,7 @@ function WebkikSignature$1(props) {
 				}),
 				CARD.reels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					style: { padding: "28px 0 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						style: {
 							margin: "0 16px 12px",
 							fontFamily: "'Poppins',sans-serif",
@@ -33589,7 +33695,7 @@ function WebkikSignature$1(props) {
 				}),
 				CARD.photos.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Poppins',sans-serif",
@@ -33601,7 +33707,7 @@ function WebkikSignature$1(props) {
 				}),
 				CARD.showEnquiry && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					style: { padding: "28px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Poppins',sans-serif",
@@ -33661,7 +33767,7 @@ function WebkikSignature$1(props) {
 				}),
 				CARD.showQr && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					style: { padding: "24px 16px 0" },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						style: {
 							margin: "0 0 12px",
 							fontFamily: "'Poppins',sans-serif",
@@ -34330,7 +34436,7 @@ var init_WebkikSignature = __esmMin((() => {
 				ic,
 				al: AL[align],
 				bio: CARD.bio,
-				bio2: CARD.bio,
+				bio2: CARD.heroBio ? CARD.bio : "",
 				skills: CARD.skills,
 				stats: CARD.stats,
 				chips: [

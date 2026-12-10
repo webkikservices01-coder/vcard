@@ -24,6 +24,16 @@ export const tileImageUrl = (imgPath) => {
   return url ? url.replace('/image/upload/f_auto,q_auto,c_limit,w_1200/', '/image/upload/f_auto,q_auto,c_limit,w_720/') : url;
 };
 
+// srcset for a Cloudinary URL already limited to a width (c_limit,w_N): the same picture at each
+// of `widths`, so a phone downloads the size it shows instead of the largest. '' for other URLs.
+export const cloudinarySrcSet = (url, widths) =>
+  url && /\/image\/upload\/(?:[^/]+\/)*?[^/]*c_limit,w_\d+/.test(url)
+    ? widths.map((w) => `${url.replace(/c_limit,w_\d+/, `c_limit,w_${w}`)} ${w}w`).join(', ')
+    : '';
+// Cover widths and sizes: the card is at most 480px wide. Same values in index.html (preload).
+export const COVER_WIDTHS = [480, 800, 1200];
+export const COVER_SIZES = '(max-width: 480px) 100vw, 480px';
+
 export const getImageUrl = (imgPath) => {
   if (!imgPath) return null;
   if (imgPath.startsWith('http')) return optimizeImage(imgPath);

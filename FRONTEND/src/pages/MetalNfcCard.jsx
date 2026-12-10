@@ -5,7 +5,7 @@ import MeshBackground from '../components/ui/MeshBackground';
 import PublicNav from '../components/PublicNav';
 import PublicFooter, { COMPANY } from '../components/PublicFooter';
 import { MetalCardVisual, METAL_COPY, METAL_POINTS } from '../components/MetalCardSection';
-import HOME_SCHEMA from '../data/homeSchema.json';
+import PageFaqs from '../components/PageFaqs';
 import MetalOrderForm from '../components/MetalOrderForm';
 import { useSiteSettings } from '../utils/siteSettings';
 
@@ -24,8 +24,6 @@ const STEPS = [
   ['Delivered in 5–7 working days', 'Shipped anywhere in India.'],
 ];
 
-// Same answers as the homepage FAQ, for the questions about NFC.
-const FAQ = HOME_SCHEMA.faqs.filter((f) => /NFC|install an app|custom link/i.test(f.q));
 
 const btnPrimary =
   'group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E70C65] to-[#9F1C44] px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-[#E70C65]/30 transition-all hover:-translate-y-0.5 hover:shadow-2xl active:scale-95';
@@ -49,7 +47,7 @@ export default function MetalNfcCard() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff6b9d]">Metal NFC Card</p>
             <h1 className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight" style={{ color: 'var(--surface-text)' }}>
-              Premium Metal NFC Business Card
+              Premium Metal NFC Business Card, Custom Engraved
             </h1>
             <p className="mt-5 text-base leading-relaxed" style={{ color: 'var(--surface-text-2)' }}>
               {METAL_COPY[0]}
@@ -123,22 +121,7 @@ export default function MetalNfcCard() {
           <MetalOrderForm />
         </section>
 
-        <section className="mx-auto max-w-3xl px-6 pb-16">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6" style={{ color: 'var(--surface-text)' }}>
-            Questions about NFC cards
-          </h2>
-          <div className="space-y-3">
-            {FAQ.map((f) => (
-              <details key={f.q} className="group rounded-2xl border px-5 py-4" style={{ borderColor: 'var(--surface-border)', background: 'var(--surface-1)' }}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold" style={{ color: 'var(--surface-text)' }}>
-                  <h3 className="text-base font-semibold">{f.q}</h3>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E70C65]/10 text-[#E70C65] transition-transform group-open:rotate-45 text-lg leading-none">+</span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--surface-text-2)' }}>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <PageFaqs path="/metal-nfc-card" className="!pt-0" />
 
         <section className="mx-auto max-w-4xl px-6 pb-24">
           <div className="rounded-3xl p-8 sm:p-10 text-center text-white bg-gradient-to-br from-[#E70C65] to-[#9F1C44] shadow-2xl">

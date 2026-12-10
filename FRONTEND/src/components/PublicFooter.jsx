@@ -41,7 +41,18 @@ const linkGroups = [
     links: [
       { label: "Features", to: "/features" },
       { label: "Pricing", to: "/pricing" },
-      { label: "Metal NFC Card", to: "/metal-nfc-card" },
+      { label: "AI Digital Card", to: "/ai-digital-card" },
+    ],
+  },
+  {
+    title: "Digital Cards",
+    links: [
+      { label: "AI Digital Business Card", to: "/ai-digital-business-card" },
+      { label: "AI Smart NFC Card", to: "/ai-smart-nfc-card" },
+      { label: "Smart Contactless Card", to: "/smart-digital-contactless-card" },
+      { label: "NFC Contactless Card", to: "/nfc-digital-contactless-card" },
+      { label: "Tagore Garden", to: "/digital-business-card-tagore-garden" },
+      { label: "West Delhi", to: "/digital-business-card-west-delhi" },
     ],
   },
   {
@@ -60,6 +71,7 @@ const linkGroups = [
       { label: "Refund Policy", to: "/refund-policy" },
       { label: "Shipping Policy", to: "/shipping-policy" },
       { label: "Cancellation Policy", to: "/cancellation-policy" },
+      { label: "Delete Account", to: "/delete-account" },
       { label: "Data Processing Addendum", to: "/data-processing-addendum" },
       { label: "How our AI uses data", to: "/ai-data-privacy" },
     ],
@@ -182,7 +194,7 @@ export function PublicFooter() {
               isFooterVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-95"
             }`}
           >
-            <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-2">
               {linkGroups.map((g) => (
                 <nav key={g.title} aria-label={g.title} className={g.title === "Legal" ? "col-span-2 sm:col-span-1" : ""}>
                   <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#ff6b9d]">{g.title}</p>

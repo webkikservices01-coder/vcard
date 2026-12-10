@@ -1,4 +1,5 @@
 const express = require('express');
+const nextOrder = require('../utils/nextOrder');
 const router = express.Router();
 const auth = require('../middleware/auth');
 const CustomSection = require('../models/CustomSection');
@@ -74,7 +75,7 @@ router.post('/', auth, async (req, res) => {
         const files = cleanFiles(req.body.files);
         if (!title) return res.status(400).json({ msg: 'Please add a title.' });
         if (!content.trim() && !files.length) return res.status(400).json({ msg: 'Add some content or at least one document.' });
-        const count = await CustomSection.countDocuments({ vcardId });
+        const count = await nextOrder(CustomSection, vcardId);
         const item = await CustomSection.create({ vcardId, title, content, files, order: count });
         res.json(item);
     } catch (err) { res.status(500).send('Server Error'); }

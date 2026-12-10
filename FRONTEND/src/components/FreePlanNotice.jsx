@@ -90,7 +90,7 @@ export default function FreePlanNotice({ show = ['ai'], className = '' }) {
       text:
         allowedCount <= 1
           ? 'You can preview every template. Smart AI Card unlocks 3 templates and AI Agent Pro all 10.'
-          : 'You can preview every template. AI Agent Pro unlocks all 10 (plus a metal NFC card).',
+          : 'You can preview every template. AI Agent Pro unlocks all 10.',
       cta: 'Unlock more templates',
     });
   }

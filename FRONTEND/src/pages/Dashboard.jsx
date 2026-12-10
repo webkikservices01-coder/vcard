@@ -270,7 +270,7 @@ const Dashboard = () => {
                 </div>
                 <div>
                   <h4 className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Share by NFC tap</h4>
-                  <p className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500 font-medium'}`}>Works with a metal NFC card and your QR code</p>
+                  <p className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500 font-medium'}`}>Works with NFC tags and your QR code</p>
                 </div>
               </div>
             </div>

@@ -10,6 +10,7 @@ const VcardSettings = require('../models/VcardSettings');
 const { sendMail, emailHtml } = require('../utils/mailer');
 const { logEvent } = require('../utils/logger');
 const background = require('../utils/background');
+const { sendTemplate, isWhatsAppConfigured } = require('../utils/whatsapp');
 
 const SITE = (process.env.SITE_URL || 'https://aicardly.com').replace(/\/$/, '');
 const COPY_TO = process.env.MEETING_COPY_EMAIL ?? 'webkikservices01@gmail.com';
@@ -222,7 +223,7 @@ async function saveAndEmail({ req, card, persona, m, source, cohort, calendly, s
   background((async () => {
     const [settings, owner] = await Promise.all([
       VcardSettings.findOne({ vcardId: card._id }).select('enquiryEmail').lean(),
-      User.findById(card.userId).select('email name firstName').lean(),
+      User.findById(card.userId).select('email name firstName phone').lean(),
     ]);
     const ownerTo = [...new Set([owner?.email, settings?.enquiryEmail].map((e) => String(e || '').trim().toLowerCase()).filter((e) => EMAIL_RE.test(e)))];
     const mails = [];
@@ -291,6 +292,29 @@ async function saveAndEmail({ req, card, persona, m, source, cohort, calendly, s
       });
     }
     for (const mail of mails) await sendMail(mail);
+
+    // 3. WhatsApp: the visitor gets the meeting link, the owner an alert (when WhatsApp is set up).
+    if (isWhatsAppConfigured()) {
+      const when = scheduled ? m.preferredTime : m.bookingUrl ? 'Pick a time that suits you on the link below' : m.preferredTime ? `${m.preferredTime} (to be confirmed)` : 'To be confirmed';
+      const visitorNo = waDigits(m.whatsapp);
+      if (visitorNo) {
+        try {
+          await sendTemplate({ to: visitorNo, type: 'meeting_link', body: [clip(m.name, 60), clip(ownerName, 60), clip(when, 120), m.meetingUrl] });
+          logEvent(req, 'ai.meeting.whatsapp', `Meeting link sent on WhatsApp to +${visitorNo} for /${card.username}`, { userId: card.userId });
+        } catch (err) {
+          logEvent(req, 'ai.meeting.whatsapp_failed', `Meeting WhatsApp to +${visitorNo} failed: ${err.message}`, { level: 'warn', userId: card.userId });
+        }
+      }
+      const ownerNo = require('./whatsappInfo').ownerWhatsApp(card, owner);
+      if (ownerNo && ownerNo !== visitorNo) {
+        try {
+          const first = clip(String(owner?.firstName || ownerName).split(' ')[0], 40);
+          await sendTemplate({ to: ownerNo, type: 'lead_alert', body: [first, clip(m.name, 60), visitorNo ? `+${visitorNo}` : clip(m.whatsapp, 30), clip(`Meeting ${scheduled ? `on ${m.preferredTime}` : 'request'}: ${m.meetingUrl}`, 200)] });
+        } catch (err) {
+          logEvent(req, 'ai.meeting.whatsapp_failed', `Meeting alert to the owner of /${card.username} failed: ${err.message}`, { level: 'warn', userId: card.userId });
+        }
+      }
+    }
   })());
 
   return { meetingUrl: m.meetingUrl, booking: !!m.bookingUrl, calendly: !!calendly, calendlyBooked: !!m.calendlyBooked, rescheduleUrl: m.calendly?.rescheduleUrl || '', scheduled, startsAt: m.startsAt || null, when: scheduled ? m.preferredTime : '', invited: scheduled && !!m.email, name: m.name, preferredTime: m.preferredTime };

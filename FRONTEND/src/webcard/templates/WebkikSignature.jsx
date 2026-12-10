@@ -70,7 +70,7 @@ class Logic extends DCLogic {
       ic,
       al: AL[align],
       bio: CARD.bio,
-      bio2: CARD.bio,
+      bio2: CARD.heroBio ? CARD.bio : '',
       skills: CARD.skills,
       stats: CARD.stats,
       chips: ['Book a call', 'What services do you offer?', 'Show recent projects', 'Pricing?'],
@@ -190,7 +190,9 @@ export function WebkikSignature(props) {
         >
           {initialOf()}
         </div>
-        {CARD.company ? (
+        {/* Company name on the cover, only when there is no banner photo (it would sit on top of
+            the banner's own artwork; the name line under the photo shows the company anyway). */}
+        {CARD.company && !CARD.cover ? (
           <div
             style={{
               position: 'absolute',
@@ -425,11 +427,14 @@ export function WebkikSignature(props) {
       </div>
       {f?.above ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '6px',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '16px 16px 10px',
               marginTop: '6px',
               borderBottom: `1px solid ${f?.t?.line}`,
@@ -466,7 +471,7 @@ export function WebkikSignature(props) {
           </div>
           {!!(CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length) && (
             <div style={{ padding: '22px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Profile'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Profile'}</h2>
               <div style={{ padding: '16px', borderRadius: '20px', background: f?.t?.surf }}>
                 <p style={{ margin: '0', fontSize: '16px', lineHeight: '1.6', whiteSpace: 'pre-line' }}>{V.bio}</p>
                 {V.stats?.length > 0 && (
@@ -532,24 +537,24 @@ export function WebkikSignature(props) {
         <>
           {CARD.services.length > 0 && (
             <div style={{ padding: '28px 0 0' }}>
-              <h3 style={{ margin: '0 16px 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 16px 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>
                 {'Services'}
-              </h3>
+              </h2>
               <ServiceSlides items={CARD.services} pad={0} />
             </div>
           )}
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 && (
             <div style={{ padding: '28px 0 0' }}>
-              <h3 style={{ margin: '0 16px 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 16px 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>
                 {'Testimonials'}
-              </h3>
+              </h2>
               <TestimonialSlides items={CARD.testimonials} pad={0} />
             </div>
           )}
           {CARD.projects.length > 0 && (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Projects'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Projects'}</h2>
               <SwipeRow
                 style={{
                   display: 'flex',
@@ -641,7 +646,7 @@ export function WebkikSignature(props) {
           )}
           {CARD.reels.length > 0 && (
             <div style={{ padding: '28px 0 0' }}>
-              <h3 style={{ margin: '0 16px 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Featured Videos'}</h3>
+              <h2 style={{ margin: '0 16px 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Featured Videos'}</h2>
               <div
                 data-wc-reels="1"
                 style={{
@@ -728,13 +733,13 @@ export function WebkikSignature(props) {
           )}
           {CARD.photos.length > 0 && (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Portfolio'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Portfolio'}</h2>
               <PhotoSlides items={CARD.photos} />
             </div>
           )}
           {CARD.showEnquiry && (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Contact'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'Contact'}</h2>
               <div
                 style={{
                   display: 'flex',
@@ -783,7 +788,7 @@ export function WebkikSignature(props) {
           )}
           {CARD.showQr && (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'QR code'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'QR code'}</h2>
               <div
                 style={{
                   position: 'relative',

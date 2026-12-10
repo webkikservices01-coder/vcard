@@ -1,126 +1,2168 @@
 {
-  "_about": "Title, description and indexing for every public page. Read by the React app (src/components/Seo.jsx) and by og.php for search and link-preview bots. Canonical = https://aicardly.com + the path. Card pages (/<username>) get theirs from the backend.",
+  "_about": "Title, description, FAQs and structured data for every public page (source: Aicardly_SEO_AEO_GEO_Implementation.md, 26 Nov 2026). Read by the React app (src/components/Seo.jsx, src/components/PageFaqs.jsx) and by og.php for search and link-preview bots. \"faqs\" is shown on the page and is the same text as the FAQPage schema in \"jsonld\": change both together. Canonical = https://aicardly.com + the path. Card pages (/<username>) get theirs from the backend.",
   "site": "https://aicardly.com",
   "pages": {
     "/": {
-      "title": "AI Digital Business Card & Metal NFC Cards | Aicardly",
-      "description": "Create an AI digital business card with QR, NFC & WhatsApp connect. Order metal NFC cards in India. Free to start, live in 60 seconds."
+      "title": "Buy Smart NFC Digital Contactless & Smart Business Card | Aicardly",
+      "description": "Upgrade your networking with an NFC Smart Business Digital Contactless Card. Share your professional contact details instantly with a tap. Explore smart digital networking with Aicardly.",
+      "faqs": [
+        {
+          "q": "What is an AI digital business card?",
+          "a": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
+        },
+        {
+          "q": "How does an NFC business card work?",
+          "a": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
+        },
+        {
+          "q": "Do visitors need to install an app?",
+          "a": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
+        },
+        {
+          "q": "Is there a free trial?",
+          "a": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+        },
+        {
+          "q": "How does the AI chat widget work?",
+          "a": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
+        },
+        {
+          "q": "Can I get a custom link like aicardly.com/yourname?",
+          "a": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
+        }
+      ],
+      "faqHeading": "Questions, answered",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/#webpage",
+              "url": "https://aicardly.com/",
+              "name": "Buy Smart NFC Digital Contactless & Smart Business Card | Aicardly",
+              "description": "Upgrade your networking with an NFC Smart Business Digital Contactless Card. Share your professional contact details instantly with a tap. Explore smart digital networking with Aicardly.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                }
+              ]
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://aicardly.com/#software",
+              "name": "Aicardly",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web browser (Android, iOS, desktop)",
+              "url": "https://aicardly.com/",
+              "description": "AI digital business card you share by QR code, NFC tap or custom link, with a 24/7 AI assistant that answers visitors and captures leads.",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Free trial (24 hours)",
+                  "price": "0",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "description": "1 card, 1 theme, 4 AI chatbot answers. No credit card."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Digital Card",
+                  "price": "99",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "99",
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitText": "month",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "description": "1 card, 1 theme, 10 AI chats/month, QR code, lead form, analytics, email support. GST extra."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Smart AI Card",
+                  "price": "199",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "199",
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitText": "month",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "description": "3 cards, 3 themes, 25 AI chats/month, live AI voice calls, hidden Aicardly branding, priority support. GST extra."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "AI Agent Pro",
+                  "price": "1999",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "1999",
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitText": "month",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "description": "7 cards, all 10 themes, unlimited AI chats, voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 support. GST extra."
+                }
+              ],
+              "featureList": [
+                "Digital business card",
+                "AI persona and chat widget",
+                "Smart QR codes",
+                "Visit analytics",
+                "WhatsApp quick connect",
+                "Custom public link (aicardly.com/yourname)",
+                "10 card themes"
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is an AI digital business card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How does an NFC business card work?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do visitors need to install an app?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is there a free trial?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How does the AI chat widget work?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I get a custom link like aicardly.com/yourname?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/features": {
       "title": "Digital Business Card Features: AI, QR & NFC | Aicardly",
-      "description": "Explore digital business card features: AI chat assistant, smart QR codes, WhatsApp connect, custom link and visit analytics. Try free for 24 hours.",
+      "description": "AI chat assistant, smart QR codes, NFC tap, WhatsApp connect, custom link and visit analytics in one digital business card. Try it free for 24 hours.",
       "jsonld": [
         {
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
+          "@graph": [
             {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://aicardly.com/"
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
             },
             {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Features",
-              "item": "https://aicardly.com/features"
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/features#webpage",
+              "url": "https://aicardly.com/features",
+              "name": "Digital Business Card Features: AI, QR & NFC | Aicardly",
+              "description": "AI chat assistant, smart QR codes, NFC tap, WhatsApp connect, custom link and visit analytics in one digital business card. Try it free for 24 hours.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/features#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/features#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Features",
+                  "item": "https://aicardly.com/features"
+                }
+              ]
+            },
+            {
+              "@id": "https://aicardly.com/#software",
+              "@type": "SoftwareApplication",
+              "name": "Aicardly",
+              "featureList": [
+                "Digital business card",
+                "AI persona and chat widget",
+                "Smart QR codes",
+                "Visit analytics",
+                "WhatsApp quick connect",
+                "Custom public link (aicardly.com/yourname)",
+                "10 card themes"
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/features#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "How does the AI chat widget work?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can the AI call visitors back?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Smart AI Card includes live AI voice calls, and AI Agent Pro adds video calls and a WhatsApp Business bot."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do visitors need to install an app?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I get a custom link like aicardly.com/yourname?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I see who viewed my card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Visit analytics in your dashboard show card views and the leads your card has captured."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I edit my card after sharing it?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
+                  }
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "faqs": [
+        {
+          "q": "How does the AI chat widget work?",
+          "a": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
+        },
+        {
+          "q": "Can the AI call visitors back?",
+          "a": "Smart AI Card includes live AI voice calls, and AI Agent Pro adds video calls and a WhatsApp Business bot."
+        },
+        {
+          "q": "Do visitors need to install an app?",
+          "a": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
+        },
+        {
+          "q": "Can I get a custom link like aicardly.com/yourname?",
+          "a": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
+        },
+        {
+          "q": "Can I see who viewed my card?",
+          "a": "Yes. Visit analytics in your dashboard show card views and the leads your card has captured."
+        },
+        {
+          "q": "Can I edit my card after sharing it?",
+          "a": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
+        }
+      ],
+      "faqHeading": "Digital Business Card Features That Work While You Don't: FAQs"
     },
     "/pricing": {
-      "title": "Digital Business Card Pricing from ₹99/Month | Aicardly",
-      "description": "See digital business card pricing: plans from ₹99/month + GST with AI chatbot, QR code and analytics. Start your 24-hour free trial, no card needed.",
+      "title": "Digital Business Card Price from ₹99/Month | Aicardly",
+      "description": "Aicardly plans start at ₹99/month + GST with AI chatbot, QR code and analytics. Compare Digital Card, Smart AI Card and AI Agent Pro. Free 24-hour trial.",
       "jsonld": [
         {
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
+          "@graph": [
             {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://aicardly.com/"
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
             },
             {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Pricing",
-              "item": "https://aicardly.com/pricing"
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/pricing#webpage",
+              "url": "https://aicardly.com/pricing",
+              "name": "Digital Business Card Price from ₹99/Month | Aicardly",
+              "description": "Aicardly plans start at ₹99/month + GST with AI chatbot, QR code and analytics. Compare Digital Card, Smart AI Card and AI Agent Pro. Free 24-hour trial.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/pricing#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/pricing#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Pricing",
+                  "item": "https://aicardly.com/pricing"
+                }
+              ]
+            },
+            {
+              "@type": "Product",
+              "@id": "https://aicardly.com/pricing#product",
+              "name": "Aicardly AI Digital Business Card",
+              "brand": {
+                "@type": "Brand",
+                "name": "Aicardly"
+              },
+              "description": "AI digital business card you share by QR code, NFC tap or custom link, with a 24/7 AI assistant that answers visitors and captures leads.",
+              "image": "https://aicardly.com/og-image.jpg",
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Free trial (24 hours)",
+                  "price": "0",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "description": "1 card, 1 theme, 4 AI chatbot answers. No credit card."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Digital Card",
+                  "price": "99",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "99",
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitText": "month",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "description": "1 card, 1 theme, 10 AI chats/month, QR code, lead form, analytics, email support. GST extra."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Smart AI Card",
+                  "price": "199",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "199",
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitText": "month",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "description": "3 cards, 3 themes, 25 AI chats/month, live AI voice calls, hidden Aicardly branding, priority support. GST extra."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "AI Agent Pro",
+                  "price": "1999",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "1999",
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitText": "month",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "description": "7 cards, all 10 themes, unlimited AI chats, voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 support. GST extra."
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/pricing#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Is there a free trial?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How much does Aicardly cost?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Plans start at ₹99 a month plus GST for the Digital Card plan. Smart AI Card is ₹199 a month and AI Agent Pro is ₹1,999 a month, both plus GST."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is GST included in the price?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. All plan prices are plus GST."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What happens when the free trial ends?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your card pauses after 24 hours. Choose any plan to bring it back live with all your details."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I change my plan later?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. You can upgrade at any time from Dashboard → Plans, and the new features activate immediately. See our Cancellation Policy for how downgrades and cancellations work."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What is your refund policy?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Please read our Refund Policy and Cancellation Policy pages for full details before you subscribe."
+                  }
+                }
+              ]
             }
           ]
         }
-      ]
-    },
-    "/metal-nfc-card": {
-      "title": "Metal NFC Card India: Custom Engraved | Aicardly",
-      "description": "Order a premium metal NFC card with custom logo and name engraving. Tap to share your digital card, no app needed. Delivery across India in 5–7 days.",
-      "jsonld": [
+      ],
+      "faqs": [
         {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://aicardly.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Metal NFC Card",
-              "item": "https://aicardly.com/metal-nfc-card"
-            }
-          ]
+          "q": "Is there a free trial?",
+          "a": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+        },
+        {
+          "q": "How much does Aicardly cost?",
+          "a": "Plans start at ₹99 a month plus GST for the Digital Card plan. Smart AI Card is ₹199 a month and AI Agent Pro is ₹1,999 a month, both plus GST."
+        },
+        {
+          "q": "Is GST included in the price?",
+          "a": "No. All plan prices are plus GST."
+        },
+        {
+          "q": "What happens when the free trial ends?",
+          "a": "Your card pauses after 24 hours. Choose any plan to bring it back live with all your details."
+        },
+        {
+          "q": "Can I change my plan later?",
+          "a": "Yes. You can upgrade at any time from Dashboard → Plans, and the new features activate immediately. See our Cancellation Policy for how downgrades and cancellations work."
+        },
+        {
+          "q": "What is your refund policy?",
+          "a": "Please read our Refund Policy and Cancellation Policy pages for full details before you subscribe."
         }
-      ]
+      ],
+      "faqHeading": "Digital Business Card Pricing: FAQs"
     },
     "/about-us": {
-      "title": "About Aicardly: AI Digital Business Card Platform",
-      "description": "About Aicardly: an AI digital business card platform by Webkik Services, built in India to help professionals share contacts and capture leads easily."
+      "title": "About Aicardly: AI Digital Business Card Platform India",
+      "description": "Aicardly is an AI digital business card platform built in India by Webkik Services, helping professionals share contacts and capture leads easily.",
+      "faqs": [
+        {
+          "q": "Is Aicardly made in India?",
+          "a": "Yes. Aicardly is built and operated by Webkik Services in New Delhi, India."
+        },
+        {
+          "q": "Who founded Aicardly?",
+          "a": "Aicardly is built by Webkik Services and led by its founder, Shubham Khurana."
+        },
+        {
+          "q": "Who uses Aicardly?",
+          "a": "Founders, consultants, real estate professionals, creators, coaches, agencies, doctors and clinics, sales teams and event professionals."
+        },
+        {
+          "q": "What is an AI digital business card?",
+          "a": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
+        }
+      ],
+      "faqHeading": "About Aicardly: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "AboutPage",
+              "@id": "https://aicardly.com/about-us#webpage",
+              "url": "https://aicardly.com/about-us",
+              "name": "About Aicardly: AI Digital Business Card Platform India",
+              "description": "Aicardly is an AI digital business card platform built in India by Webkik Services, helping professionals share contacts and capture leads easily.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/about-us#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/about-us#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "About Us",
+                  "item": "https://aicardly.com/about-us"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/about-us#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Is Aicardly made in India?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Aicardly is built and operated by Webkik Services in New Delhi, India."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who founded Aicardly?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Aicardly is built by Webkik Services and led by its founder, Shubham Khurana."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who uses Aicardly?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Founders, consultants, real estate professionals, creators, coaches, agencies, doctors and clinics, sales teams and event professionals."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What is an AI digital business card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/contact-us": {
-      "title": "Contact Aicardly: AI Digital Business Card Support",
-      "description": "Contact Aicardly for help with your AI digital business card or metal NFC card. Call +91-9868698698 or email us. Based in Tagore Garden, Delhi."
+      "title": "Contact Aicardly | Digital Business Card Support",
+      "description": "Need help with your digital business card? Call +91-9868698698, email supportaicardly@gmail.com or visit us in Tagore Garden, Delhi.",
+      "faqs": [
+        {
+          "q": "How do I contact Aicardly support?",
+          "a": "Call +91-9868698698 or email supportaicardly@gmail.com."
+        },
+        {
+          "q": "Where is Aicardly located?",
+          "a": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi – 110027."
+        },
+        {
+          "q": "How do I delete my account?",
+          "a": "Use the Delete Account link in the footer, or contact support."
+        }
+      ],
+      "faqHeading": "Contact Aicardly Support: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "ContactPage",
+              "@id": "https://aicardly.com/contact-us#webpage",
+              "url": "https://aicardly.com/contact-us",
+              "name": "Contact Aicardly | Digital Business Card Support",
+              "description": "Need help with your digital business card? Call +91-9868698698, email supportaicardly@gmail.com or visit us in Tagore Garden, Delhi.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/contact-us#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/contact-us#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Contact Us",
+                  "item": "https://aicardly.com/contact-us"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/contact-us#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "How do I contact Aicardly support?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Call +91-9868698698 or email supportaicardly@gmail.com."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Where is Aicardly located?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi – 110027."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How do I delete my account?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Use the Delete Account link in the footer, or contact support."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/faqs": {
       "title": "Digital Business Card FAQs: NFC, Pricing & AI | Aicardly",
-      "description": "Digital business card FAQs: how NFC cards work, free trial, pricing, custom links and the AI chat widget. Get quick answers before you create your card."
+      "description": "Answers on how NFC cards work, the free trial, pricing, custom links and the AI chat widget. Everything to know before creating your Aicardly card.",
+      "faqs": [
+        {
+          "q": "What is an AI digital business card?",
+          "a": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
+        },
+        {
+          "q": "How does an NFC business card work?",
+          "a": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
+        },
+        {
+          "q": "Do visitors need to install an app?",
+          "a": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
+        },
+        {
+          "q": "How long does it take to create a card?",
+          "a": "About 60 seconds. Add your name, designation, company, phone and photo, pick a theme and your card is live. You can see a live preview before you sign up."
+        },
+        {
+          "q": "Can I edit my card after sharing it?",
+          "a": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
+        },
+        {
+          "q": "Is there a free trial?",
+          "a": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+        },
+        {
+          "q": "How much does Aicardly cost?",
+          "a": "Plans start at ₹99 a month plus GST for the Digital Card plan. Smart AI Card is ₹199 a month and AI Agent Pro is ₹1,999 a month, both plus GST."
+        },
+        {
+          "q": "Is GST included in the price?",
+          "a": "No. All plan prices are plus GST."
+        },
+        {
+          "q": "How does the AI chat widget work?",
+          "a": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
+        },
+        {
+          "q": "Can I get a custom link like aicardly.com/yourname?",
+          "a": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
+        },
+        {
+          "q": "Can I see who viewed my card?",
+          "a": "Yes. Visit analytics in your dashboard show card views and the leads your card has captured."
+        },
+        {
+          "q": "Who uses Aicardly?",
+          "a": "Founders, consultants, real estate professionals, creators, coaches, agencies, doctors and clinics, sales teams and event professionals."
+        },
+        {
+          "q": "Is Aicardly made in India?",
+          "a": "Yes. Aicardly is built and operated by Webkik Services in New Delhi, India."
+        },
+        {
+          "q": "How is my data used by the AI?",
+          "a": "See our How our AI uses data page and Data Processing Addendum for full details."
+        }
+      ],
+      "faqHeading": "Digital Business Card FAQs: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/faqs#webpage",
+              "url": "https://aicardly.com/faqs",
+              "name": "Digital Business Card FAQs: NFC, Pricing & AI | Aicardly",
+              "description": "Answers on how NFC cards work, the free trial, pricing, custom links and the AI chat widget. Everything to know before creating your Aicardly card.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/faqs#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/faqs#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "FAQs",
+                  "item": "https://aicardly.com/faqs"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/faqs#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is an AI digital business card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How does an NFC business card work?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do visitors need to install an app?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How long does it take to create a card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "About 60 seconds. Add your name, designation, company, phone and photo, pick a theme and your card is live. You can see a live preview before you sign up."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I edit my card after sharing it?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is there a free trial?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How much does Aicardly cost?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Plans start at ₹99 a month plus GST for the Digital Card plan. Smart AI Card is ₹199 a month and AI Agent Pro is ₹1,999 a month, both plus GST."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is GST included in the price?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. All plan prices are plus GST."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How does the AI chat widget work?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I get a custom link like aicardly.com/yourname?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I see who viewed my card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Visit analytics in your dashboard show card views and the leads your card has captured."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who uses Aicardly?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Founders, consultants, real estate professionals, creators, coaches, agencies, doctors and clinics, sales teams and event professionals."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is Aicardly made in India?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Aicardly is built and operated by Webkik Services in New Delhi, India."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How is my data used by the AI?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "See our How our AI uses data page and Data Processing Addendum for full details."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/privacy-policy": {
-      "title": "Aicardly Privacy Policy: How We Protect Your Data",
-      "description": "Read the Aicardly privacy policy to learn how we collect, use and protect your personal data when you use our AI digital business card platform."
+      "title": "Privacy Policy | Aicardly",
+      "description": "How Aicardly by Webkik Services collects, uses and protects your personal data when you create and share a digital business card.",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/privacy-policy#webpage",
+              "url": "https://aicardly.com/privacy-policy",
+              "name": "Privacy Policy | Aicardly",
+              "description": "How Aicardly by Webkik Services collects, uses and protects your personal data when you create and share a digital business card.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/privacy-policy#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/privacy-policy#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Privacy Policy",
+                  "item": "https://aicardly.com/privacy-policy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/terms-conditions": {
-      "title": "Aicardly Terms and Conditions: Terms of Use",
-      "description": "Read the Aicardly terms and conditions covering account use, plans, payments and acceptable use of our AI digital business card and NFC card services."
+      "title": "Terms & Conditions | Aicardly",
+      "description": "Terms for using Aicardly digital business cards, AI assistant, metal NFC cards and digital invites, operated by Webkik Services, Delhi.",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/terms-conditions#webpage",
+              "url": "https://aicardly.com/terms-conditions",
+              "name": "Terms & Conditions | Aicardly",
+              "description": "Terms for using Aicardly digital business cards, AI assistant, metal NFC cards and digital invites, operated by Webkik Services, Delhi.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/terms-conditions#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/terms-conditions#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Terms & Conditions",
+                  "item": "https://aicardly.com/terms-conditions"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/refund-policy": {
-      "title": "Aicardly Refund Policy: Plans & Metal NFC Cards",
-      "description": "Read the Aicardly refund policy for digital card plans and metal NFC card orders, including eligibility, timelines and how to request a refund."
+      "title": "Refund Policy | Aicardly",
+      "description": "Read the Aicardly refund policy for subscription plans and metal NFC card orders before you buy.",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/refund-policy#webpage",
+              "url": "https://aicardly.com/refund-policy",
+              "name": "Refund Policy | Aicardly",
+              "description": "Read the Aicardly refund policy for subscription plans and metal NFC card orders before you buy.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/refund-policy#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/refund-policy#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Refund Policy",
+                  "item": "https://aicardly.com/refund-policy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/shipping-policy": {
-      "title": "Aicardly Shipping Policy: Metal NFC Card Delivery",
-      "description": "Read the Aicardly shipping policy for metal NFC cards: delivery across India in 5–7 working days, tracking, and free replacement for damaged cards."
+      "title": "Shipping Policy: Metal NFC Card Delivery | Aicardly",
+      "description": "Metal NFC cards ship across India and arrive in 5 to 7 working days. Read how Aicardly handles dispatch and delivery.",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/shipping-policy#webpage",
+              "url": "https://aicardly.com/shipping-policy",
+              "name": "Shipping Policy: Metal NFC Card Delivery | Aicardly",
+              "description": "Metal NFC cards ship across India and arrive in 5 to 7 working days. Read how Aicardly handles dispatch and delivery.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/shipping-policy#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/shipping-policy#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Shipping Policy",
+                  "item": "https://aicardly.com/shipping-policy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/cancellation-policy": {
-      "title": "Aicardly Cancellation Policy: Plans & Orders",
-      "description": "Read the Aicardly cancellation policy to learn how to cancel your digital business card plan or metal NFC card order and what happens next."
+      "title": "Cancellation Policy | Aicardly",
+      "description": "How to cancel your Aicardly subscription or metal NFC card order, and what happens to your digital card after cancellation.",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/cancellation-policy#webpage",
+              "url": "https://aicardly.com/cancellation-policy",
+              "name": "Cancellation Policy | Aicardly",
+              "description": "How to cancel your Aicardly subscription or metal NFC card order, and what happens to your digital card after cancellation.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/cancellation-policy#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/cancellation-policy#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Cancellation Policy",
+                  "item": "https://aicardly.com/cancellation-policy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/data-processing-addendum": {
       "title": "Data Processing Addendum (DPA) | Aicardly",
-      "description": "Read the Aicardly data processing addendum (DPA) explaining how we process personal data on your behalf when you use our digital business card platform."
+      "description": "Aicardly's Data Processing Addendum explains how customer and lead data is processed, stored and protected.",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/data-processing-addendum#webpage",
+              "url": "https://aicardly.com/data-processing-addendum",
+              "name": "Data Processing Addendum (DPA) | Aicardly",
+              "description": "Aicardly's Data Processing Addendum explains how customer and lead data is processed, stored and protected.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/data-processing-addendum#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/data-processing-addendum#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Data Processing Addendum",
+                  "item": "https://aicardly.com/data-processing-addendum"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/ai-data-privacy": {
-      "title": "AI Data Privacy: How Aicardly's AI Uses Your Data",
-      "description": "AI data privacy at Aicardly: learn how our AI assistant uses, stores and protects the information on your digital business card and visitor chats."
+      "title": "How Our AI Uses Your Data | Aicardly",
+      "description": "Learn what data the Aicardly AI assistant uses to answer visitors, what it stores and how you stay in control of it.",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/ai-data-privacy#webpage",
+              "url": "https://aicardly.com/ai-data-privacy",
+              "name": "How Our AI Uses Your Data | Aicardly",
+              "description": "Learn what data the Aicardly AI assistant uses to answer visitors, what it stores and how you stay in control of it.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/ai-data-privacy#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/ai-data-privacy#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "How Our AI Uses Data",
+                  "item": "https://aicardly.com/ai-data-privacy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/register": {
-      "title": "Create Digital Business Card Free: Sign Up | Aicardly",
-      "description": "Create digital business card free in seconds: add your details, pick a theme and share by QR, NFC or link. No credit card needed, 24-hour free trial."
+      "title": "Create Your Free Digital Business Card | Aicardly",
+      "description": "Sign up free and build your AI digital business card in 60 seconds. No credit card. Share by QR, NFC or link and get leads 24/7.",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/register#webpage",
+              "url": "https://aicardly.com/register",
+              "name": "Create Your Free Digital Business Card | Aicardly",
+              "description": "Sign up free and build your AI digital business card in 60 seconds. No credit card. Share by QR, NFC or link and get leads 24/7.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/register#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/register#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Create Your Card",
+                  "item": "https://aicardly.com/register"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "/login": {
       "title": "Sign In | Aicardly",
@@ -163,24 +2205,1190 @@
       "noindex": true
     },
     "/invites": {
-      "title": "Free Digital Invites: Wedding & Birthday | Aicardly",
-      "description": "Create free digital invites for weddings, birthdays, Diwali and more. Add RSVP, venue map and AI host, then share one link on WhatsApp in minutes.",
+      "title": "Free Digital Invitation Card Maker | Aicardly Invites",
+      "description": "Create free digital invites for weddings, birthdays, Diwali and more. Share one link on WhatsApp with RSVP, venue map and an AI host. Ready in minutes.",
       "jsonld": [
         {
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
+          "@graph": [
             {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://aicardly.com/"
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://aicardly.com/logo.png"
+              },
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in/"
+              },
+              "founder": {
+                "@type": "Person",
+                "name": "Shubham Khurana",
+                "url": "https://aicardly.com/shubham-khurana"
+              },
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-98686-98698",
+              "taxID": "07CXYPK0037Q2ZN",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer support",
+                  "telephone": "+91-98686-98698",
+                  "email": "supportaicardly@gmail.com",
+                  "areaServed": "IN",
+                  "availableLanguage": [
+                    "English",
+                    "Hindi"
+                  ]
+                }
+              ],
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ]
             },
             {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Digital Invites",
-              "item": "https://aicardly.com/invites"
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "inLanguage": "en-IN",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/invites#webpage",
+              "url": "https://aicardly.com/invites",
+              "name": "Free Digital Invitation Card Maker | Aicardly Invites",
+              "description": "Create free digital invites for weddings, birthdays, Diwali and more. Share one link on WhatsApp with RSVP, venue map and an AI host. Ready in minutes.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/invites#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/invites#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Digital Invites",
+                  "item": "https://aicardly.com/invites"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/invites#service",
+              "name": "Aicardly Digital Invites",
+              "serviceType": "Digital invitation card",
+              "provider": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "areaServed": "IN",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/invites#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Are Aicardly digital invites free?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, you can create digital invites for free."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can guests RSVP from the invite?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Guests RSVP from the same link and you see the responses."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I share the invite on WhatsApp?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every invite is one link you can share on WhatsApp, SMS or social media."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What does the AI host do?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It answers guests' questions about the event, such as timings and directions to the venue."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Which events can I create invites for?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Weddings, birthdays, Diwali and other festivals, anniversaries and corporate events."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Are Aicardly digital invites free?",
+          "a": "Yes, you can create digital invites for free."
+        },
+        {
+          "q": "Can guests RSVP from the invite?",
+          "a": "Yes. Guests RSVP from the same link and you see the responses."
+        },
+        {
+          "q": "Can I share the invite on WhatsApp?",
+          "a": "Yes. Every invite is one link you can share on WhatsApp, SMS or social media."
+        },
+        {
+          "q": "What does the AI host do?",
+          "a": "It answers guests' questions about the event, such as timings and directions to the venue."
+        },
+        {
+          "q": "Which events can I create invites for?",
+          "a": "Weddings, birthdays, Diwali and other festivals, anniversaries and corporate events."
+        }
+      ],
+      "faqHeading": "Digital Invitation Cards for Weddings, Birthdays & Festivals: FAQs"
+    },
+    "/delete-account": {
+      "title": "Delete Your Aicardly Account | Aicardly",
+      "description": "How to delete your Aicardly account and digital business card, and what happens to your data when you do."
+    },
+    "/ai-digital-card": {
+      "title": "Create Your AI Digital Business Card Free | Aicardly",
+      "description": "Claim your own link like aicardly.com/your-name, design your AI digital business card online and get it live free for 24 hours. No sign-up, no payment.",
+      "faqs": [
+        {
+          "q": "Is the AI digital card really free?",
+          "a": "Yes. Type your name to claim your link, design your card and it goes live free for 24 hours. No payment and no card details are asked. To keep it live after that, pick a plan from ₹99 a month plus GST."
+        },
+        {
+          "q": "What will my card link look like?",
+          "a": "Your link is aicardly.com/your-name, made from your name as you type it. You can change it before you create the card, and we tell you at once if it is free."
+        },
+        {
+          "q": "Do I need to sign up?",
+          "a": "No. When you create the card you give your name, email and WhatsApp number, and confirm the number with a 6-digit code we send on WhatsApp. We email you your card link and a link to set your password, and you can also sign in with a WhatsApp code."
+        },
+        {
+          "q": "What happens after 24 hours?",
+          "a": "Your card pauses until you pick a plan. Your link and design are kept, so the card comes back as soon as you upgrade, with features like the AI assistant, AI voice call and lead capture."
+        },
+        {
+          "q": "Can I change my card later?",
+          "a": "Yes. Open your dashboard to change any detail, add services, photos and links, and set up your AI assistant. Everyone with your link always sees the latest version."
+        },
+        {
+          "q": "How do I pay for a plan?",
+          "a": "Payments are handled by Cashfree, a licensed payment gateway. You can pay by UPI, debit or credit card, or net banking. Prices are plus 18% GST."
+        }
+      ],
+      "faqHeading": "AI Digital Card: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/ai-digital-card#webpage",
+              "url": "https://aicardly.com/ai-digital-card",
+              "name": "Create Your AI Digital Business Card Free | Aicardly",
+              "description": "Claim your own link like aicardly.com/your-name, design your AI digital business card online and get it live free for 24 hours. No sign-up, no payment.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/ai-digital-card#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/ai-digital-card#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "AI Digital Card",
+                  "item": "https://aicardly.com/ai-digital-card"
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/ai-digital-card#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Is the AI digital card really free?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Type your name to claim your link, design your card and it goes live free for 24 hours. No payment and no card details are asked. To keep it live after that, pick a plan from ₹99 a month plus GST."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What will my card link look like?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your link is aicardly.com/your-name, made from your name as you type it. You can change it before you create the card, and we tell you at once if it is free."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I need to sign up?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. When you create the card you give your name, email and WhatsApp number, and confirm the number with a 6-digit code we send on WhatsApp. We email you your card link and a link to set your password, and you can also sign in with a WhatsApp code."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What happens after 24 hours?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your card pauses until you pick a plan. Your link and design are kept, so the card comes back as soon as you upgrade, with features like the AI assistant, AI voice call and lead capture."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I change my card later?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Open your dashboard to change any detail, add services, photos and links, and set up your AI assistant. Everyone with your link always sees the latest version."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How do I pay for a plan?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Payments are handled by Cashfree, a licensed payment gateway. You can pay by UPI, debit or credit card, or net banking. Prices are plus 18% GST."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/ai-digital-business-card": {
+      "title": "Buy AI Digital Business Card Online | Aicardly",
+      "description": "Buy an AI digital business card online from ₹99/month + GST. Your own link, QR code and NFC tap sharing, with an AI assistant that answers visitors 24/7.",
+      "faqs": [
+        {
+          "q": "What is an AI digital business card?",
+          "a": "It is your business card as a smart web page at your own link, with a built-in AI assistant. Visitors can save your contact, call or WhatsApp you, see your services and ask the AI questions about your business at any hour."
+        },
+        {
+          "q": "How do I buy an AI digital business card online?",
+          "a": "Open aicardly.com/ai-digital-card, type your name to claim your link, design your card and it goes live free for 24 hours. Then pick a plan from ₹99 a month plus GST and pay securely by UPI, card or net banking."
+        },
+        {
+          "q": "Do my visitors need an app?",
+          "a": "No. Your card opens in any phone browser from your link, QR code or an NFC tap. Nobody needs to install anything."
+        },
+        {
+          "q": "Can I change my card after buying?",
+          "a": "Yes. Edit your details, photos, services and links from your dashboard at any time. Everyone with your link always sees the latest version."
+        },
+        {
+          "q": "Is GST included in the price?",
+          "a": "Prices are shown before GST. 18% GST is added at checkout and shown separately on your invoice."
+        }
+      ],
+      "faqHeading": "AI Digital Business Card Online: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/ai-digital-business-card#webpage",
+              "url": "https://aicardly.com/ai-digital-business-card",
+              "name": "Buy AI Digital Business Card Online | Aicardly",
+              "description": "Buy an AI digital business card online from ₹99/month + GST. Your own link, QR code and NFC tap sharing, with an AI assistant that answers visitors 24/7.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/ai-digital-business-card#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/ai-digital-business-card#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "AI Digital Business Card",
+                  "item": "https://aicardly.com/ai-digital-business-card"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/ai-digital-business-card#service",
+              "name": "AI Digital Business Card Online",
+              "serviceType": "Digital business card",
+              "provider": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "url": "https://aicardly.com/ai-digital-business-card",
+              "areaServed": {
+                "@type": "Country",
+                "name": "India"
+              },
+              "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "99",
+                "highPrice": "1999",
+                "offerCount": "3"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/ai-digital-business-card#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is an AI digital business card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is your business card as a smart web page at your own link, with a built-in AI assistant. Visitors can save your contact, call or WhatsApp you, see your services and ask the AI questions about your business at any hour."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How do I buy an AI digital business card online?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Open aicardly.com/ai-digital-card, type your name to claim your link, design your card and it goes live free for 24 hours. Then pick a plan from ₹99 a month plus GST and pay securely by UPI, card or net banking."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do my visitors need an app?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Your card opens in any phone browser from your link, QR code or an NFC tap. Nobody needs to install anything."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I change my card after buying?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Edit your details, photos, services and links from your dashboard at any time. Everyone with your link always sees the latest version."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is GST included in the price?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Prices are shown before GST. 18% GST is added at checkout and shown separately on your invoice."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/ai-smart-nfc-card": {
+      "title": "Buy AI Smart NFC Card Online | Aicardly",
+      "description": "Buy an AI smart NFC card online. One tap opens your digital business card with an AI assistant, WhatsApp button and Save Contact. Plans from ₹99/month + GST.",
+      "faqs": [
+        {
+          "q": "What is an AI smart NFC card?",
+          "a": "It is a tap-to-share card linked to your Aicardly AI digital business card. A tap with any NFC phone opens your card, where visitors can save your contact, WhatsApp you and ask the AI assistant questions."
+        },
+        {
+          "q": "Does it work with iPhone and Android?",
+          "a": "Yes. Modern iPhones (XS and newer) and most Android phones read NFC. For phones without NFC, your QR code opens the same card."
+        },
+        {
+          "q": "How do I put my card on an NFC card or tag?",
+          "a": "Copy your card link from your dashboard and write it to any NFC card, sticker or key tag with a free NFC writer app. It takes a few seconds and you never need to rewrite it when your details change."
+        },
+        {
+          "q": "Can I update my details after sharing?",
+          "a": "Yes. Change anything in your dashboard and the same tap or link shows the new details immediately."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "You can try the card free for 24 hours. Plans start at ₹99 a month plus GST."
+        }
+      ],
+      "faqHeading": "AI Smart NFC Card Online: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/ai-smart-nfc-card#webpage",
+              "url": "https://aicardly.com/ai-smart-nfc-card",
+              "name": "Buy AI Smart NFC Card Online | Aicardly",
+              "description": "Buy an AI smart NFC card online. One tap opens your digital business card with an AI assistant, WhatsApp button and Save Contact. Plans from ₹99/month + GST.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/ai-smart-nfc-card#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/ai-smart-nfc-card#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "AI Smart NFC Card",
+                  "item": "https://aicardly.com/ai-smart-nfc-card"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/ai-smart-nfc-card#service",
+              "name": "AI Smart NFC Card Online",
+              "serviceType": "Digital business card",
+              "provider": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "url": "https://aicardly.com/ai-smart-nfc-card",
+              "areaServed": {
+                "@type": "Country",
+                "name": "India"
+              },
+              "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "99",
+                "highPrice": "1999",
+                "offerCount": "3"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/ai-smart-nfc-card#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is an AI smart NFC card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is a tap-to-share card linked to your Aicardly AI digital business card. A tap with any NFC phone opens your card, where visitors can save your contact, WhatsApp you and ask the AI assistant questions."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does it work with iPhone and Android?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Modern iPhones (XS and newer) and most Android phones read NFC. For phones without NFC, your QR code opens the same card."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How do I put my card on an NFC card or tag?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Copy your card link from your dashboard and write it to any NFC card, sticker or key tag with a free NFC writer app. It takes a few seconds and you never need to rewrite it when your details change."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I update my details after sharing?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Change anything in your dashboard and the same tap or link shows the new details immediately."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How much does it cost?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You can try the card free for 24 hours. Plans start at ₹99 a month plus GST."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/smart-digital-contactless-card": {
+      "title": "Buy Smart Digital Contactless Card Online | Aicardly",
+      "description": "Buy a smart digital contactless card online. Share your details with a tap, QR scan or link, no app needed. AI assistant included. From ₹99/month + GST.",
+      "faqs": [
+        {
+          "q": "What is a smart digital contactless card?",
+          "a": "It is a digital business card you share without paper: by NFC tap, QR code or link. It opens on any phone and includes an AI assistant that answers visitors' questions."
+        },
+        {
+          "q": "How do people receive my card?",
+          "a": "They tap your NFC card or tag, scan your QR code, or open your link aicardly.com/your-name. The card opens in their browser and they can save your contact in one tap."
+        },
+        {
+          "q": "Is it safe to share?",
+          "a": "Your card only shows the details you choose to add. You can hide or change anything from your dashboard at any time."
+        },
+        {
+          "q": "Can I try it before buying?",
+          "a": "Yes. Your card is free for 24 hours with no payment. After that, plans start at ₹99 a month plus GST."
+        }
+      ],
+      "faqHeading": "Smart Digital Contactless Card Online: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/smart-digital-contactless-card#webpage",
+              "url": "https://aicardly.com/smart-digital-contactless-card",
+              "name": "Buy Smart Digital Contactless Card Online | Aicardly",
+              "description": "Buy a smart digital contactless card online. Share your details with a tap, QR scan or link, no app needed. AI assistant included. From ₹99/month + GST.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/smart-digital-contactless-card#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/smart-digital-contactless-card#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Smart Digital Contactless Card",
+                  "item": "https://aicardly.com/smart-digital-contactless-card"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/smart-digital-contactless-card#service",
+              "name": "Smart Digital Contactless Card Online",
+              "serviceType": "Digital business card",
+              "provider": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "url": "https://aicardly.com/smart-digital-contactless-card",
+              "areaServed": {
+                "@type": "Country",
+                "name": "India"
+              },
+              "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "99",
+                "highPrice": "1999",
+                "offerCount": "3"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/smart-digital-contactless-card#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is a smart digital contactless card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is a digital business card you share without paper: by NFC tap, QR code or link. It opens on any phone and includes an AI assistant that answers visitors' questions."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How do people receive my card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "They tap your NFC card or tag, scan your QR code, or open your link aicardly.com/your-name. The card opens in their browser and they can save your contact in one tap."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is it safe to share?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your card only shows the details you choose to add. You can hide or change anything from your dashboard at any time."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I try it before buying?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Your card is free for 24 hours with no payment. After that, plans start at ₹99 a month plus GST."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/nfc-digital-contactless-card": {
+      "title": "Buy NFC Digital Contactless Card Online | Aicardly",
+      "description": "Buy an NFC digital contactless card online. One tap opens your digital business card with Save Contact, WhatsApp and an AI assistant. From ₹99/month + GST.",
+      "faqs": [
+        {
+          "q": "What is an NFC digital contactless card?",
+          "a": "It is a card with an NFC chip that opens your digital business card when someone taps it with their phone. Your Aicardly card then shows your contact details, WhatsApp button, services and AI assistant."
+        },
+        {
+          "q": "Do all phones support NFC?",
+          "a": "Most Android phones and iPhone XS or newer read NFC. If a phone has no NFC, the person can scan your QR code instead."
+        },
+        {
+          "q": "What happens if my phone number changes?",
+          "a": "Update it in your Aicardly dashboard. The same tap, QR code and link show the new number at once."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "You can try your card free for 24 hours. Plans start at ₹99 a month plus GST."
+        }
+      ],
+      "faqHeading": "NFC Digital Contactless Card Online: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/nfc-digital-contactless-card#webpage",
+              "url": "https://aicardly.com/nfc-digital-contactless-card",
+              "name": "Buy NFC Digital Contactless Card Online | Aicardly",
+              "description": "Buy an NFC digital contactless card online. One tap opens your digital business card with Save Contact, WhatsApp and an AI assistant. From ₹99/month + GST.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/nfc-digital-contactless-card#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/nfc-digital-contactless-card#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "NFC Digital Contactless Card",
+                  "item": "https://aicardly.com/nfc-digital-contactless-card"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/nfc-digital-contactless-card#service",
+              "name": "NFC Digital Contactless Card Online",
+              "serviceType": "Digital business card",
+              "provider": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "url": "https://aicardly.com/nfc-digital-contactless-card",
+              "areaServed": {
+                "@type": "Country",
+                "name": "India"
+              },
+              "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "99",
+                "highPrice": "1999",
+                "offerCount": "3"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/nfc-digital-contactless-card#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is an NFC digital contactless card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is a card with an NFC chip that opens your digital business card when someone taps it with their phone. Your Aicardly card then shows your contact details, WhatsApp button, services and AI assistant."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do all phones support NFC?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Most Android phones and iPhone XS or newer read NFC. If a phone has no NFC, the person can scan your QR code instead."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What happens if my phone number changes?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Update it in your Aicardly dashboard. The same tap, QR code and link show the new number at once."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How much does it cost?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You can try your card free for 24 hours. Plans start at ₹99 a month plus GST."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/digital-business-card-tagore-garden": {
+      "title": "Buy NFC Digital Business Card in Tagore Garden | Aicardly",
+      "description": "Buy an NFC digital business card in Tagore Garden, Delhi. AI digital cards, smart NFC and contactless cards from Aicardly, WZ-52 Tagore Garden. From ₹99/month.",
+      "faqs": [
+        {
+          "q": "Where can I buy an NFC digital business card in Tagore Garden?",
+          "a": "From Aicardly, built by Webkik Services at WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi 110027. Make your card online at aicardly.com or call +91-9868698698 for help."
+        },
+        {
+          "q": "Can I buy an AI digital business card in Tagore Garden?",
+          "a": "Yes. Your Aicardly card includes an AI assistant that answers your customers' questions 24/7. Make it online free for 24 hours, then pick a plan from ₹99 a month plus GST."
+        },
+        {
+          "q": "Do you offer smart NFC and contactless cards in Tagore Garden?",
+          "a": "Yes. Your Aicardly card can be shared by NFC tap, QR code or link. Write your card link to any NFC card or tag for tap sharing, and use the QR code on your counter or brochures."
+        },
+        {
+          "q": "Can someone help me set up my card?",
+          "a": "Yes. Our team is in Tagore Garden. Call or WhatsApp +91-9868698698 and we will help you set up your card."
+        }
+      ],
+      "faqHeading": "NFC Digital Business Card in Tagore Garden: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/digital-business-card-tagore-garden#webpage",
+              "url": "https://aicardly.com/digital-business-card-tagore-garden",
+              "name": "Buy NFC Digital Business Card in Tagore Garden | Aicardly",
+              "description": "Buy an NFC digital business card in Tagore Garden, Delhi. AI digital cards, smart NFC and contactless cards from Aicardly, WZ-52 Tagore Garden. From ₹99/month.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/digital-business-card-tagore-garden#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/digital-business-card-tagore-garden#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Digital Business Card in Tagore Garden",
+                  "item": "https://aicardly.com/digital-business-card-tagore-garden"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/digital-business-card-tagore-garden#service",
+              "name": "NFC Digital Business Card in Tagore Garden",
+              "serviceType": "Digital business card",
+              "provider": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "url": "https://aicardly.com/digital-business-card-tagore-garden",
+              "areaServed": {
+                "@type": "Place",
+                "name": "Tagore Garden, Delhi"
+              },
+              "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "99",
+                "highPrice": "1999",
+                "offerCount": "3"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/digital-business-card-tagore-garden#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Where can I buy an NFC digital business card in Tagore Garden?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "From Aicardly, built by Webkik Services at WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi 110027. Make your card online at aicardly.com or call +91-9868698698 for help."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I buy an AI digital business card in Tagore Garden?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Your Aicardly card includes an AI assistant that answers your customers' questions 24/7. Make it online free for 24 hours, then pick a plan from ₹99 a month plus GST."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do you offer smart NFC and contactless cards in Tagore Garden?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Your Aicardly card can be shared by NFC tap, QR code or link. Write your card link to any NFC card or tag for tap sharing, and use the QR code on your counter or brochures."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can someone help me set up my card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Our team is in Tagore Garden. Call or WhatsApp +91-9868698698 and we will help you set up your card."
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "ProfessionalService",
+              "@id": "https://aicardly.com/digital-business-card-tagore-garden#local",
+              "name": "Aicardly by Webkik Services",
+              "url": "https://aicardly.com/digital-business-card-tagore-garden",
+              "telephone": "+91-9868698698",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band",
+                "addressLocality": "Tagore Garden, New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "priceRange": "₹99–₹1,999",
+              "areaServed": [
+                {
+                  "@type": "Place",
+                  "name": "Tagore Garden Extension, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Rajouri Garden, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Subhash Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Tilak Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Ramesh Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Vishnu Garden, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Khyala, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Hari Nagar, Delhi"
+                }
+              ],
+              "parentOrganization": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "/digital-business-card-west-delhi": {
+      "title": "Buy NFC Digital Contactless Card in West Delhi | Aicardly",
+      "description": "Buy an NFC digital contactless card in West Delhi. AI digital business cards and smart NFC cards from Aicardly, Tagore Garden. Free 24h trial, from ₹99/month.",
+      "faqs": [
+        {
+          "q": "Where can I buy an NFC digital contactless card in West Delhi?",
+          "a": "From Aicardly, made by Webkik Services in Tagore Garden, West Delhi. Make your card online at aicardly.com or call +91-9868698698."
+        },
+        {
+          "q": "Do you serve all of West Delhi?",
+          "a": "Yes. Your card is made online, so it works anywhere. Customers across Rajouri Garden, Janakpuri, Punjabi Bagh, Tilak Nagar, Vikaspuri, Dwarka and nearby areas use Aicardly, and our team in Tagore Garden can help by phone or WhatsApp."
+        },
+        {
+          "q": "Can I get an AI digital business card in West Delhi?",
+          "a": "Yes. Every Aicardly card includes an AI assistant on the paid plans, starting at ₹99 a month plus GST. You can try your card free for 24 hours first."
+        },
+        {
+          "q": "Do I need an app to share it?",
+          "a": "No. Your card opens in any phone browser from an NFC tap, QR code or your link."
+        }
+      ],
+      "faqHeading": "NFC Digital Contactless Card in West Delhi: FAQs",
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://aicardly.com/digital-business-card-west-delhi#webpage",
+              "url": "https://aicardly.com/digital-business-card-west-delhi",
+              "name": "Buy NFC Digital Contactless Card in West Delhi | Aicardly",
+              "description": "Buy an NFC digital contactless card in West Delhi. AI digital business cards and smart NFC cards from Aicardly, Tagore Garden. Free 24h trial, from ₹99/month.",
+              "inLanguage": "en-IN",
+              "isPartOf": {
+                "@id": "https://aicardly.com/#website"
+              },
+              "breadcrumb": {
+                "@id": "https://aicardly.com/digital-business-card-west-delhi#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://aicardly.com/digital-business-card-west-delhi#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://aicardly.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Digital Business Card in West Delhi",
+                  "item": "https://aicardly.com/digital-business-card-west-delhi"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/digital-business-card-west-delhi#service",
+              "name": "NFC Digital Contactless Card in West Delhi",
+              "serviceType": "Digital business card",
+              "provider": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "url": "https://aicardly.com/digital-business-card-west-delhi",
+              "areaServed": {
+                "@type": "Place",
+                "name": "West Delhi, Delhi"
+              },
+              "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "99",
+                "highPrice": "1999",
+                "offerCount": "3"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/digital-business-card-west-delhi#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Where can I buy an NFC digital contactless card in West Delhi?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "From Aicardly, made by Webkik Services in Tagore Garden, West Delhi. Make your card online at aicardly.com or call +91-9868698698."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do you serve all of West Delhi?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Your card is made online, so it works anywhere. Customers across Rajouri Garden, Janakpuri, Punjabi Bagh, Tilak Nagar, Vikaspuri, Dwarka and nearby areas use Aicardly, and our team in Tagore Garden can help by phone or WhatsApp."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I get an AI digital business card in West Delhi?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every Aicardly card includes an AI assistant on the paid plans, starting at ₹99 a month plus GST. You can try your card free for 24 hours first."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I need an app to share it?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Your card opens in any phone browser from an NFC tap, QR code or your link."
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "ProfessionalService",
+              "@id": "https://aicardly.com/digital-business-card-west-delhi#local",
+              "name": "Aicardly by Webkik Services",
+              "url": "https://aicardly.com/digital-business-card-west-delhi",
+              "telephone": "+91-9868698698",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band",
+                "addressLocality": "Tagore Garden, New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110027",
+                "addressCountry": "IN"
+              },
+              "priceRange": "₹99–₹1,999",
+              "areaServed": [
+                {
+                  "@type": "Place",
+                  "name": "Rajouri Garden, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Tagore Garden, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Janakpuri, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Punjabi Bagh, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Tilak Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Subhash Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Vikaspuri, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Paschim Vihar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Uttam Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Moti Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Kirti Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Dwarka, Delhi"
+                }
+              ],
+              "parentOrganization": {
+                "@id": "https://aicardly.com/#organization"
+              }
             }
           ]
         }

@@ -6,7 +6,7 @@ import { COMPANY } from '../PublicFooter';
 // lives there), and /onboarding.
 export const ALLOWED_PATHS = [
   '/', '/login', '/register', '/forgot-password',
-  '/about-us', '/contact-us', '/faqs', '/features', '/pricing', '/metal-nfc-card',
+  '/about-us', '/contact-us', '/faqs', '/features', '/pricing', '/ai-digital-card',
   '/privacy-policy', '/terms-conditions', '/refund-policy', '/shipping-policy', '/cancellation-policy',
 ];
 
@@ -90,7 +90,7 @@ export const recommendFromAnswers = (answers) => {
 };
 
 const FEATURE_LABELS = {
-  vCards: 'Multiple vCards', themes: 'Card Themes', metalNfcCard: 'Premium Metal NFC Card', qrCode: 'QR Code', vcfDownload: 'Add to Phonebook',
+  vCards: 'Multiple vCards', themes: 'Card Themes', qrCode: 'QR Code', vcfDownload: 'Add to Phonebook',
   linkTapTracking: 'Link Tap Analytics', leadCaptureForm: 'Lead Capture Form', whatsappButton: 'WhatsApp Quick Connect',
   seoIndexing: 'SEO Indexing', darkLightMode: 'Dark / Light Mode', hideBranding: 'Hide Branding',
   aiChatWidget: 'AI Chat Widget', aiPersonaConfig: 'AI Persona Config', animatedAvatar: 'Animated AI Avatar',

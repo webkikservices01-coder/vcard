@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Save, User } from 'lucide-react';
+import { Save, User, Trash2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import axios from 'axios';
 import toast from 'react-hot-toast';
@@ -60,6 +60,23 @@ const UserProfile = () => {
       setPasswords({ password: '', confirm: '' });
     } catch { toast.error('Failed to change password'); }
     finally { setSavingPwd(false); }
+  };
+
+  const [deleteText, setDeleteText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const handleDeleteAccount = async () => {
+    if (deleteText.trim().toUpperCase() !== 'DELETE') return;
+    if (!window.confirm('Delete your Aicardly account? This cannot be undone from the app.')) return;
+    setDeleting(true);
+    try {
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/settings/delete-account`, { confirm: 'DELETE' }, { headers: headers() });
+      try { localStorage.removeItem('token'); } catch { /* storage blocked */ }
+      toast.success('Your account has been deleted.');
+      setTimeout(() => window.location.replace('/login'), 800);
+    } catch (err) {
+      toast.error(err.response?.data?.msg || 'Could not delete the account. Please try again.');
+      setDeleting(false);
+    }
   };
 
   const initials = `${profile.firstName?.[0] || ''}${profile.lastName?.[0] || ''}`.toUpperCase() || 'U';
@@ -192,6 +209,39 @@ const UserProfile = () => {
           <GradientButton onClick={handleChangePassword} disabled={savingPwd} className="!w-auto px-6">
             <Save className="w-4 h-4" /><span>{savingPwd ? 'Updating...' : 'Update Password'}</span>
           </GradientButton>
+        </div>
+      </GlassCard>
+
+      {/* Delete account (required by Google Play / App Store for apps with sign-up) */}
+      <GlassCard {...fadeUp(0.26)} className="p-6" style={{ border: '1px solid rgb(239 68 68 / 0.35)' }}>
+        <h3 className="text-sm font-bold mb-2 flex items-center gap-2 text-red-500">
+          <Trash2 className="w-4 h-4" /> Delete account
+        </h3>
+        <p className="text-sm mb-4" style={{ color: 'var(--surface-text-2)' }}>
+          Your account is closed at once: you are signed out everywhere and your card goes offline.
+          Your data is then deleted as described in our <a href="/privacy-policy" className="underline">privacy policy</a>.
+        </p>
+        <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--surface-text)' }}>
+          Type <strong>DELETE</strong> to confirm
+        </label>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input
+            value={deleteText}
+            onChange={(e) => setDeleteText(e.target.value)}
+            autoCapitalize="characters"
+            autoComplete="off"
+            className="min-w-0 flex-1 px-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2 focus:ring-red-400 fast-transition"
+            style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
+            placeholder="DELETE"
+          />
+          <button
+            type="button"
+            onClick={handleDeleteAccount}
+            disabled={deleting || deleteText.trim().toUpperCase() !== 'DELETE'}
+            className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold text-white bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed fast-transition"
+          >
+            <Trash2 className="w-4 h-4" /> {deleting ? 'Deleting...' : 'Delete my account'}
+          </button>
         </div>
       </GlassCard>
     </div>

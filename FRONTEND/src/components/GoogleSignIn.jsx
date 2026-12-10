@@ -24,10 +24,15 @@ function loadScript() {
   });
 }
 
-export default function GoogleSignIn({ isDark, mode = 'signin', onError, onSignedIn }) {
+export default function GoogleSignIn({ isDark, mode = 'signin', onError, onSignedIn, linkPhone = '' }) {
   const box = useRef(null);
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  // Read at sign-in time (the Google button is set up once, so a prop captured then would be stale).
+  const linkRef = useRef(linkPhone);
+  useEffect(() => {
+    linkRef.current = linkPhone;
+  }, [linkPhone]);
 
   useEffect(() => {
     if (!CLIENT_ID) return undefined;
@@ -41,7 +46,7 @@ export default function GoogleSignIn({ isDark, mode = 'signin', onError, onSigne
           callback: async ({ credential }) => {
             setBusy(true);
             try {
-              const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/google`, { credential, acceptTerms: true });
+              const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/google`, { credential, acceptTerms: true, ...(linkRef.current ? { linkPhone: linkRef.current } : {}) });
               localStorage.setItem('token', res.data.token);
               onSignedIn?.(res.data);
               navigate(res.data.created ? '/onboarding' : '/dashboard');

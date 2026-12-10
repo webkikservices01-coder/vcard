@@ -221,13 +221,13 @@ export const Register = () => {
             <motion.h1 variants={slideFromBottom} className={`mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors ${
               isDark ? 'text-white' : 'text-slate-900'
             }`}>
-              Create your account
+              Create Your Free Digital Business Card
             </motion.h1>
 
             <motion.p variants={slideFromBottom} className={`mt-1 text-xs sm:text-sm transition-colors ${
               isDark ? 'text-slate-300' : 'text-slate-600'
             }`}>
-              Design your smart digital card & AI persona in minutes.
+              24-hour free trial · no credit card · live in about 60 seconds
             </motion.p>
 
             {/* Form Fields */}

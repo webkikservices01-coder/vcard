@@ -4,7 +4,7 @@ import { themeTree } from './theme/themeTree.js';
 import { http } from '../utils/http';
 import { QRCodeSVG } from 'qrcode.react';
 import { CARD, saveContact, shareCard, scrollToSection } from './cardData.js';
-import { getImageUrl, siteShot } from '../utils/media';
+import { getImageUrl, siteShot, cloudinarySrcSet, COVER_WIDTHS, COVER_SIZES } from '../utils/media';
 import { openCalendly, CALENDLY_BOOKED } from './CalendlyOverlay';
 import CameraCapture, { fileToJpeg } from '../components/CameraCapture';
 
@@ -837,11 +837,16 @@ export function CoverFit({ src, alt = '', style }) {
   };
   const whole = fit !== 'fill';
   const inset = fit === 'tall' ? '8% 6%' : 0;
+  // The cover is the biggest thing at the top of the card (its LCP): fetched first, and at the
+  // width the screen needs. Both copies use the same srcset and sizes, so they share one download.
+  const srcSet = cloudinarySrcSet(src, COVER_WIDTHS) || undefined;
+  const pick = { srcSet, sizes: srcSet ? COVER_SIZES : undefined, fetchPriority: 'high' };
   return (
     <div ref={ref} aria-hidden={alt ? undefined : true} style={{ position: 'absolute', inset: 0, overflow: 'hidden', ...style }}>
       {whole && (
         <img
           src={src}
+          {...pick}
           alt=""
           aria-hidden="true"
           style={{ position: 'absolute', inset: '-12%', width: '124%', height: '124%', objectFit: 'cover', filter: 'blur(22px) saturate(1.2) brightness(.85)' }}
@@ -849,6 +854,7 @@ export function CoverFit({ src, alt = '', style }) {
       )}
       <img
         src={src}
+        {...pick}
         alt={alt}
         onLoad={onLoad}
         style={{
@@ -1322,9 +1328,9 @@ export function ProductCatalog({ items }) {
   const tint = (pct) => `color-mix(in srgb, currentColor ${pct}%, transparent)`;
   return (
     <section id="products" aria-labelledby="wc-products-heading" style={{ padding: '28px 16px 0', scrollMarginTop: '16px' }}>
-      <h3 id="wc-products-heading" style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: 800 }}>
+      <h2 id="wc-products-heading" style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: 800 }}>
         Products
-      </h3>
+      </h2>
       <SwipeRow
         label="Products"
         itemLabel="Product"
@@ -1411,18 +1417,32 @@ export function TestimonialSlides({ items, pad = 16 }) {
           data-wc-review=""
           style={{ flex: '0 0 82%', maxWidth: '360px', scrollSnapAlign: 'start', margin: 0, display: 'flex', flexDirection: 'column', gap: '12px', padding: '18px 18px 16px', borderRadius: '18px', border: `1px solid ${tint(14)}`, background: tint(5), minWidth: 0 }}
         >
-          <div aria-label={`${t.rating || 5} out of 5 stars`} style={{ display: 'flex', gap: '2px', color: '#F5B400', fontSize: '15px', letterSpacing: '1px' }}>
-            {'★★★★★'.slice(0, Math.max(1, Math.min(5, t.rating || 5)))}
-            <span style={{ opacity: 0.25 }}>{'★★★★★'.slice(0, 5 - Math.max(1, Math.min(5, t.rating || 5)))}</span>
-          </div>
-          <blockquote style={{ margin: 0, flex: 1, fontSize: '14px', lineHeight: 1.6, opacity: 0.88, display: '-webkit-box', WebkitLineClamp: 7, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-            “{t.q}”
-          </blockquote>
+          {t.kind === 'story' ? (
+            // A case story the owner wrote: headline + story, no stars or quote marks.
+            <>
+              <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', opacity: 0.6 }}>Client story</span>
+              {t.h ? <p style={{ margin: 0, fontSize: '16px', fontWeight: 700, lineHeight: 1.35 }}>{t.h}</p> : null}
+              <p style={{ margin: 0, flex: 1, fontSize: '14px', lineHeight: 1.6, opacity: 0.85, display: '-webkit-box', WebkitLineClamp: 6, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{t.q}</p>
+            </>
+          ) : (
+            <>
+              <div aria-label={`${t.rating || 5} out of 5 stars`} style={{ display: 'flex', gap: '2px', color: '#F5B400', fontSize: '15px', letterSpacing: '1px' }}>
+                {'★★★★★'.slice(0, Math.max(1, Math.min(5, t.rating || 5)))}
+                <span style={{ opacity: 0.25 }}>{'★★★★★'.slice(0, 5 - Math.max(1, Math.min(5, t.rating || 5)))}</span>
+              </div>
+              <blockquote style={{ margin: 0, flex: 1, fontSize: '14px', lineHeight: 1.6, opacity: 0.88, display: '-webkit-box', WebkitLineClamp: 7, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                “{t.q}”
+              </blockquote>
+            </>
+          )}
           <figcaption style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
             <span style={{ width: '36px', height: '36px', borderRadius: '50%', flexShrink: 0, overflow: 'hidden', display: 'grid', placeItems: 'center', fontSize: '13px', fontWeight: 800, background: tint(14) }}>
               {t.photo ? <img src={t.photo} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : t.i || '★'}
             </span>
-            <span style={{ fontSize: '14px', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.n || 'Client'}</span>
+            <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <span style={{ fontSize: '14px', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.n || 'Client'}</span>
+              {t.c ? <span style={{ fontSize: '12px', opacity: 0.65, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.c}</span> : null}
+            </span>
           </figcaption>
         </figure>
       ))}
@@ -1553,12 +1573,13 @@ export function SwipeRow({ style, children, label = 'Projects', itemLabel = 'Pro
         {pos.n > 1 && arrow(1)}
       </div>
       {pos.n > 1 && (
-        <div className="wc-swipe-dots" role="tablist" aria-label={label}>
+        <div className="wc-swipe-dots" role={pos.n <= 10 ? 'tablist' : undefined} aria-label={label}>
           {pos.n <= 10 ? (
             Array.from({ length: pos.n }, (_, k) => (
               <button
                 key={k}
                 type="button"
+                role="tab"
                 aria-label={`${itemLabel} ${k + 1}`}
                 aria-selected={k === pos.i}
                 className={k === pos.i ? 'on' : ''}
@@ -2051,7 +2072,7 @@ export function CustomSections({ headStyle, boxStyle, pad = '28px 16px 0' }) {
   if (!list.length) return null;
   return list.map((s) => (
     <div key={s._id || s.title} style={{ padding: pad }}>
-      <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: 700, ...headStyle }}>{s.title}</h3>
+      <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: 700, ...headStyle }}>{s.title}</h2>
       {s.content && s.content.trim() ? (
         <div style={{ fontSize: '15px', lineHeight: 1.6, ...boxStyle }}>
           <SafeHtml html={s.content} />

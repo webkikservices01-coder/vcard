@@ -596,11 +596,14 @@ export function AuroraAI(props) {
       </div>
       {f?.profile ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '6px',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '18px 16px 10px',
               marginTop: '6px',
               borderBottom: '1px solid rgba(255,255,255,.08)',
@@ -638,9 +641,9 @@ export function AuroraAI(props) {
           </div>
           {CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
                 {'Profile'}
-              </h3>
+              </h2>
               <div
                 style={{
                   padding: '16px',
@@ -734,26 +737,26 @@ export function AuroraAI(props) {
         <>
           {CARD.services.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
                 {'Services'}
-              </h3>
+              </h2>
               <ServiceSlides items={CARD.services} />
             </div>
           ) : null}
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
                 {'Testimonials'}
-              </h3>
+              </h2>
               <TestimonialSlides items={CARD.testimonials} />
             </div>
           ) : null}
           {CARD.projects.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
                 {'Projects'}
-              </h3>
+              </h2>
               <SwipeRow
                 style={{
                   display: 'flex',
@@ -850,9 +853,9 @@ export function AuroraAI(props) {
           ) : null}
           {CARD.reels.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
                 {'Featured Videos'}
-              </h3>
+              </h2>
               <div
                 data-wc-reels="1"
                 style={{ display: 'flex', gap: '10px', overflowX: 'auto', scrollbarWidth: 'none', marginRight: '-16px' }}
@@ -932,17 +935,17 @@ export function AuroraAI(props) {
           ) : null}
           {CARD.photos.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
                 {'Portfolio'}
-              </h3>
+              </h2>
               <PhotoSlides items={CARD.photos} />
             </div>
           ) : null}
           {CARD.showEnquiry ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
                 {'Contact'}
-              </h3>
+              </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <EnquiryForm
                   fieldStyle={{
@@ -991,9 +994,9 @@ export function AuroraAI(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '20px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
                 {'QR code'}
-              </h3>
+              </h2>
               <div
                 style={{
                   display: 'flex',
@@ -1798,11 +1801,14 @@ export function MinimalPro(props) {
       </div>
       {f?.profile ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '18px',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '0 16px',
               marginTop: '20px',
               borderBottom: '1px solid #E2E8F0',
@@ -1835,7 +1841,7 @@ export function MinimalPro(props) {
           </div>
           {CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 10px', fontSize: '18px', fontWeight: '600', letterSpacing: '-0.01em' }}>{'Profile'}</h3>
+              <h2 style={{ margin: '0 0 10px', fontSize: '18px', fontWeight: '600', letterSpacing: '-0.01em' }}>{'Profile'}</h2>
               {CARD.bio ? (
                 <p data-bio="1" style={{ margin: '0', fontSize: '16px', lineHeight: '1.65', color: '#334155' }}>
                   {CARD.bio}
@@ -1908,20 +1914,20 @@ export function MinimalPro(props) {
         <>
           {CARD.services.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: '600' }}>{'Services'}</h3>
+              <h2 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: '600' }}>{'Services'}</h2>
               <ServiceSlides items={CARD.services} />
             </div>
           ) : null}
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: '600' }}>{'Testimonials'}</h3>
+              <h2 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: '600' }}>{'Testimonials'}</h2>
               <TestimonialSlides items={CARD.testimonials} />
             </div>
           ) : null}
           {CARD.projects.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: '600' }}>{'Projects'}</h3>
+              <h2 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: '600' }}>{'Projects'}</h2>
               <SwipeRow
                 style={{
                   display: 'flex',
@@ -2012,7 +2018,7 @@ export function MinimalPro(props) {
           ) : null}
           {CARD.reels.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'Featured Videos'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'Featured Videos'}</h2>
               <div
                 data-wc-reels="1"
                 style={{ display: 'flex', gap: '10px', overflowX: 'auto', scrollbarWidth: 'none', marginRight: '-16px' }}
@@ -2092,13 +2098,13 @@ export function MinimalPro(props) {
           ) : null}
           {CARD.photos.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'Portfolio'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'Portfolio'}</h2>
               <PhotoSlides items={CARD.photos} />
             </div>
           ) : null}
           {CARD.showEnquiry ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'Contact'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'Contact'}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <EnquiryForm
                   fieldStyle={{ height: '56px', borderRadius: '10px', border: '1px solid #CBD5E1' }}
@@ -2142,7 +2148,7 @@ export function MinimalPro(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'QR code'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'QR code'}</h2>
               <div
                 style={{
                   display: 'flex',
@@ -2980,11 +2986,14 @@ export function NeoBrutal(props) {
       </div>
       {f?.profile ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '8px',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '12px 16px',
               marginTop: '18px',
               borderTop: '2px solid #111',
@@ -3022,7 +3031,7 @@ export function NeoBrutal(props) {
           </div>
           {CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3
+              <h2
                 style={{
                   display: 'inline-block',
                   margin: '0 0 14px',
@@ -3036,7 +3045,7 @@ export function NeoBrutal(props) {
                 }}
               >
                 {'Profile'}
-              </h3>
+              </h2>
               <div
                 style={{
                   padding: '16px',
@@ -3128,7 +3137,7 @@ export function NeoBrutal(props) {
         <>
           {CARD.services.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3
+              <h2
                 style={{
                   display: 'inline-block',
                   margin: '0 0 14px',
@@ -3142,14 +3151,14 @@ export function NeoBrutal(props) {
                 }}
               >
                 {'Services'}
-              </h3>
+              </h2>
               <ServiceSlides items={CARD.services} />
             </div>
           ) : null}
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3
+              <h2
                 style={{
                   display: 'inline-block',
                   margin: '0 0 14px',
@@ -3163,13 +3172,13 @@ export function NeoBrutal(props) {
                 }}
               >
                 {'Testimonials'}
-              </h3>
+              </h2>
               <TestimonialSlides items={CARD.testimonials} />
             </div>
           ) : null}
           {CARD.projects.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3
+              <h2
                 style={{
                   display: 'inline-block',
                   margin: '0 0 14px',
@@ -3183,7 +3192,7 @@ export function NeoBrutal(props) {
                 }}
               >
                 {'Projects'}
-              </h3>
+              </h2>
               <SwipeRow
                 style={{
                   display: 'flex',
@@ -3280,7 +3289,7 @@ export function NeoBrutal(props) {
           ) : null}
           {CARD.reels.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3
+              <h2
                 style={{
                   display: 'inline-block',
                   margin: '0 0 14px',
@@ -3294,7 +3303,7 @@ export function NeoBrutal(props) {
                 }}
               >
                 {'Featured Videos'}
-              </h3>
+              </h2>
               <div
                 data-wc-reels="1"
                 style={{
@@ -3382,7 +3391,7 @@ export function NeoBrutal(props) {
           ) : null}
           {CARD.photos.length > 0 ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3
+              <h2
                 style={{
                   display: 'inline-block',
                   margin: '0 0 14px',
@@ -3396,13 +3405,13 @@ export function NeoBrutal(props) {
                 }}
               >
                 {'Portfolio'}
-              </h3>
+              </h2>
               <PhotoSlides items={CARD.photos} />
             </div>
           ) : null}
           {CARD.showEnquiry ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3
+              <h2
                 style={{
                   display: 'inline-block',
                   margin: '0 0 14px',
@@ -3416,7 +3425,7 @@ export function NeoBrutal(props) {
                 }}
               >
                 {'Contact'}
-              </h3>
+              </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingRight: '4px' }}>
                 <EnquiryForm
                   fieldStyle={{ height: '56px', borderRadius: '10px', background: '#FFF', border: '2px solid #111' }}
@@ -3460,7 +3469,7 @@ export function NeoBrutal(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3
+              <h2
                 style={{
                   display: 'inline-block',
                   margin: '0 0 14px',
@@ -3474,7 +3483,7 @@ export function NeoBrutal(props) {
                 }}
               >
                 {'QR code'}
-              </h3>
+              </h2>
               <div
                 style={{
                   display: 'flex',

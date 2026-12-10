@@ -71,6 +71,15 @@ const forgotLimiter = rateLimit({
   message: { msg: 'Too many requests. Please wait a few minutes and try again.' },
 });
 
+// WhatsApp sign-in codes sent per IP (each one is a paid WhatsApp message).
+const otpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { msg: 'Too many codes requested. Please wait a few minutes and try again.' },
+});
+
 // Card orders: new payment link / resend link / resend card (each sends email + WhatsApp).
 const cardOrderLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -80,6 +89,16 @@ const cardOrderLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { msg: 'Too many requests. Please wait a few minutes and try again.' },
+});
+
+// Turns of a browser-voice AI call (one request per sentence the caller says; a 5-minute call is
+// ~30-60). The call itself is limited by aiCallLimiter at /start and by its minutes.
+const aiTurnLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  limit: 150,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { msg: 'Too many messages. Please wait a moment and try again.' },
 });
 
 // Starting a live AI call (each one costs per minute).
@@ -100,4 +119,4 @@ const upgradeLimiter = rateLimit({
   message: { msg: 'Too many requests. Please wait a few minutes and try again.' },
 });
 
-module.exports = { upgradeLimiter, aiCallLimiter, authLimiter, forgotLimiter, platformChatLimiter, platformLeadLimiter, themeLimiter, enquiryLimiter, cardChatLimiter, feedbackLimiter, cardOrderLimiter };
+module.exports = { aiTurnLimiter, otpLimiter, upgradeLimiter, aiCallLimiter, authLimiter, forgotLimiter, platformChatLimiter, platformLeadLimiter, themeLimiter, enquiryLimiter, cardChatLimiter, feedbackLimiter, cardOrderLimiter };

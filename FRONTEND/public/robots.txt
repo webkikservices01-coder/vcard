@@ -11,6 +11,7 @@ Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /verify-email
 Disallow: /api/
+Disallow: /_pre/
 Disallow: /*?utm_
 Disallow: /*?ref=
 
@@ -33,6 +34,7 @@ Disallow: /onboarding
 Disallow: /login
 Disallow: /forgot-password
 Disallow: /api/
+Disallow: /_pre/
 
 # ---------- Sitemap ----------
 Sitemap: https://aicardly.com/sitemap.xml

@@ -389,11 +389,14 @@ export function EditorialArchitect(props) {
       </div>
       {f?.above ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '20px',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '0 16px',
               marginTop: '18px',
               borderTop: '1px solid #1C1C1C',
@@ -430,10 +433,10 @@ export function EditorialArchitect(props) {
           {CARD.photos.length > 0 ? (
             <div style={{ padding: '24px 16px 0' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <h3 style={{ margin: '0', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
+                <h2 style={{ margin: '0', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
                   {'Selected '}
                   <i>{'work'}</i>
-                </h3>
+                </h2>
                 <span style={{ fontSize: '12px', letterSpacing: '.14em', textTransform: 'uppercase', color: '#5E5850' }}>
                   {CARD.photos.length + (CARD.photos.length === 1 ? ' image' : ' images')}
                 </span>
@@ -447,9 +450,9 @@ export function EditorialArchitect(props) {
         <>
           {CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? (
             <div style={{ padding: '32px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
                 {'Profile'}
-              </h3>
+              </h2>
 
               {V.bio ? <p style={{ margin: '0', fontSize: '16px', lineHeight: '1.7', color: '#3A3632' }}>{V.bio}</p> : null}
               {V.stats?.length > 0 ? (
@@ -510,26 +513,26 @@ export function EditorialArchitect(props) {
           ) : null}
           {CARD.services.length > 0 ? (
             <div style={{ padding: '36px 16px 0' }}>
-              <h3 style={{ margin: '0 0 4px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
+              <h2 style={{ margin: '0 0 4px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
                 {'Services'}
-              </h3>
+              </h2>
               <ServiceSlides items={CARD.services} />
             </div>
           ) : null}
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 ? (
             <div style={{ padding: '36px 16px 0' }}>
-              <h3 style={{ margin: '0 0 4px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
+              <h2 style={{ margin: '0 0 4px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
                 {'Testimonials'}
-              </h3>
+              </h2>
               <TestimonialSlides items={CARD.testimonials} />
             </div>
           ) : null}
           {CARD.projects.length > 0 ? (
             <div style={{ padding: '36px 0 0' }}>
-              <h3 style={{ margin: '0 16px 14px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
+              <h2 style={{ margin: '0 16px 14px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
                 {'Projects'}
-              </h3>
+              </h2>
               <SwipeRow
                 style={{
                   display: 'flex',
@@ -633,7 +636,7 @@ export function EditorialArchitect(props) {
           ) : null}
           {CARD.reels.length > 0 ? (
             <div style={{ padding: '8px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>{'Featured Videos'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>{'Featured Videos'}</h2>
               <div
                 data-wc-reels="1"
                 style={{ display: 'flex', gap: '10px', overflowX: 'auto', scrollbarWidth: 'none', marginRight: '-16px' }}
@@ -682,9 +685,9 @@ export function EditorialArchitect(props) {
           ) : null}
           {CARD.showEnquiry ? (
             <div style={{ padding: '36px 16px 0' }}>
-              <h3 style={{ margin: '0 0 4px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
+              <h2 style={{ margin: '0 0 4px', fontFamily: "'DM Serif Display',serif", fontWeight: '400', fontSize: '28px' }}>
                 {'Contact'}
-              </h3>
+              </h2>
               <p style={{ margin: '0 0 8px', fontSize: '15px', color: '#5E5850' }}>{'Commissions and collaborations.'}</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 <EnquiryForm

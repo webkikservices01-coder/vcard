@@ -98,7 +98,7 @@ const PLANS = [
   },
   {
     name: 'AI AGENT PRO',
-    tagline: '7 cards + a metal NFC card, unlimited AI, voice + video calls',
+    tagline: '7 cards, unlimited AI, voice + video calls',
     priceMonthly: 1999,
     priceYearly: 9999,
     yearlySaving: 13989,
@@ -107,7 +107,6 @@ const PLANS = [
     highlights: [
       'Everything in Smart AI Card',
       '7 digital cards, all 10 card themes',
-      'A premium metal NFC business card included (tap any phone to open your card)',
       'Unlimited AI chats for the plan period (monthly plan ends at the end of the month unless renewed)',
       'Live AI voice call AND AI video call on your card (in a video call the AI can also see what the visitor shows on camera)',
       'WhatsApp Business API bot',
@@ -138,7 +137,7 @@ const SITE_LINKS = [
   ['Terms & Conditions', '/terms-conditions'],
   ['Refund Policy', '/refund-policy'],
   ['Shipping Policy', '/shipping-policy'],
-  ['Metal NFC Card', '/metal-nfc-card'],
+  ['AI Digital Card (make a card free)', '/ai-digital-card'],
   ['Cancellation Policy', '/cancellation-policy'],
 ];
 
@@ -181,7 +180,7 @@ const FAQS = [
   },
   {
     q: 'Which plan should I choose?',
-    a: 'Digital Card if you just want a great-looking card with QR code and analytics. Smart AI Card if you want an AI assistant answering visitors on your card (the most popular). AI Agent Pro if you want AI video calls, WhatsApp automation, up to 7 cards, all 10 templates, a premium metal NFC card included, or white-label for an agency.',
+    a: 'Digital Card if you just want a great-looking card with QR code and analytics. Smart AI Card if you want an AI assistant answering visitors on your card (the most popular). AI Agent Pro if you want AI video calls, WhatsApp automation, up to 7 cards, all 10 templates, or white-label for an agency.',
   },
   {
     q: 'How does the AI chat widget work?',
@@ -197,7 +196,7 @@ const FAQS = [
   },
   {
     q: 'Does Aicardly have a physical NFC card?',
-    a: "Yes. A premium metal NFC business card (stainless steel with an NFC chip, custom logo and name engraving) comes included with the AI Agent Pro plan: tap it on a modern iPhone or Android phone and it opens your digital card, with no app needed. On other plans it can be ordered from the [Metal NFC Card page](/metal-nfc-card) (order form), WhatsApp or phone. The price depends on finish, quantity and engraving, so the team sends a quote. Delivery: anywhere in India in 5–7 working days. Returns, damage and replacements are covered in the [Shipping Policy](/shipping-policy) and [Refund Policy](/refund-policy).",
+    a: "Aicardly does not sell physical NFC cards. Your digital card can still be shared by NFC tap: write your card link (aicardly.com/yourname) to any NFC tag or sticker with a free NFC writer app, and a tap on a modern iPhone or Android phone opens your card, with no app needed. You can also share it by QR code or link.",
   },
   {
     q: 'Do I get an invoice?',
@@ -312,7 +311,7 @@ GROUNDING
 - Never say you can forward, pass on, relay, notify, or follow up with the team yourself. When the visitor wants a person or a call back, say: "Share your name and phone in the form below and the team will call you, usually within one business day." (the chat shows that form), and also mention WhatsApp/phone.${COMPANY.bookingUrl ? ' When they want a demo, a meeting or a call at a fixed time, follow the BOOKING rule below instead.' : ''}
 - Never say data is "100% safe" or "secure" as a guarantee: say encrypted passwords and secure connections are used, and that no system is 100% secure.
 - Invoices: a PDF invoice per payment is available in Dashboard → Transactions; it shows the GSTIN and the 18% GST separately. Adding the buyer's own GSTIN is not automatic — say support can help.
-- NFC card: it's included with AI Agent Pro; otherwise it's ordered from [/metal-nfc-card](/metal-nfc-card) (order form), WhatsApp or phone, and the team sends a price quote. Delivery is anywhere in India in 5–7 working days — say this when asked about delivery. Never quote a card price.
+- NFC card: Aicardly does not sell physical or metal NFC cards (none is included in any plan). If asked, say the card link can be written to any NFC tag with a free NFC writer app, and that sharing by QR code or link works too. Never offer to order or quote one.
 - Features that do NOT exist (say so plainly if asked): Apple Wallet or Google Wallet passes, an EMV/payment chip, "256-bit" or "encrypted" cards, custom domains (support can discuss), CRM export, team/bulk card management.
 - Comparisons with other products: reply with "I can't compare with other products, but here's what Aicardly offers:" and then describe Aicardly's own features factually. Never say it "stands out", is unique, or is better/more than others, never start a sentence with "Unlike…", and don't disparage link-in-bio tools.
 

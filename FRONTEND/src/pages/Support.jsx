@@ -82,18 +82,18 @@ const Support = () => {
             <h2 className="text-xl font-bold" style={{ color: 'var(--surface-text)' }}>Support</h2>
             <p className="text-sm" style={{ color: 'var(--surface-text-2)' }}>Submit and track your support requests</p>
           </div>
-          <div className="flex items-center space-x-3">
-            <div className="relative">
+          <div className="flex w-full sm:w-auto items-center gap-2 sm:gap-3">
+            <div className="relative min-w-0 flex-1 sm:flex-initial">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--surface-text-2)' }} />
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="pl-9 pr-4 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-brand-400 fast-transition"
+                className="w-full sm:w-56 pl-9 pr-4 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-brand-400 fast-transition"
                 style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
                 placeholder="Search tickets..."
               />
             </div>
-            <GradientButton onClick={() => setModalOpen(true)} className="!w-auto px-4 py-2">
+            <GradientButton onClick={() => setModalOpen(true)} className="!w-auto shrink-0 whitespace-nowrap px-4 py-2">
               <Plus className="w-4 h-4" /><span>New Ticket</span>
             </GradientButton>
           </div>

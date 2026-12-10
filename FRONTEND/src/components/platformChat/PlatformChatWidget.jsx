@@ -52,7 +52,7 @@ const usePrefersReducedMotion = () => {
 };
 
 // Pages built around a form: on phones the launcher would sit on top of the fields / submit button.
-const AUTH_PATHS = ['/login', '/register', '/forgot-password', '/contact-us', '/metal-nfc-card'];
+const AUTH_PATHS = ['/login', '/register', '/forgot-password', '/contact-us', '/ai-digital-card'];
 
 // A new answer appears word by word (like typing) instead of all at once.
 function RevealText({ text, onDone }) {

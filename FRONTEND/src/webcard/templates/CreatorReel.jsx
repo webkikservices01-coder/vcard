@@ -433,11 +433,14 @@ export function CreatorReel(props) {
       </div>
       {f?.above ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '6px',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '16px 16px 10px',
               marginTop: '6px',
               borderBottom: '1px solid #1F1F1F',
@@ -483,7 +486,7 @@ export function CreatorReel(props) {
                   marginBottom: '12px',
                 }}
               >
-                <h3 style={{ margin: '0', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Featured Videos'}</h3>
+                <h2 style={{ margin: '0', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Featured Videos'}</h2>
               </div>
               <div
                 data-wc-reels="1"
@@ -580,7 +583,7 @@ export function CreatorReel(props) {
         <>
           {CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Profile'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Profile'}</h2>
               <div style={{ padding: '16px', borderRadius: '20px', background: '#161616', border: '1px solid #242424' }}>
                 {V.bio ? <p style={{ margin: '0', fontSize: '16px', lineHeight: '1.6', color: '#E6E6E6' }}>{V.bio}</p> : null}
                 {V.stats?.length > 0 ? (
@@ -651,7 +654,7 @@ export function CreatorReel(props) {
           ) : null}
           {CARD.services.length > 0 ? (
             <div style={{ padding: '28px 0 0' }}>
-              <h3 style={{ margin: '0 16px 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Services'}</h3>
+              <h2 style={{ margin: '0 16px 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Services'}</h2>
               <div style={{ padding: '0 16px' }}>
                 <ServiceSlides items={CARD.services} />
               </div>
@@ -660,7 +663,7 @@ export function CreatorReel(props) {
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 ? (
             <div style={{ padding: '28px 0 0' }}>
-              <h3 style={{ margin: '0 16px 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Testimonials'}</h3>
+              <h2 style={{ margin: '0 16px 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Testimonials'}</h2>
               <div style={{ padding: '0 16px' }}>
                 <TestimonialSlides items={CARD.testimonials} />
               </div>
@@ -668,9 +671,9 @@ export function CreatorReel(props) {
           ) : null}
           {V.brands?.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>
                 {'Brand collaborations'}
-              </h3>
+              </h2>
               <div
                 style={{
                   display: 'flex',
@@ -708,7 +711,7 @@ export function CreatorReel(props) {
           ) : null}
           {CARD.projects.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Projects'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Projects'}</h2>
               <SwipeRow
                 style={{
                   display: 'flex',
@@ -782,13 +785,13 @@ export function CreatorReel(props) {
           ) : null}
           {CARD.photos.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Portfolio'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Portfolio'}</h2>
               <PhotoSlides items={CARD.photos} />
             </div>
           ) : null}
           {CARD.showEnquiry ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Contact'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'Contact'}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <EnquiryForm
                   fieldStyle={{
@@ -834,7 +837,7 @@ export function CreatorReel(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'QR code'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Sora',sans-serif", fontSize: '20px', fontWeight: '700' }}>{'QR code'}</h2>
               <div
                 style={{
                   display: 'flex',

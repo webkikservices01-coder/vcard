@@ -48,8 +48,10 @@ export const setCardIndexing = (allowed) => setMeta('name', 'robots', allowed ? 
 
 // PublicVcard: the card owner's name as the page and link-preview title (same wording as the
 // backend's /api/og tags), in case og.php served the generic tags before its cache was warm.
+// Only when og.php served the generic tags: the backend's own title and description (built from
+// the card's designation, city and services) are kept otherwise.
 export const setCardMeta = (name) => {
-  if (!name) return;
+  if (!name || document.title !== 'Digital Business Card | Aicardly') return;
   const title = `${name} Digital Business Card | Aicardly`;
   const description = `View the ${name} digital business card on Aicardly. Save contact details, explore services and connect on WhatsApp or call in one tap.`;
   document.title = title;
@@ -79,7 +81,7 @@ export default function Seo() {
     else if (slug) canonical = `${SITE}/${slug}`;
 
     setCanonical(isPrivate || page?.noindex ? null : canonical);
-    setMeta('name', 'robots', isPrivate || page?.noindex || (!page && !slug) ? 'noindex, follow' : 'index, follow');
+    setMeta('name', 'robots', isPrivate || page?.noindex || (!page && !slug) ? 'noindex, follow' : 'index, follow, max-image-preview:large');
     setMeta('property', 'og:url', canonical || SITE + '/');
 
     if (isPrivate) document.title = 'Dashboard | Aicardly';

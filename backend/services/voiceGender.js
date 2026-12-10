@@ -19,10 +19,9 @@ async function guessGender(name) {
   if (words.includes('kaur') || ['mrs', 'ms', 'miss', 'smt'].includes(words[0])) return 'female';
   if (words.includes('singh') || ['mr', 'shri'].includes(words[0])) return 'male';
   const first = firstName(name);
-  if (!first || !process.env.ANTHROPIC_API_KEY) return '';
+  const client = require('../utils/llm').getLLM();
+  if (!first || !client) return '';
   try {
-    const Anthropic = require('@anthropic-ai/sdk');
-    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
     const r = await client.messages.create({
       model: MODEL,
       max_tokens: 400,

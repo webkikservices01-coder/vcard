@@ -4,6 +4,7 @@ import { Outlet, useLocation, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Eye, Menu, Bell, User, ChevronDown, Settings, LogOut, Palette, Phone, ShoppingBag, Briefcase, Image as ImageIcon, Star, QrCode, Layout, ListOrdered, Settings2, FolderOpen, ShieldCheck, X, Sparkles, Clapperboard, Inbox, BarChart3, Wrench } from 'lucide-react';
 import Sidebar from './Sidebar';
+import RequestProgress from './RequestProgress';
 import JarvisWidget from './JarvisWidget';
 import ThemeToggle from './ui/ThemeToggle';
 import MeshBackground from './ui/MeshBackground';
@@ -153,6 +154,7 @@ const DashboardLayout = () => {
 
   return (
     <div className="flex h-screen w-full font-['Inter'] relative overflow-hidden" style={{ background: 'var(--surface-bg)' }}>
+      <RequestProgress />
       <style>{`
         @keyframes lightingSlideRightToLeft {
           0% {
@@ -180,8 +182,8 @@ const DashboardLayout = () => {
       {/* Right side container strictly scrollable */}
       <div className="flex-1 flex flex-col h-screen min-w-0 relative overflow-y-auto overflow-x-hidden">
         {/* Header */}
-        <header className="sticky top-0 h-16 flex items-center justify-between px-4 md:px-6 shrink-0 z-40 border-b shadow-sm backdrop-blur-xl" style={{ background: 'color-mix(in srgb, var(--surface-bg) 94%, transparent)', borderColor: 'var(--surface-border)' }}>
-          <div className="flex min-w-0 items-center space-x-3">
+        <header className="sticky top-0 h-16 flex items-center justify-between gap-2 px-2 sm:px-4 md:px-6 shrink-0 z-40 border-b shadow-sm backdrop-blur-xl" style={{ background: 'color-mix(in srgb, var(--surface-bg) 94%, transparent)', borderColor: 'var(--surface-border)' }}>
+          <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-3">
             <IconButton
               onClick={() => setSidebarOpen(true)}
               title="Open menu"
@@ -220,7 +222,7 @@ const DashboardLayout = () => {
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {/* Preview the live card from any dashboard page, in a side panel next to the form. */}
             {cardSlug && (
               <button
@@ -243,9 +245,12 @@ const DashboardLayout = () => {
                 <span>Admin</span>
               </a>
             )}
-            <IconButton title="Notifications" className="hover:text-brand-500 hover:bg-brand-500/10">
-              <Bell className="w-5 h-5" />
-            </IconButton>
+            {/* Not enough room on phones: the page title comes first there. */}
+            <span className="hidden sm:inline-flex">
+              <IconButton title="Notifications" className="hover:text-brand-500 hover:bg-brand-500/10">
+                <Bell className="w-5 h-5" />
+              </IconButton>
+            </span>
 
             {/* User dropdown */}
             <div className="relative" ref={dropdownRef}>
@@ -464,7 +469,9 @@ const DashboardLayout = () => {
             </button>
           </div>
         )}
-        <main className="flex-1 p-4 md:p-6 z-10 animate-lighting-right-to-left">
+        {/* Extra room at the bottom on phones / tablets so the last buttons can scroll clear of
+            the floating "Live preview" and assistant buttons. */}
+        <main className="flex-1 p-4 pb-28 md:p-6 md:pb-28 lg:pb-6 z-10 animate-lighting-right-to-left">
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}

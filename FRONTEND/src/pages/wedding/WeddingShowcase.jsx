@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Heart, Music, MapPin, CalendarHeart, MessageCircleHeart, Share2, Check, ArrowRight } from 'lucide-react';
 import MeshBackground from '../../components/ui/MeshBackground';
 import PublicNav from '../../components/PublicNav';
+import PageFaqs from '../../components/PageFaqs';
 import PublicFooter from '../../components/PublicFooter';
 import { TEMPLATES } from '../../wedding/data/templates';
 import { OCCASIONS, OCCASION_ORDER } from '../../wedding/data/occasions';
@@ -59,7 +60,7 @@ export default function WeddingShowcase() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff6b9d]">Digital Invites</p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl" style={{ color: 'var(--surface-text)' }}>
-            An invite for every celebration
+            Digital Invitation Cards for Weddings, Birthdays & Festivals
           </h1>
           <p className="mx-auto mt-3 max-w-2xl" style={{ color: 'var(--surface-text-2)' }}>
             Weddings, engagements, birthdays, Diwali parties, Griha Pravesh, baby showers and festival wishes. Pick a design, add your details and share one link on WhatsApp — guests RSVP, send wishes and chat with your AI host. Free.
@@ -143,6 +144,7 @@ export default function WeddingShowcase() {
           </Link>
         </section>
       </main>
+      <PageFaqs path="/invites" />
       <PublicFooter />
     </div>
   );

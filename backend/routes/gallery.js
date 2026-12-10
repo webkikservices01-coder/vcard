@@ -1,4 +1,5 @@
 const express = require('express');
+const nextOrder = require('../utils/nextOrder');
 const router = express.Router();
 
 const auth = require('../middleware/auth');
@@ -46,7 +47,7 @@ router.post('/', [auth, upload.single('image')], async (req, res) => {
     try {
         const vcardId = await getOrCreateCardId(req.user.userId);
         const { type, url: videoUrl } = req.body;
-        const count = await Gallery.countDocuments({ vcardId });
+        const count = await nextOrder(Gallery, vcardId);
         
         let url = videoUrl || '';
         let thumbnail = '';
@@ -80,7 +81,7 @@ router.post('/import', auth, async (req, res) => {
         const urls = [...new Set((Array.isArray(req.body?.urls) ? req.body.urls : []).map(String).filter((u) => /^https?:\/\//i.test(u)))].slice(0, 20);
         if (!urls.length) return res.status(400).json({ msg: 'Choose at least one photo.' });
         const vcardId = await getOrCreateCardId(req.user.userId);
-        let order = await Gallery.countDocuments({ vcardId });
+        let order = await nextOrder(Gallery, vcardId);
         const stored = [];
         const queue = [...urls];
         await Promise.all(Array.from({ length: 4 }, async () => {

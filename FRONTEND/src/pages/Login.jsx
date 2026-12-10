@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Lock, ArrowRight, AlertCircle, Loader2, Sparkles } from 'lucide-react';
 import axios from 'axios';
 import GoogleSignIn from '../components/GoogleSignIn';
+import WhatsAppOtpLogin from '../components/WhatsAppOtpLogin';
+import toast from 'react-hot-toast';
 import { setImpersonating } from '../utils/impersonation';
 import { clearThemeCache } from '../utils/themeStudioCache';
 import AuthBrandPanel from '../components/AuthBrandPanel';
@@ -76,18 +78,27 @@ export const Login = () => {
   const [showPwd, setShowPwd] = useState(false);
   // Set when the account exists but the email isn't verified yet: shows the "check your inbox" step.
   const [verifyEmail, setVerifyEmail] = useState('');
+  // Email + password, or a code on WhatsApp.
+  const [method, setMethod] = useState('email');
+  // "Link this number to my account": saved on the account at this sign-in (see /login linkPhone).
+  const [linkPhone, setLinkPhone] = useState('');
   const navigate = useNavigate();
+
+  const signedIn = (token, linked) => {
+    if (linked) toast.success('WhatsApp number linked. Next time you can sign in with WhatsApp OTP.');
+    localStorage.setItem('token', token);
+    setImpersonating(null);
+    clearThemeCache();
+    navigate('/dashboard');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
-      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, { email: form.email.trim().toLowerCase(), password: form.password });
-      localStorage.setItem('token', res.data.token);
-      setImpersonating(null);
-      clearThemeCache();
-      navigate('/dashboard');
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, { email: form.email.trim().toLowerCase(), password: form.password, ...(linkPhone ? { linkPhone } : {}) });
+      signedIn(res.data.token, res.data.linkedPhone);
     } catch (err) {
       if (err.response?.data?.code === 'EMAIL_NOT_VERIFIED') {
         setVerifyEmail(err.response.data.email || form.email.trim().toLowerCase());
@@ -211,8 +222,37 @@ export const Login = () => {
               Your cards and AI persona are waiting.
             </motion.p>
 
-            {/* Form Fields */}
-            <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+            {/* Email or WhatsApp code */}
+            <div role="tablist" aria-label="Sign-in method" className={`mt-6 grid grid-cols-2 gap-1 rounded-xl p-1 text-xs font-semibold ${isDark ? 'bg-white/[0.05]' : 'bg-slate-100'}`}>
+              {[['email', 'Email & password'], ['whatsapp', 'WhatsApp OTP']].map(([k, t]) => (
+                <button
+                  key={k}
+                  type="button"
+                  role="tab"
+                  aria-selected={method === k}
+                  onClick={() => { setMethod(k); setError(''); }}
+                  className={`rounded-lg py-2 transition ${method === k ? (k === 'whatsapp' ? 'bg-[#25D366] text-white shadow' : 'bg-[#E70C65] text-white shadow') : isDark ? 'text-slate-300' : 'text-slate-600'}`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+
+            {method === 'whatsapp' ? (
+              <WhatsAppOtpLogin
+                isDark={isDark}
+                onToken={(t) => signedIn(t)}
+                onUnverified={setVerifyEmail}
+                onLinkRequest={(p) => { setLinkPhone(p); setMethod('email'); setError(''); }}
+              />
+            ) : (
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              {linkPhone && (
+                <p className={`rounded-xl px-3.5 py-2.5 text-xs ${isDark ? 'bg-[#25D366]/10 text-emerald-200' : 'bg-emerald-50 text-emerald-800'}`}>
+                  Sign in once to link <b>{linkPhone}</b> to your account. Next time use WhatsApp OTP.{' '}
+                  <button type="button" onClick={() => setLinkPhone('')} className="underline">Cancel</button>
+                </p>
+              )}
               
               {/* 3. Email (Slide from Left) */}
               <motion.div variants={slideFromLeft}>
@@ -309,7 +349,8 @@ export const Login = () => {
                 </button>
               </motion.div>
             </form>
-            <GoogleSignIn isDark={isDark} mode="signin" onError={setError} onSignedIn={() => { setImpersonating(null); clearThemeCache(); }} />
+            )}
+            <GoogleSignIn isDark={isDark} mode="signin" linkPhone={linkPhone} onError={setError} onSignedIn={(d) => { if (d?.linkedPhone) toast.success('WhatsApp number linked. Next time you can sign in with WhatsApp OTP.'); setImpersonating(null); clearThemeCache(); }} />
 
             {/* 6. Sign Up Redirect Link */}
             <motion.div variants={slideFromBottom} className="mt-6 text-center text-xs">

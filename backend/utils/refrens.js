@@ -1,6 +1,7 @@
 // Refrens invoicing integration — https://www.refrens.com/api/docs/
 // REFRENS_BASE_URL defaults to Refrens' standard API host; override via env if that's wrong.
 const REFRENS_BASE_URL = process.env.REFRENS_BASE_URL || 'https://api.refrens.com';
+const { toE164 } = require('./phone');
 
 const isConfigured = () => Boolean(
     process.env.REFRENS_APP_ID && process.env.REFRENS_APP_SECRET && process.env.REFRENS_URL_KEY
@@ -45,10 +46,11 @@ async function createInvoice(txn, user) {
                 billedTo: {
                     name: user?.name || 'Customer',
                     email: user?.email || undefined,
-                    phone: user?.phone || undefined,
+                    // Refrens wants international format; a bad number would fail the whole invoice.
+                    phone: toE164(user?.phone) || undefined,
                     country: 'IN',
                 },
-                items: [{ name: `${txn.plan} Plan (${txn.billingType || 'Yearly'})`, quantity: 1, ...item }],
+                items: item.lines || [{ name: `${txn.plan} Plan (${txn.billingType || 'Yearly'})`, quantity: 1, ...item }],
                 currency: 'INR',
                 ...(user?.email && {
                     email: {
@@ -58,7 +60,11 @@ async function createInvoice(txn, user) {
             }),
         });
 
-    let res = txn.base != null && txn.gst ? await send({ rate: txn.base, gstRate: 18 }) : null;
+    const lines = (txn.items || []).filter((i) => i && i.name && i.amount > 0);
+    let res = null;
+    // Several things sold (e.g. yearly fee + card): one line each, with 18% GST on each.
+    if (lines.length && txn.gst) res = await send({ lines: lines.map((i) => ({ name: i.name, quantity: 1, rate: i.amount, gstRate: 18 })) });
+    if ((!res || !res.ok) && txn.base != null && txn.gst) res = await send({ rate: txn.base, gstRate: 18 });
     if (!res || !res.ok) res = await send({ rate: txn.amount });
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || 'Refrens invoice creation failed');

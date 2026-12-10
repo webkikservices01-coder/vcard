@@ -18,6 +18,11 @@ const transactionSchema = new mongoose.Schema({
     invoiceNumber: { type: String, default: '' },
     refrensInvoiceId: { type: String, default: '' },
     refrensPdfUrl:    { type: String, default: '' },
+    refrensLink:      { type: String, default: '' },
+    // Payments the team records by hand (admin → user → "Record payment"), e.g. a Cashfree link made
+    // in the Cashfree dashboard: what was sold (amounts before GST) and the payment's reference.
+    items:      [{ name: String, amount: Number, _id: false }],
+    paymentRef: { type: String, default: '' },
     // Refund (admin panel). Cashfree refunds via its API; payments it can't refund (payment links)
     // are refunded in the Cashfree dashboard and recorded here as "manual".
     refund: {

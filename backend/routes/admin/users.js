@@ -205,6 +205,53 @@ router.post('/:id/plan/grant', ...act('users.plan', z.object({ planId: objectId,
   res.json({ msg: `${plan.name} granted until ${user.planExpiry.toDateString()}.` });
 }));
 
+// A payment received outside the site (e.g. a Cashfree link made in the Cashfree dashboard, or a
+// bank transfer): records it as a completed payment with its line items, starts the plan (same as
+// an online payment: services/payments.js markCompleted) and makes the invoice (Refrens, sent by
+// email + WhatsApp; the PDF invoice in Payments otherwise). Amounts are before 18% GST; the total
+// paid must match items + GST.
+router.post('/:id/record-payment', ...act('users.plan', z.object({
+  planId: objectId,
+  days: days.optional(),
+  items: z.array(z.object({ name: z.string().trim().min(2).max(100), amount: z.coerce.number().min(1).max(500000) })).min(1).max(6),
+  amountPaid: z.coerce.number().min(1).max(600000),
+  paymentRef: z.string().trim().max(120).optional().default(''),
+  // false: the plan time was already given (e.g. granted before the money came), so only invoice it.
+  addTime: z.boolean().optional().default(true),
+  reason: z.string().trim().min(3, 'please give a reason').max(500),
+}), async (req, res) => {
+  const { planId, days: d, items, amountPaid, paymentRef, addTime, reason: why } = req.v.body;
+  const plan = await activePlan(planId);
+  const User = require('../../models/User');
+  const Transaction = require('../../models/Transaction');
+  const user = await User.findById(req.v.params.id);
+  if (!user) return res.status(404).json({ msg: 'User not found.' });
+  const base = Math.round(items.reduce((s, i) => s + i.amount, 0) * 100) / 100;
+  const gst = Math.round(base * 0.18 * 100) / 100;
+  const total = Math.round((base + gst) * 100) / 100;
+  if (Math.abs(total - amountPaid) > 1) {
+    return res.status(400).json({ msg: `Items ₹${base} + 18% GST ₹${gst} = ₹${total}, but the amount paid is ₹${amountPaid}. Check the amounts (they are before GST).` });
+  }
+  if (paymentRef && (await Transaction.exists({ paymentRef, status: 'completed' }))) {
+    return res.status(400).json({ msg: 'A payment with this reference is already recorded.' });
+  }
+  const length = d || plan.durationDays || 365;
+  const txn = await Transaction.create({
+    userId: user._id, plan: plan.tier, amount: amountPaid, base, gst,
+    billingType: length >= 365 ? 'Yearly' : 'Monthly', expireDays: length,
+    source: 'admin-record', paymentRef, items,
+  });
+  await require('../../services/payments').markCompleted(txn, { activate: addTime });
+  if (addTime && (plan.cardLimit || 1) > (user.cardLimit || 1)) await User.updateOne({ _id: user._id }, { $set: { cardLimit: plan.cardLimit } });
+  const done = await Transaction.findById(txn._id).lean();
+  const fresh = await User.findById(user._id).select('planExpiry').lean();
+  await audit(req, 'payment.record', { targetType: 'user', targetId: user._id, summary: `Recorded ₹${amountPaid} paid by ${user.email} (${items.map((i) => `${i.name} ₹${i.amount}`).join(', ')} + GST) for ${plan.name}${addTime ? '' : ' (invoice only, no time added)'}`, meta: { reason: why, addTime, paymentRef, transactionId: txn._id, invoice: done.invoiceNumber } });
+  res.json({
+    msg: `Payment recorded (invoice ${done.invoiceNumber}). ${addTime ? '' : 'No time added: '}${plan.name} is active until ${new Date(fresh.planExpiry).toDateString()}. ${done.refrensLink ? 'The invoice was emailed and sent on WhatsApp.' : 'Download the invoice from Payments.'}`,
+    transactionId: String(txn._id), invoiceNumber: done.invoiceNumber, invoiceLink: done.refrensLink || '',
+  });
+}));
+
 router.post('/:id/plan/extend', ...act('users.plan', z.object({ days, reason: z.string().trim().min(3, 'please give a reason').max(500) }), async (req, res) => {
   const user = await svc.extendPlan(req.v.params.id, req.v.body.days);
   await audit(req, 'plan.extend', { targetType: 'user', targetId: user._id, summary: `Extended ${user.plan} by ${req.v.body.days} days for ${user.email}`, meta: { reason: req.v.body.reason, until: user.planExpiry } });

@@ -295,10 +295,12 @@ export function buildCard(payload = {}, { origin = window.location.origin, aiPer
   const testimonials = (payload.testimonials || []).map((t) => ({
     q: t.review || '',
     n: t.name || '',
-    c: '',
+    c: t.role || '',
     i: initialsOf(t.name || ''),
     photo: avatarUrl(t.photo),
     rating: t.rating || 5,
+    kind: t.kind === 'story' ? 'story' : 'review',
+    h: t.headline || '',
   }));
 
   const slug = card.username || '';
@@ -313,6 +315,8 @@ export function buildCard(payload = {}, { origin = window.location.origin, aiPer
     company,
     roleLine: [role, company].filter(Boolean).join(' · '),
     bio,
+    // Card owner can leave the bio out of the header (it still shows in the Profile section).
+    heroBio: card.themeOptions?.heroBio !== false,
     location,
     phone,
     email,

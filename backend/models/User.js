@@ -9,6 +9,8 @@ const UserSchema = new mongoose.Schema({
     password:  { type: String, required: true },
     plan:      { type: String, default: 'Free Trial' },
     planExpiry:{ type: Date, default: null },
+    // 'guest-buy': made on the "design and buy your card" page (routes/buy.js), not the sign-up form.
+    signupSource: { type: String, default: '' },
     // Lifetime account (set from the admin panel): the plan never runs out, whatever planExpiry says.
     lifetime:  { type: Boolean, default: false },
     status:    { type: String, enum: ['active', 'inactive'], default: 'active' },
@@ -25,6 +27,11 @@ const UserSchema = new mongoose.Schema({
     // Password reset: SHA-256 of the emailed token (never the token itself) and when it expires.
     resetTokenHash:   { type: String, default: '' },
     resetTokenExpiry: { type: Date, default: null },
+    // Sign-in with a WhatsApp code (routes/auth.js /otp/*): SHA-256 of the code, expiry, wrong tries.
+    loginOtpHash:   { type: String, default: '', select: false },
+    loginOtpExpiry: { type: Date, default: null, select: false },
+    loginOtpTries:  { type: Number, default: 0, select: false },
+    loginOtpSentAt: { type: Date, default: null, select: false },
     // Set from the admin panel. Blocked or removed (soft delete): can't sign in or use the app.
     // A removed user's public card is no longer shown.
     isBlocked:     { type: Boolean, default: false },

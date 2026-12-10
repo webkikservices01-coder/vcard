@@ -29,19 +29,14 @@ import {
   GraduationCap,
   Building2,
   CheckCheck,
-  ShieldCheck,
-  Cpu,
-  Radio,
   Menu,
   X,
 } from "lucide-react";
 import PublicFooter, { COMPANY } from "../components/PublicFooter";
 import ThemeToggle from "../components/ui/ThemeToggle";
 import LogoMark from "../components/ui/LogoMark";
-import CyberCard3D from "./CyberCard3D";
 import { plans as realPlans, FREE_TRIAL } from "../data/plans";
 import HOME_SCHEMA from "../data/homeSchema.json";
-import MetalCardSection from "../components/MetalCardSection";
 import HomeExplainer from "../components/HomeExplainer";
 import TryYourCard from "../components/TryYourCard";
 import CustomerStories from "../components/CustomerStories";
@@ -681,7 +676,6 @@ export function LandingPage() {
 
   const heroVideoRef = useRef(null);
   const heroSectionRef = useRef(null);
-  const card3DSectionRef = useRef(null);
   const audienceSectionRef = useRef(null);
   const statsSectionRef = useRef(null);
   const featuresGridRef = useRef(null);
@@ -691,7 +685,6 @@ export function LandingPage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
-  const [isCard3DVisible, setIsCard3DVisible] = useState(false);
   const [isAudienceVisible, setIsAudienceVisible] = useState(false);
   const [isStatsVisible, setIsStatsVisible] = useState(false);
   const [isFeaturesVisible, setIsFeaturesVisible] = useState(false);
@@ -782,11 +775,6 @@ export function LandingPage() {
       { threshold: 0.15 }
     );
 
-    const card3DObserver = new IntersectionObserver(
-      ([entry]) => setIsCard3DVisible(entry.isIntersecting),
-      { threshold: 0.2, rootMargin: "0px 0px -40px 0px" }
-    );
-
     const audienceObserver = new IntersectionObserver(
       ([entry]) => setIsAudienceVisible(entry.isIntersecting),
       { threshold: 0.2, rootMargin: "0px 0px -40px 0px" }
@@ -813,7 +801,6 @@ export function LandingPage() {
     );
 
     if (heroSectionRef.current) heroObserver.observe(heroSectionRef.current);
-    if (card3DSectionRef.current) card3DObserver.observe(card3DSectionRef.current);
     if (audienceSectionRef.current) audienceObserver.observe(audienceSectionRef.current);
     if (statsSectionRef.current) statsObserver.observe(statsSectionRef.current);
     if (featuresGridRef.current) featuresObserver.observe(featuresGridRef.current);
@@ -822,7 +809,6 @@ export function LandingPage() {
 
     return () => {
       heroObserver.disconnect();
-      card3DObserver.disconnect();
       audienceObserver.disconnect();
       statsObserver.disconnect();
       featuresObserver.disconnect();
@@ -961,12 +947,12 @@ export function LandingPage() {
               }`}
             >
               <Link
-                to="/metal-nfc-card"
+                to="/ai-digital-card"
                 className={`nav-link-glow anim-nav-features rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-in-out active:scale-95 ${
                   isDark ? "text-slate-300 hover:text-white" : "text-slate-700 hover:text-[#9F1C44]"
                 }`}
               >
-                Metal NFC Card
+                AI Digital Card
               </Link>
               <Link
                 to="/features"
@@ -1067,7 +1053,7 @@ export function LandingPage() {
                 }`}
               >
                 {[
-                  ["Metal NFC Card", "/metal-nfc-card"],
+                  ["AI Digital Card", "/ai-digital-card"],
                   ["Features", "/features"],
                   ["Pricing", "/pricing"],
                   ["About", "/about-us"],
@@ -1115,7 +1101,7 @@ export function LandingPage() {
                   ? "border-white/10 bg-white/[0.05] text-[#ff6b9d]" 
                   : "border-[#E70C65]/20 bg-pink-50 text-[#9F1C44]"
               }`}>
-                <Sparkles className="h-3.5 w-3.5 text-[#E70C65]" /> AI digital business card &amp; metal NFC cards
+                <Sparkles className="h-3.5 w-3.5 text-[#E70C65]" /> AI digital business card · 24 hours free
               </span>
               <h1 className={`mt-5 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl ${
                 isDark ? "text-white" : "text-slate-900"
@@ -1143,17 +1129,16 @@ export function LandingPage() {
                   <span>Build Your Card</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
-                <a
-                  href="#nfc-card"
-                  onClick={sectionLink("nfc-card")}
+                <Link
+                  to="/ai-digital-card"
                   className={`rounded-full border px-5 py-3 text-sm font-medium backdrop-blur transition-all duration-300 ease-out ${
                     isDark 
                       ? "border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/[0.08]" 
                       : "border-slate-200 bg-white text-slate-800 shadow-sm hover:border-[#E70C65]/40 hover:bg-pink-50/50"
                   }`}
                 >
-                  View 3D NFC Card
-                </a>
+                  Design Your Card Free
+                </Link>
               </div>
               <div className="mt-8 flex items-center gap-4">
                 <p className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-600 font-medium'}`}>Made in India · No app needed · 24-hour free trial</p>
@@ -1217,100 +1202,6 @@ export function LandingPage() {
 
       {/* ── 1c. What it is / how it works / where / benefits ── */}
       <HomeExplainer />
-
-      {/* ── 2. NEW DEDICATED 3D EXECUTIVE NFC SHOWCASE SECTION ── */}
-      <section 
-        id="nfc-card"
-        ref={card3DSectionRef}
-        className={`relative z-10 border-y py-24 overflow-hidden backdrop-blur-md transition-colors duration-500 ${
-          isDark ? "border-white/10 bg-gradient-to-b from-slate-950/40 via-purple-950/10 to-transparent" : "border-pink-100 bg-gradient-to-b from-pink-50/50 via-white to-transparent"
-        }`}
-      >
-        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-3/4 max-w-4xl rounded-full bg-gradient-to-r from-[#E70C65]/20 via-[#6366f1]/15 to-[#9F1C44]/20 blur-[140px] opacity-75" />
-
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <SectionHeading 
-            eyebrow="Hardware Meets Intelligence" 
-            title="Next-gen 3D metal NFC business card." 
-            subtitle="Rotate and interact with your custom 3D metal NFC business card. One tap shares your digital business card, contact details, and AI assistant with any phone, with no app needed."
-          />
-
-          <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:items-center">
-            
-            <div 
-              className={`transform transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isCard3DVisible ? "opacity-100 translate-x-0 scale-100" : "opacity-0 -translate-x-16 scale-95"
-              }`}
-            >
-              <div className="video-beam-wrapper shadow-[0_25px_60px_rgba(231,12,101,0.25)]">
-                <div className={`relative rounded-[26px] p-2 backdrop-blur-2xl ${
-                  isDark ? "bg-[#090d16]" : "bg-white/95"
-                }`}>
-                  <div className="absolute left-5 top-5 z-20 flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-3 py-1 shadow-lg backdrop-blur-md">
-                    <Radio className="h-3.5 w-3.5 text-[#ff6b9d] animate-pulse" />
-                    <span className="text-[11px] font-bold tracking-wide text-white">
-                      Interactive 3D Simulation
-                    </span>
-                  </div>
-
-                  <CyberCard3D 
-                    name="SHUBHAM KHURANA"
-                    designation="Founder & CEO"
-                    slug="shubham"
-                    photoUrl={profileImg}
-                    isDark={isDark} 
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div 
-              className={`space-y-6 transform transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isCard3DVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-16"
-              }`}
-            >
-              <div className={`rounded-3xl border p-6 sm:p-8 backdrop-blur-xl shadow-lg transition-all hover:border-[#E70C65]/40 ${
-                isDark ? "border-white/10 bg-white/[0.03]" : "border-pink-100 bg-white shadow-pink-100/40"
-              }`}>
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-[#E70C65] to-[#9F1C44] text-white shadow-lg shadow-[#E70C65]/35">
-                  <Cpu className="h-6 w-6" />
-                </div>
-                <h3 className={`mt-5 text-xl font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
-                  NFC chip, tap to open
-                </h3>
-                <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-                  Tap the card on a modern iPhone or Android phone and your Aicardly card opens in the browser, with your contact details and AI assistant. No app needed.
-                </p>
-              </div>
-
-              <div className={`rounded-3xl border p-6 sm:p-8 backdrop-blur-xl shadow-lg transition-all hover:border-[#E70C65]/40 ${
-                isDark ? "border-white/10 bg-white/[0.03]" : "border-pink-100 bg-white shadow-pink-100/40"
-              }`}>
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-[#E70C65] to-[#9F1C44] text-white shadow-lg shadow-[#E70C65]/35">
-                  <ShieldCheck className="h-6 w-6" />
-                </div>
-                <h3 className={`mt-5 text-xl font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
-                  Obsidian Metal & Frosted Satin Craftsmanship
-                </h3>
-                <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-                  Stainless steel engraved with your name and logo, for meetings, pitches and conferences. The card opens your aicardly.com/yourname link, so updates to your details show up without reprinting.
-                </p>
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  to="/metal-nfc-card"
-                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E70C65] to-[#9F1C44] px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-[#E70C65]/30 transition-all hover:shadow-2xl hover:shadow-[#E70C65]/50 active:scale-95 cursor-pointer"
-                >
-                  <span>Order Your Metal NFC Card</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
 
       {/* ── 3. Animated BUILT FOR Section ──────────────────── */}
       <section ref={audienceSectionRef} className="relative mt-20">
@@ -1446,8 +1337,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── 5b. Metal NFC Card Section ─────────────────────── */}
-      <MetalCardSection />
 
       {/* ── 6. Pricing Section ──────────────────────────────── */}
       {PRICING_ENABLED && (

@@ -234,7 +234,7 @@ const ReorderSections = () => {
                     onDragEnter={(e) => handleDragEnter(e, idx)}
                     onDragOver={handleDragOver}
                     onDragEnd={handleDragEnd}
-                    className={`flex items-center gap-3 px-5 py-4 transition-colors cursor-grab active:cursor-grabbing select-none ${animClass} ${
+                    className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-4 transition-colors cursor-grab active:cursor-grabbing select-none ${animClass} ${
                       isDark ? "hover:bg-white/[0.06]" : "hover:bg-pink-50/60"
                     }`}
                     style={{ borderBottom: idx === sections.length - 1 ? 'none' : (isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(231,12,101,0.1)') }}
@@ -247,9 +247,9 @@ const ReorderSections = () => {
                       <span className="text-[11px] font-bold">{idx + 1}</span>
                     </div>
 
-                    <div className="flex items-center gap-3 flex-1">
-                      <span className="text-base">{section.emoji}</span>
-                      <span className={`text-sm font-bold ${isDark ? "text-white" : "text-slate-800"}`}>{section.label}</span>
+                    <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                      <span className="text-base shrink-0">{section.emoji}</span>
+                      <span className={`min-w-0 break-words text-sm font-bold ${isDark ? "text-white" : "text-slate-800"}`}>{section.label}</span>
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0">

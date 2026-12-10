@@ -5,6 +5,7 @@ import SectionHeading from '../../components/ui/SectionHeading';
 import FadeIn from '../../components/ui/FadeIn';
 import GlassCard from '../../components/ui/GlassCard';
 import PublicNav from '../../components/PublicNav';
+import PageFaqs from '../../components/PageFaqs';
 import PublicFooter from '../../components/PublicFooter';
 import { COMPANY } from '../../components/PublicFooter';
 
@@ -44,8 +45,8 @@ const AboutUs = () => (
         className="mt-6 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl text-balance"
         style={{ color: 'var(--surface-text)' }}
       >
-        We build the digital card <br />
-        <span className="text-gradient-crimson-animated">your network deserves.</span>
+        About Aicardly: <br />
+        <span className="text-gradient-crimson-animated">Built in India for Modern Professionals</span>
       </motion.h1>
       <motion.p
         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.16 }}
@@ -120,6 +121,7 @@ const AboutUs = () => (
       </div>
     </section>
 
+    <PageFaqs path="/about-us" />
     <PublicFooter />
   </div>
 );

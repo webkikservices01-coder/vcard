@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { lazy } from './utils/lazyRetry';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { PRICING_ENABLED } from './utils/plan';
 import { Toaster } from 'react-hot-toast';
@@ -12,7 +13,6 @@ const PlatformChatWidget = lazy(() => import('./components/platformChat/Platform
 
 // Auth
 const LandingPage = lazy(() => import('./pages/LandingPage'));
-const MetalNfcCard = lazy(() => import('./pages/MetalNfcCard'));
 const FeaturesPage = lazy(() => import('./pages/FeaturesPage'));
 const PricingPage = lazy(() => import('./pages/PricingPage'));
 const Login = lazy(() => import('./pages/Login'));
@@ -60,6 +60,10 @@ const AiInsights = lazy(() => import('./pages/vCard/AiInsights'));
 const PublicVcard = lazy(() => import('./pages/PublicVcard'));
 const UpgradePage = lazy(() => import('./pages/UpgradePage'));
 const PayCardPage = lazy(() => import('./pages/PayCardPage'));
+const AiDigitalCard = lazy(() => import('./pages/AiDigitalCard'));
+const SeoLanding = lazy(() => import('./pages/SeoLanding'));
+// Keyword landing pages (copy in src/data/landingPages.json).
+const LANDING_PATHS = ['/ai-digital-business-card', '/ai-smart-nfc-card', '/smart-digital-contactless-card', '/nfc-digital-contactless-card', '/digital-business-card-tagore-garden', '/digital-business-card-west-delhi'];
 
 // Legal / info pages
 const AboutUs = lazy(() => import('./pages/legal/AboutUs'));
@@ -72,6 +76,7 @@ const ShippingPolicy = lazy(() => import('./pages/legal/ShippingPolicy'));
 const CancellationPolicy = lazy(() => import('./pages/legal/CancellationPolicy'));
 const DataProcessingAddendum = lazy(() => import('./pages/legal/DataProcessingAddendum'));
 const AiDataPrivacy = lazy(() => import('./pages/legal/AiDataPrivacy'));
+const DeleteAccount = lazy(() => import('./pages/legal/DeleteAccount'));
 
 // Cardy's chat bubble is mounted a moment after the page has loaded, so its code doesn't
 // compete with the page itself for the first paint.
@@ -150,7 +155,7 @@ const PREFETCH = [
 ];
 // Signed-in owners also get the card templates + Template Studio (the heaviest dashboard page)
 // ahead of time; visitors of the homepage don't download them.
-const SITE_PAGES = ['/', '/login', '/register', '/forgot-password', '/features', '/pricing', '/metal-nfc-card', '/about-us', '/contact-us', '/faqs', '/shipping-policy'];
+const SITE_PAGES = ['/', '/login', '/register', '/forgot-password', '/features', '/pricing', '/ai-digital-card', ...LANDING_PATHS, '/about-us', '/contact-us', '/faqs', '/shipping-policy'];
 const PREFETCH_OWNER = [() => import('./webcard/WebCard'), () => import('./pages/vCard/Theme')];
 
 // Everything inside the router. The browser wraps it in <BrowserRouter> (App below); the build's
@@ -225,7 +230,10 @@ export function AppRoutes() {
         <Route path="/upgrade/:token" element={page(<UpgradePage />)} />
         <Route path="/pay/card/:token" element={page(<PayCardPage />)} />
 
-        <Route path="/metal-nfc-card" element={page(<MetalNfcCard />)} />
+        {/* The metal NFC card is no longer sold: old links land on the card designer */}
+        <Route path="/metal-nfc-card" element={<Navigate to="/ai-digital-card" replace />} />
+        <Route path="/ai-digital-card" element={page(<AiDigitalCard />)} />
+        {LANDING_PATHS.map((p) => <Route key={p} path={p} element={page(<SeoLanding />)} />)}
         <Route path="/features" element={page(<FeaturesPage />)} />
         <Route path="/pricing" element={page(<PricingPage />)} />
 
@@ -245,6 +253,7 @@ export function AppRoutes() {
         <Route path="/cancellation-policy"  element={page(<CancellationPolicy />)} />
         <Route path="/data-processing-addendum" element={page(<DataProcessingAddendum />)} />
         <Route path="/ai-data-privacy"      element={page(<AiDataPrivacy />)} />
+        <Route path="/delete-account"       element={page(<DeleteAccount />)} />
 
         {/* Quick onboarding (post-login gate until card basics are filled) */}
         <Route path="/onboarding" element={<ProtectedRoute>{page(<Onboarding />)}</ProtectedRoute>} />

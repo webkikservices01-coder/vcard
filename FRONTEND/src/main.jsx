@@ -4,8 +4,16 @@ import './index.css'
 import App from './App.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import { installSessionGuard } from './utils/session.js'
+import { installChunkReload } from './utils/lazyRetry.js'
 
 installSessionGuard()
+installChunkReload()
+
+// Inside the Aicardly Android / iOS app (Capacitor), which loads this website: back button, status
+// bar, downloads, share sheet, outside links (src/native.js). Normal visitors never download it.
+if (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.()) {
+  import('./native.js').then((m) => m.initNativeApp()).catch(() => {})
+}
 
 const app = (
   <StrictMode>

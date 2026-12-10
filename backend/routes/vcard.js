@@ -37,7 +37,7 @@ const words = (list, max = 40) => (Array.isArray(list) ? list : []).map(v => str
 const RESERVED_USERNAMES = new Set([
     'admin', 'api', 'dashboard', 'login', 'register', 'forgot-password', 'reset-password', 'verify-email', 'onboarding', 'c', 'www', 'support', 'help',
     'about', 'about-us', 'contact', 'contact-us', 'faqs', 'privacy-policy', 'terms-conditions', 'refund-policy',
-    'cancellation-policy', 'data-processing-addendum', 'metal-nfc-card', 'features', 'ai-data-privacy', 'pricing', 'plans', 'assets', 'aicardly', 'settings', 'null', 'undefined', 'wedding', 'invite', 'wedding-preview', 'pay', 'upgrade', 'invites',
+    'cancellation-policy', 'delete-account', 'data-processing-addendum', 'metal-nfc-card', 'ai-digital-card', 'ai-digital-business-card', 'ai-smart-nfc-card', 'smart-digital-contactless-card', 'nfc-digital-contactless-card', 'digital-business-card-tagore-garden', 'digital-business-card-west-delhi', 'features', 'ai-data-privacy', 'pricing', 'plans', 'assets', 'aicardly', 'settings', 'null', 'undefined', 'wedding', 'invite', 'wedding-preview', 'pay', 'upgrade', 'invites',
 ]);
 const usernameProblem = (u) => {
     if (!u) return 'Please choose a username.';
@@ -65,6 +65,8 @@ router.post('/', [auth, upload.fields([{ name: 'profileImage' }, { name: 'banner
         if (req.body.username !== undefined) updateFields.username = req.body.username.trim().toLowerCase();
         if (req.body.title !== undefined) updateFields['personalInfo.name'] = req.body.title;
         if (req.body.designation !== undefined) updateFields['personalInfo.designation'] = req.body.designation;
+        // The organisation shown after the designation (set by card scan; editable here too).
+        if (req.body.company !== undefined) updateFields['personalInfo.company'] = String(req.body.company).trim().slice(0, 120);
         if (req.body.bio !== undefined) updateFields['personalInfo.bio'] = req.body.bio;
         if (req.body.theme !== undefined) {
             // Templates follow the plan: free trial and Digital Card 1, Smart AI Card 3, AI Agent
@@ -97,6 +99,7 @@ router.post('/', [auth, upload.fields([{ name: 'profileImage' }, { name: 'banner
             if (o.palette !== undefined) updateFields['themeOptions.palette'] = Math.max(0, Math.min(4, parseInt(o.palette, 10) || 0));
             if (o.mode !== undefined) updateFields['themeOptions.mode'] = ['light', 'dark'].includes(o.mode) ? o.mode : '';
             if (o.counter !== undefined) updateFields['themeOptions.counter'] = !!o.counter;
+            if (o.heroBio !== undefined) updateFields['themeOptions.heroBio'] = !!o.heroBio;
         }
         
         // FIX: Ensure customTheme is properly parsed and included in update fields
@@ -455,4 +458,4 @@ router.get('/:username', async (req, res) => {
 });
 
 module.exports = router;
-module.exports.publicCard = publicCard;
+module.exports.publicCard = publicCard;module.exports.usernameProblem = usernameProblem;

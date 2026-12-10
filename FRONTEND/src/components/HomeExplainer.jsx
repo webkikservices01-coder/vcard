@@ -9,7 +9,7 @@ const BLOCKS = [
     tag: 'What it is',
     title: 'Your business card, as a smart web page',
     text: 'Aicardly turns your visiting card into a digital card that lives at your own link, aicardly.com/yourname. It holds your photo, contact details, services, work and social links, plus an AI assistant that talks to visitors for you.',
-    points: ['Your own link and QR code', 'Optional premium metal NFC card', 'No app needed for anyone'],
+    points: ['Your own link and QR code', 'Share by QR, link or NFC tap', 'No app needed for anyone'],
   },
   {
     icon: Workflow,

@@ -14,6 +14,8 @@ const vCardSchema = new mongoose.Schema({
         palette: { type: Number, default: 0, min: 0, max: 4 },
         mode:    { type: String, enum: ['', 'light', 'dark'], default: '' },
         counter: { type: Boolean, default: true },
+        // false: the short bio under the name is left out (it still shows in the Profile section).
+        heroBio: { type: Boolean, default: true },
     },
     personalInfo: {
         name: String,

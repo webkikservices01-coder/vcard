@@ -7,7 +7,7 @@ const User = require('../models/User');
 const { POLICY_VERSION } = require('../constants/legal');
 const { sendMail, emailHtml, isMailConfigured } = require('../utils/mailer');
 const { logEvent } = require('../utils/logger');
-const { authLimiter, forgotLimiter } = require('../middleware/rateLimiter');
+const { authLimiter, forgotLimiter, otpLimiter } = require('../middleware/rateLimiter');
 const { toE164 } = require('../utils/phone');
 const router = express.Router();
 
@@ -135,8 +135,9 @@ router.post('/google', authLimiter, async (req, res) => {
             user.emailVerified = true; // Google confirmed the address
             await user.save();
         }
+        const linkedPhone = await linkPhone(req, user);
         logEvent(req, 'auth.login', 'Signed in with Google', { userId: user._id, email });
-        res.json({ token: signToken(user), created, user: { name: user.name, email: user.email, plan: user.plan } });
+        res.json({ token: signToken(user), created, linkedPhone, user: { name: user.name, email: user.email, plan: user.plan } });
     } catch (err) {
         logEvent(req, 'auth.google.error', err.message, { level: 'error' });
         res.status(500).json({ msg: 'Google sign-in failed. Please try again.' });
@@ -171,10 +172,129 @@ router.post('/login', authLimiter, async (req, res) => {
             return res.status(403).json({ msg: 'Please verify your email first. We sent a link to your inbox (check spam too).', code: 'EMAIL_NOT_VERIFIED', email: user.email });
         }
 
+        const linkedPhone = await linkPhone(req, user);
         logEvent(req, 'auth.login', 'Signed in', { userId: user._id, email });
-        res.json({ token: signToken(user), user: { name: user.name, email: user.email, plan: user.plan } });
+        res.json({ token: signToken(user), linkedPhone, user: { name: user.name, email: user.email, plan: user.plan } });
     } catch (err) {
         logEvent(req, 'auth.login.error', err.message, { level: 'error', email });
+        res.status(500).json({ msg: 'Could not sign in. Please try again.' });
+    }
+});
+
+// ─── Sign in with a WhatsApp code ────────────────────────────────────────────────────────────
+// POST /otp/send { phone } → a 6-digit code to that number on WhatsApp (template login_otp,
+// Authentication category), if an account has that number. POST /otp/verify { phone, code } →
+// signs in like /login. Codes last 10 minutes, 5 wrong tries, a new one at most every 45 s.
+const OTP_MINUTES = 10;
+const OTP_MAX_TRIES = 5;
+const otpHash = (userId, code) => sha256(`${userId}:${code}:${process.env.JWT_SECRET}`);
+// Accounts with this mobile number (the last 10 digits, however the number was typed and saved).
+async function usersByPhone(raw) {
+    const e164 = toE164(raw);
+    const digits = e164.replace(/\D/g, '');
+    if (digits.length < 10) return { e164: '', users: [] };
+    const last10 = digits.slice(-10);
+    const re = new RegExp(`${last10.split('').join('\\D*')}\\D*$`);
+    const users = (await User.find({ phone: re, deletedAt: null }).select('+loginOtpHash +loginOtpExpiry +loginOtpTries +loginOtpSentAt'))
+        .filter((u) => String(u.phone || '').replace(/\D/g, '').endsWith(last10));
+    return { e164, users };
+}
+// "Link this number to my account" (WhatsApp OTP said no account has it): the person signs in once
+// with email/password or Google and sends linkPhone; it becomes the account's phone, so WhatsApp OTP
+// works next time. Not if another account already has that number. Returns the saved number or ''.
+async function linkPhone(req, user) {
+    if (!req.body?.linkPhone) return '';
+    try {
+        const { e164, users } = await usersByPhone(req.body.linkPhone);
+        if (!e164 || users.some((u) => String(u._id) !== String(user._id))) return '';
+        if (String(user.phone || '').replace(/\D/g, '').endsWith(e164.replace(/\D/g, '').slice(-10))) return e164;
+        await User.updateOne({ _id: user._id }, { $set: { phone: e164 } });
+        logEvent(req, 'auth.phone.linked', 'WhatsApp number linked at sign-in', { userId: user._id });
+        return e164;
+    } catch (err) {
+        logEvent(req, 'auth.phone.link_failed', err.message, { level: 'warn', userId: user._id });
+        return '';
+    }
+}
+const OTP_SENT_MSG = 'Code sent on WhatsApp. It can take a few seconds to arrive.';
+
+router.post('/otp/send', otpLimiter, async (req, res) => {
+    try {
+        const { isWhatsAppConfigured, sendTemplate } = require('../utils/whatsapp');
+        if (!isWhatsAppConfigured()) return res.status(503).json({ msg: 'WhatsApp sign-in is not available right now. Please sign in with your email.' });
+        const { e164, users } = await usersByPhone(req.body.phone);
+        if (!e164) return res.status(400).json({ msg: 'Please enter a valid WhatsApp number.' });
+        if (users.length > 1) {
+            return res.status(409).json({ msg: 'This number is saved on more than one account. Please sign in with your email.' });
+        }
+        const user = users[0];
+        // Said plainly (a silent "code sent" left people waiting for a code that never comes).
+        if (!user) {
+            logEvent(req, 'auth.otp.no_account', 'Code asked for a number with no account', { level: 'warn' });
+            return res.status(404).json({ code: 'NO_ACCOUNT_FOR_PHONE', msg: 'No Aicardly account has this WhatsApp number saved. Sign in with your email once and add the number in My Profile, then you can use WhatsApp OTP.' });
+        }
+        if (user.isBlocked || user.status === 'inactive') {
+            logEvent(req, 'auth.otp.blocked', 'Code asked for a blocked/inactive account', { level: 'warn', userId: user._id });
+            return res.status(403).json({ msg: 'This account is blocked or inactive. Please contact support.' });
+        }
+        if (user.loginOtpSentAt && Date.now() - user.loginOtpSentAt.getTime() < 45 * 1000) {
+            return res.status(429).json({ msg: 'A code was just sent. Please wait a few seconds before asking for a new one.' });
+        }
+        const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+        user.loginOtpHash = otpHash(user.id, code);
+        user.loginOtpExpiry = new Date(Date.now() + OTP_MINUTES * 60 * 1000);
+        user.loginOtpTries = 0;
+        user.loginOtpSentAt = new Date();
+        await user.save();
+        try {
+            await sendTemplate({ to: e164, type: 'login_otp', body: [code] });
+        } catch (err) {
+            logEvent(req, 'auth.otp.send_failed', err.message, { level: 'error', userId: user._id });
+            user.loginOtpHash = '';
+            user.loginOtpSentAt = null;
+            await user.save();
+            return res.status(502).json({ msg: "We couldn't send the code on WhatsApp. Please try again, or sign in with your email." });
+        }
+        logEvent(req, 'auth.otp.sent', 'Sign-in code sent on WhatsApp', { userId: user._id });
+        res.json({ sent: true, msg: OTP_SENT_MSG });
+    } catch (err) {
+        logEvent(req, 'auth.otp.error', err.message, { level: 'error' });
+        res.status(500).json({ msg: 'Could not send the code. Please try again.' });
+    }
+});
+
+router.post('/otp/verify', authLimiter, async (req, res) => {
+    const WRONG = 'Wrong or expired code. Please check it, or ask for a new one.';
+    try {
+        const code = String(req.body.code || '').replace(/\D/g, '');
+        if (code.length !== 6) return res.status(400).json({ msg: 'Please enter the 6-digit code from WhatsApp.' });
+        const { users } = await usersByPhone(req.body.phone);
+        const user = users.length === 1 ? users[0] : null;
+        if (!user || !user.loginOtpHash || !user.loginOtpExpiry || user.loginOtpExpiry < new Date() || user.loginOtpTries >= OTP_MAX_TRIES) {
+            return res.status(400).json({ msg: WRONG });
+        }
+        const a = Buffer.from(otpHash(user.id, code));
+        const b = Buffer.from(user.loginOtpHash);
+        if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+            user.loginOtpTries = (user.loginOtpTries || 0) + 1;
+            if (user.loginOtpTries >= OTP_MAX_TRIES) user.loginOtpHash = '';
+            await user.save();
+            logEvent(req, 'auth.otp.wrong', 'Wrong WhatsApp sign-in code', { level: 'warn', userId: user._id });
+            return res.status(400).json({ msg: user.loginOtpTries >= OTP_MAX_TRIES ? 'Too many wrong codes. Please ask for a new one.' : WRONG });
+        }
+        user.loginOtpHash = '';
+        user.loginOtpExpiry = null;
+        user.loginOtpTries = 0;
+        await user.save();
+        if (user.isBlocked) return res.status(403).json({ msg: 'Your account has been blocked. Please contact support.', code: 'ACCOUNT_BLOCKED' });
+        if (user.status === 'inactive') return res.status(403).json({ msg: 'This account is inactive. Please contact support.' });
+        if (user.emailVerified === false) {
+            return res.status(403).json({ msg: 'Please verify your email first. We sent a link to your inbox (check spam too).', code: 'EMAIL_NOT_VERIFIED', email: user.email });
+        }
+        logEvent(req, 'auth.login', 'Signed in with a WhatsApp code', { userId: user._id, email: user.email });
+        res.json({ token: signToken(user), user: { name: user.name, email: user.email, plan: user.plan } });
+    } catch (err) {
+        logEvent(req, 'auth.otp.error', err.message, { level: 'error' });
         res.status(500).json({ msg: 'Could not sign in. Please try again.' });
     }
 });

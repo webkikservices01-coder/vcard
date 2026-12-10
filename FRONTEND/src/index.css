@@ -40,7 +40,6 @@
 
 /* User-toggleable dark mode: .dark class on <html>, driven by ThemeContext */
 @custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
   /* Legacy "brand" scale — kept so every existing bg-brand, text-brand, from-brand
      utility across the app (234 usages) picks up the new Aicardly palette automatically. */

@@ -10,7 +10,7 @@ import { fadeUp } from '../utils/motion';
 const LINKS = [
   ['Features', '/features'],
   ['Pricing', '/pricing'],
-  ['Metal NFC Card', '/metal-nfc-card'],
+  ['AI Digital Card', '/ai-digital-card'],
   ['Contact us', '/contact-us'],
 ];
 

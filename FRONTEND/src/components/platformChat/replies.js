@@ -3,7 +3,7 @@ import HOME_SCHEMA from '../../data/homeSchema.json';
 // Follow-up buttons under Cardy's latest answer, picked from what the answer talked about.
 const TOPICS = [
   [/price|cost|₹|plan|pricing|paid|free/i, ['How do I create my card?', 'What does the AI chat widget do?', 'Can I get a demo or talk to your team?']],
-  [/nfc|metal|tap|physical/i, ['Tell me about the Metal NFC card', 'How do I create my card?', 'Can I get a demo or talk to your team?']],
+  [/nfc|metal|tap|physical/i, ['How does NFC tap sharing work?', 'How do I create my card?', 'Can I get a demo or talk to your team?']],
   [/whatsapp|delivery|deliver|payment link/i, ['How do I create my card?', 'How much does it cost?', 'Can I get a demo or talk to your team?']],
   [/\bai\b|chat|assistant|voice|agent/i, ['How do I create my card?', 'How much does it cost?', 'Can I get a demo or talk to your team?']],
   [/create|sign ?up|register|start|template|design/i, ['What does the AI chat widget do?', 'How much does it cost?', 'Can I get a demo or talk to your team?']],

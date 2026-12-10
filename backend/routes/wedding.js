@@ -324,9 +324,8 @@ router.post('/chat', chatLimiter, async (req, res) => {
     const stop = checkInput(messages[messages.length - 1].content, { niche: 'general' });
     const G = guardReplies(occ(inv));
     if (stop) return res.json({ reply: G[stop.reason] || stop.reply, actions: [], guarded: stop.reason });
-    if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ msg: 'The assistant is not available right now.' });
-    const Anthropic = require('@anthropic-ai/sdk');
-    const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    const anthropic = require('../utils/llm').getLLM();
+    if (!anthropic) return res.status(503).json({ msg: 'The assistant is not available right now.' });
     const completion = await anthropic.messages.create({ model: CHAT_MODEL, max_tokens: 400, system: weddingSystemPrompt(inv), messages });
     logUsage({ route: 'wedding-chat', userId: inv.userId || undefined, model: CHAT_MODEL, usage: completion.usage });
     let reply = completion.content.filter((b) => b.type === 'text').map((b) => b.text).join(' ').trim();

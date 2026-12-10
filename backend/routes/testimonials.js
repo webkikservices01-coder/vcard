@@ -31,6 +31,15 @@ const getOrCreateCardId = async (userId) => {
     return card._id;
 };
 
+// role / kind / headline, only when sent (an older dashboard form leaves them as they are).
+const extraFields = (b = {}) => {
+    const out = {};
+    if (b.role !== undefined) out.role = String(b.role).trim().slice(0, 80);
+    if (b.kind !== undefined) out.kind = b.kind === 'story' ? 'story' : 'review';
+    if (b.headline !== undefined) out.headline = String(b.headline).trim().slice(0, 160);
+    return out;
+};
+
 router.get('/', auth, async (req, res) => {
     try {
         const vcardId = await getOrCreateCardId(req.user.userId);
@@ -52,7 +61,8 @@ router.post('/', [auth, upload.single('photo')], async (req, res) => {
             name, 
             review, 
             rating: Number(rating) || 5, 
-            photo 
+            photo,
+            ...extraFields(req.body),
         });
         
         await item.save();
@@ -66,7 +76,7 @@ router.post('/', [auth, upload.single('photo')], async (req, res) => {
 // "Reviews from my website": AI picks out the client reviews published there (word for word).
 router.post('/import/preview', auth, importLimiter, async (req, res) => {
     try {
-        const anthropic = process.env.ANTHROPIC_API_KEY ? new (require('@anthropic-ai/sdk'))({ apiKey: process.env.ANTHROPIC_API_KEY }) : null;
+        const anthropic = require('../utils/llm').getLLM();
         res.json(await previewTestimonials(req.body?.url, anthropic, process.env.IMPORT_MODEL || 'claude-haiku-4-5-20251001'));
     } catch (err) {
         if (!err.status) console.error('Testimonial import error:', err.message);
@@ -95,7 +105,7 @@ router.post('/import', auth, async (req, res) => {
 router.put('/:id', [auth, upload.single('photo')], async (req, res) => {
     try {
         const { name, review, rating } = req.body;
-        const update = { name, review, rating: Number(rating) || 5 };
+        const update = { name, review, rating: Number(rating) || 5, ...extraFields(req.body) };
         
         if (req.file) {
             update.photo = fileUrl(req.file);

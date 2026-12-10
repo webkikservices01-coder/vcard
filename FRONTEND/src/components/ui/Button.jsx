@@ -94,7 +94,8 @@ const Button = ({
     >
       {loading && <Spinner />}
       {!loading && leftIcon}
-      <span>{children}</span>
+      {/* inline-flex: callers often pass an icon + label as children; keep them on one line. */}
+      <span className="inline-flex items-center gap-[inherit]">{children}</span>
       {!loading && rightIcon}
     </motion.button>
   );

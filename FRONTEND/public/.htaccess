@@ -7,6 +7,13 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# _pre/ holds the pre-drawn copies of public pages that og.php serves at their real address
+# (/features, /pricing, ...); the copies themselves are never served (no duplicate pages).
+RewriteRule ^_pre/ - [R=404,L]
+
+# The metal NFC card is no longer sold: its old page now points to the card designer
+RewriteRule ^metal-nfc-card/?$ /ai-digital-card [R=301,L]
+
 # sitemap.xml = public pages + every public card, built by sitemap.php.
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 

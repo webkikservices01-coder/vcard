@@ -6,7 +6,7 @@ import { COMPANY } from '../../components/PublicFooter';
 const H2 = ({ children }) => <h2 style={{ color: 'var(--surface-text)' }}>{children}</h2>;
 
 const AiDataPrivacy = () => (
-  <LegalLayout title="How our AI uses data" updated="29 September 2026">
+  <LegalLayout title="How Our AI Uses Data" updated="29 September 2026">
     <p>
       Every Aicardly card can have an AI assistant that answers visitors' questions about the card owner. This page explains, in plain
       words, which AI we use, what it sees, what we keep and how we keep it safe. It adds to our{' '}

@@ -4,7 +4,7 @@
 .wc-root a{color:inherit;text-decoration:none}
 .wc-root button,.wc-root input,.wc-root textarea{font-family:inherit}
 .wc-root [role="button"]{cursor:pointer}
-.wc-root h3{scroll-margin-top:64px}
+.wc-root h2,.wc-root h3{scroll-margin-top:64px}
 .wc-chat-input::placeholder{color:var(--wc-ph,#888);opacity:1}
 .wc-form input::placeholder,.wc-form textarea::placeholder{color:var(--wc-ph,#888);opacity:1}
 
@@ -164,9 +164,11 @@
 .wc-swipe-arrow:hover{transform:scale(1.08)}
 .wc-swipe-arrow:disabled{opacity:0;pointer-events:none}
 @media (hover:hover) and (pointer:fine){.wc-swipe-arrow{display:grid}}
-.wc-swipe-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;min-height:8px;font-size:12px;opacity:.75}
-.wc-swipe-dots button{width:6px;height:6px;padding:0;border:0;border-radius:999px;background:currentColor;opacity:.3;cursor:pointer;transition:width .3s,opacity .3s}
-.wc-swipe-dots button.on{width:18px;opacity:.9}
+/* Each dot is a 24px tap target (WCAG target size); the visible dot is its 6px middle
+   (padding + background-clip). Negative margins keep the row as tall as before. */
+.wc-swipe-dots{display:flex;justify-content:center;align-items:center;gap:0;margin-top:1px;margin-bottom:-9px;min-height:8px;font-size:12px;opacity:.75}
+.wc-swipe-dots button{box-sizing:border-box;width:24px;height:24px;padding:9px;border:0;border-radius:999px;background:currentColor;background-clip:content-box;opacity:.3;cursor:pointer;transition:width .3s,opacity .3s}
+.wc-swipe-dots button.on{width:36px;opacity:.9}
 
 /* Visitor counter, Save Contact sheet and toast (upstream template kit) */
 @keyframes wcPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
@@ -232,3 +234,6 @@
 /* Followers tiles that open the profile. */
 .wc-stat-link{cursor:pointer;transition:transform .15s ease,opacity .15s ease}
 .wc-stat-link:active{transform:scale(.97);opacity:.85}
+
+/* Sideways-scrolling rows inside cards (tab bars): no visible scrollbar. */
+.wc-hscroll::-webkit-scrollbar{display:none}

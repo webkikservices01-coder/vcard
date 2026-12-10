@@ -297,10 +297,12 @@ class Logic extends DCLogic {
         { bg: '#EEF0FB', fg: '#4A55A8', linkColor: '#39448F', icon: ic.cpu },
         { wide: true, bg: '#E8F3EE', fg: '#23775A', icon: ic.trend },
       ]),
-      rating: CARD.testimonials.length
+      // Only real reviews count towards the rating (client stories have no stars).
+      rating: CARD.testimonials.some((t) => t.kind !== 'story')
         ? (() => {
-            const avg = CARD.testimonials.reduce((a, t) => a + (t.rating || 5), 0) / CARD.testimonials.length;
-            const n = CARD.testimonials.length;
+            const rv = CARD.testimonials.filter((t) => t.kind !== 'story');
+            const avg = rv.reduce((a, t) => a + (t.rating || 5), 0) / rv.length;
+            const n = rv.length;
             return { avg: avg.toFixed(1), stars: '★'.repeat(Math.round(avg)), label: n + (n === 1 ? ' review' : ' reviews') };
           })()
         : null,
@@ -608,11 +610,14 @@ export function LuxeNoir(props) {
       </div>
       {f?.profile ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '20px',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '0 20px',
               marginTop: '22px',
               borderTop: '1px solid #1F1D19',
@@ -652,7 +657,7 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'01'}
                 </span>
-                <h3 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Profile'}</h3>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Profile'}</h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               {CARD.bio ? (
@@ -720,7 +725,7 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'02'}
                 </span>
-                <h3 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Services'}</h3>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Services'}</h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               <ServiceSlides items={CARD.services} pad={20} />
@@ -733,7 +738,7 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'—'}
                 </span>
-                <h3 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Testimonials'}</h3>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Testimonials'}</h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               <TestimonialSlides items={CARD.testimonials} pad={20} />
@@ -745,7 +750,7 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'03'}
                 </span>
-                <h3 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Projects'}</h3>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Projects'}</h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               <SwipeRow
@@ -853,7 +858,7 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'04'}
                 </span>
-                <h3 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Featured Videos'}</h3>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Featured Videos'}</h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               <div
@@ -934,9 +939,9 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'05'}
                 </span>
-                <h3 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>
                   {'Portfolio'}
-                </h3>
+                </h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               <PhotoSlides items={CARD.photos} pad={0} />
@@ -948,7 +953,7 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'06'}
                 </span>
-                <h3 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Contact'}</h3>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'Contact'}</h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1000,7 +1005,7 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'07'}
                 </span>
-                <h3 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'QR code'}</h3>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'QR code'}</h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               <div
@@ -1818,10 +1823,15 @@ export function SplitHeroCorporate(props) {
       {f?.profile ? (
         <>
           <div
+            className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '6px',
-              overflow: 'hidden',
+              // Swipe sideways when the tabs are wider than the screen (they were cut off before).
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '12px 16px',
               marginTop: '16px',
               background: '#F6F8FB',
@@ -1859,7 +1869,7 @@ export function SplitHeroCorporate(props) {
           </div>
           {CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'Profile'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'Profile'}</h2>
               <div style={{ padding: '16px', background: '#FFFFFF', border: '1px solid #E3E9F0', borderRadius: '14px' }}>
                 {CARD.bio ? (
                   <p data-bio="1" style={{ margin: '0', fontSize: '16px', lineHeight: '1.6', color: '#334155' }}>
@@ -1997,9 +2007,9 @@ export function SplitHeroCorporate(props) {
                   </button>
                 </div>
               ) : (
-                <h3 style={{ margin: '12px 0 0', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>
+                <h2 style={{ margin: '12px 0 0', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>
                   {CARD.services.length > 0 ? 'Services' : 'Projects'}
-                </h3>
+                </h2>
               )}
               {V.tab?.isS ? (
                 <div style={{ marginTop: '12px' }}>
@@ -2084,9 +2094,9 @@ export function SplitHeroCorporate(props) {
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 ? (
             <div style={{ padding: '28px 0 0' }}>
-              <h3 style={{ margin: '0 16px 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>
+              <h2 style={{ margin: '0 16px 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>
                 {'What clients say'}
-              </h3>
+              </h2>
               <div style={{ padding: '0 16px' }}>
                 <TestimonialSlides items={CARD.testimonials} />
               </div>
@@ -2094,7 +2104,7 @@ export function SplitHeroCorporate(props) {
           ) : null}
           {CARD.reels.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'Featured Videos'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'Featured Videos'}</h2>
               <div
                 data-wc-reels="1"
                 style={{ display: 'flex', gap: '10px', overflowX: 'auto', scrollbarWidth: 'none', marginRight: '-16px' }}
@@ -2173,13 +2183,13 @@ export function SplitHeroCorporate(props) {
           ) : null}
           {CARD.photos.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'Portfolio'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'Portfolio'}</h2>
               <PhotoSlides items={CARD.photos} />
             </div>
           ) : null}
           {CARD.showEnquiry ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'Contact'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'Contact'}</h2>
               <div
                 style={{
                   display: 'flex',
@@ -2235,7 +2245,7 @@ export function SplitHeroCorporate(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'QR code'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'QR code'}</h2>
               <div
                 style={{
                   display: 'flex',
@@ -3048,11 +3058,14 @@ export function SoftBentoWellness(props) {
       </div>
       {f?.profile ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
               gap: '6px',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               padding: '12px 16px',
               marginTop: '14px',
               position: 'sticky',
@@ -3089,7 +3102,7 @@ export function SoftBentoWellness(props) {
           </div>
           {CARD.bio || CARD.location || CARD.languages.length || CARD.skills.length || CARD.stats.length || CARD.experience.length ? (
             <div style={{ padding: '14px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Profile'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Profile'}</h2>
               <div style={{ padding: '16px', background: '#FFFFFF', borderRadius: '24px', boxShadow: '0 8px 24px rgba(43,43,43,.05)' }}>
                 {CARD.bio ? (
                   <p data-bio="1" style={{ margin: '0', fontSize: '16px', lineHeight: '1.6', color: '#3F3C3A' }}>
@@ -3157,9 +3170,9 @@ export function SoftBentoWellness(props) {
         <>
           {CARD.services.length > 0 || CARD.href.Location || CARD.timings.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>
                 {CARD.services.length > 0 ? 'Services & visit info' : 'Visit info'}
-              </h3>
+              </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gridAutoFlow: 'dense', gap: '10px' }}>
                 <div style={{ gridColumn: 'span 2' }}>
                   <ServiceSlides items={CARD.services} />
@@ -3293,13 +3306,13 @@ export function SoftBentoWellness(props) {
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Testimonials'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Testimonials'}</h2>
               <TestimonialSlides items={CARD.testimonials} />
             </div>
           ) : null}
           {CARD.projects.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Projects'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Projects'}</h2>
               <SwipeRow
                 style={{
                   display: 'flex',
@@ -3393,7 +3406,7 @@ export function SoftBentoWellness(props) {
           ) : null}
           {CARD.reels.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Featured Videos'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Featured Videos'}</h2>
               <div
                 data-wc-reels="1"
                 style={{ display: 'flex', gap: '10px', overflowX: 'auto', scrollbarWidth: 'none', marginRight: '-16px' }}
@@ -3470,13 +3483,13 @@ export function SoftBentoWellness(props) {
           ) : null}
           {CARD.photos.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Portfolio'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Portfolio'}</h2>
               <PhotoSlides items={CARD.photos} />
             </div>
           ) : null}
           {CARD.showEnquiry ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Contact'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'Contact'}</h2>
               <div
                 style={{
                   display: 'flex',
@@ -3528,7 +3541,7 @@ export function SoftBentoWellness(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'QR code'}</h3>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'QR code'}</h2>
               <div
                 style={{
                   display: 'flex',

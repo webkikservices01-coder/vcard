@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
+import { getWithRetry } from '../../utils/getWithRetry';
+import PageSkeleton from '../../components/PageSkeleton';
 import toast from 'react-hot-toast';
 import { Bot, Plus, Trash2, Save, Lock, Sparkles, Check, Video, Copy, ExternalLink, ShieldCheck, BookOpen, Briefcase, Target, X, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -31,6 +33,8 @@ const headers = () => ({ 'x-auth-token': localStorage.getItem('token') });
 const AiPersona = () => {
   const [plan, setPlan] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [saving, setSaving] = useState(false);
   const [cardId, setCardId] = useState(null);
   const [linkCopied, setLinkCopied] = useState(false);
@@ -62,12 +66,14 @@ const AiPersona = () => {
   const load = async () => {
     try {
       // Dono APIs ko alag-alag call karein aur unke individual errors yahi catch kar lein
-      const fetchStats = axios.get(`${API}/stats`, { headers: headers() }).catch(err => {
+      // Retried: on a cold backend the first call can time out, and without stats the page
+      // used to show the locked "upgrade" screen (or nothing) until a refresh.
+      const fetchStats = getWithRetry(`${API}/stats`, { headers: headers() }).catch(err => {
         console.error('Stats API Error:', err);
         return null;
       });
       
-      const fetchPersona = axios.get(`${API}/ai/persona`, { headers: headers() }).catch(err => {
+      const fetchPersona = getWithRetry(`${API}/ai/persona`, { headers: headers() }).catch(err => {
         console.error('Persona API Error:', err);
         return null; // Agar persona nahi hai, toh fail hone dein bina poora function roke
       });
@@ -82,6 +88,8 @@ const AiPersona = () => {
         console.log('Stats Data:', statsRes.data); 
         setPlan(statsRes.data?.user?.plan || statsRes.data?.plan || '');
         setCardId(statsRes.data?.cardId || null);
+      } else {
+        setLoadError(true);
       }
 
       // 2. Set Persona Form (agar personaRes success hua)
@@ -118,7 +126,7 @@ const AiPersona = () => {
   };
   
   load();
-}, []);
+}, [reloadKey]);
 
   const addFaq = () => setForm(f => ({ ...f, faqs: [...f.faqs, { question: '', answer: '' }] }));
   const removeFaq = (i) => setForm(f => ({ ...f, faqs: f.faqs.filter((_, idx) => idx !== i) }));
@@ -163,7 +171,18 @@ const AiPersona = () => {
     } finally { setSaving(false); }
   };
 
-  if (loading) return <div className="p-8 text-center text-sm" style={{ color: 'var(--surface-text-2)' }}>Loading...</div>;
+  if (loading) return <PageSkeleton />;
+  if (loadError) {
+    return (
+      <div className="mx-auto max-w-md rounded-2xl p-8 text-center" style={{ background: 'var(--surface-2)', color: 'var(--surface-text)' }}>
+        <p className="font-semibold">Couldn&apos;t load your AI Persona</p>
+        <p className="mt-1 text-sm" style={{ color: 'var(--surface-text-2)' }}>Please check your internet and try again.</p>
+        <button type="button" onClick={() => { setLoadError(false); setLoading(true); setReloadKey((k) => k + 1); }} className="mt-4 rounded-full bg-[#E70C65] px-5 py-2 text-sm font-semibold text-white">
+          Try again
+        </button>
+      </div>
+    );
+  }
 
   if (!hasCardAi(plan)) {
     return (
@@ -526,7 +545,7 @@ const AiPersona = () => {
             onChange={e => setTopicDraft(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addTopics(); } }}
             placeholder="e.g. discount, competitor name, politics"
-            className="flex-1 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 fast-transition"
+            className="min-w-0 flex-1 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 fast-transition"
             style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
           />
           <Button variant="secondary" size="sm" onClick={addTopics} leftIcon={<Plus className="w-3.5 h-3.5" />}>Add</Button>

@@ -39,7 +39,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach (($seo['pages'] ?? []) as $path => $p) {
   if (!empty($p['noindex'])) continue;
-  $priority = $path === '/' ? '1.0' : (in_array($path, ['/register', '/metal-nfc-card', '/features', '/pricing'], true) ? '0.8' : '0.5');
+  $priority = $path === '/' ? '1.0' : (in_array($path, ['/register', '/ai-digital-card', '/features', '/pricing', '/ai-digital-business-card', '/ai-smart-nfc-card', '/smart-digital-contactless-card', '/nfc-digital-contactless-card', '/digital-business-card-tagore-garden', '/digital-business-card-west-delhi'], true) ? '0.8' : '0.5');
   echo '  <url><loc>' . $e($site . ($path === '/' ? '/' : $path)) . '</loc><lastmod>' . $today . '</lastmod><priority>' . $priority . "</priority></url>\n";
 }
 foreach (cards() as $c) {

@@ -1,4 +1,5 @@
 const express = require('express');
+const nextOrder = require('../utils/nextOrder');
 const { fillShotsLater } = require('../utils/siteShot');
 const router = express.Router();
 
@@ -75,7 +76,7 @@ router.post('/import', auth, async (req, res) => {
         // Same link and same name = already on the card (two services may share one page).
         const keyOf = (link, title) => `${link}|${String(title).trim().toLowerCase()}`;
         const existing = new Set((await Product.find({ vcardId }).select('link title').lean()).filter((p) => p.link).map((p) => keyOf(p.link, p.title)));
-        let order = await Product.countDocuments({ vcardId });
+        let order = await nextOrder(Product, vcardId);
         let added = 0;
         let skipped = 0;
         for (const it of items) {
@@ -129,7 +130,7 @@ router.post('/', [auth, upload.single('coverImage')], async (req, res) => {
         if (problem) return res.status(400).json({ msg: problem });
         const coverImage = req.file ? fileUrl(req.file) : '';
 
-        const count = await Product.countDocuments({ vcardId });
+        const count = await nextOrder(Product, vcardId);
         const item = new Product({
             vcardId,
             kind,

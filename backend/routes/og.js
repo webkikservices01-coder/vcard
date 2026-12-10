@@ -8,6 +8,7 @@ const VcardSettings = require('../models/VcardSettings');
 const { cardImage } = require('../utils/cardImage');
 const { isPublicCard } = require('../utils/cardVisibility');
 const User = require('../models/User');
+const Product = require('../models/Product');
 const { isPaid, PRICING_ENABLED } = require('../constants/plans');
 
 const SITE = (process.env.SITE_URL || 'https://aicardly.com').replace(/\/$/, '');
@@ -19,6 +20,22 @@ const esc = (s) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+// Cut at a word boundary, no ellipsis (for meta descriptions).
+const cutWords = (s, n) => {
+  const t = String(s || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n + 1).replace(/\s+\S*$/, '');
+  return cut.replace(/[,;:\s-]+$/, '');
+};
+// The city from a plain address on the card ("C-424, Lake Gardens, Kolkata - 700045" → "Kolkata").
+const cityOf = (links) => {
+  const loc = (links || []).find((l) => /location|address/i.test(`${l.fieldType} ${l.title}`) && l.url && !/^https?:|maps|goo\.gl/i.test(l.url));
+  if (!loc) return '';
+  const parts = loc.url.split(',').map((x) => x.replace(/[-–]?\s*\d{5,6}\b/g, '').replace(/\b(india)\b/i, '').trim()).filter(Boolean);
+  const city = parts.reverse().find((x) => /^[A-Za-z .]{3,30}$/.test(x));
+  return city || '';
+};
+
 const oneLine = (s, n) => {
   const t = String(s || '').replace(/\s+/g, ' ').trim();
   return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t;
@@ -84,23 +101,86 @@ async function cardBody(username) {
   }
 }
 
+// ProfilePage + the person or business behind the card (empty fields left out).
+function profileSchema({ card, p, name, designation, title, url, city, services }) {
+  const links = card.dynamicLinks || [];
+  const first = (re) => links.find((l) => re.test(`${l.fieldType} ${l.title}`) && l.url)?.url?.trim();
+  const phone = first(/phone|mobile|call/i);
+  const email = first(/email/i);
+  const website = first(/website/i);
+  const sameAs = links.filter((l) => /linkedin|instagram|facebook|github|youtube|twitter|x\.com/i.test(`${l.fieldType} ${l.url}`) && /^https?:/i.test(l.url)).map((l) => l.url);
+  // A person when there is a designation; otherwise the card is for a business.
+  const isPerson = Boolean(designation) && name !== p.company;
+  const entity = {
+    '@type': isPerson ? 'Person' : 'Organization',
+    '@id': `${url}#entity`,
+    name,
+    ...(isPerson && designation ? { jobTitle: designation } : {}),
+    ...(isPerson && p.company ? { worksFor: { '@type': 'Organization', name: p.company, ...(website ? { url: website } : {}) } } : {}),
+    ...(p.profilePic ? { image: p.profilePic } : {}),
+    ...(phone ? { telephone: phone } : {}),
+    ...(email ? { email } : {}),
+    ...(website ? { url: /^https?:/i.test(website) ? website : `https://${website}` } : {}),
+    ...(city ? { address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: 'IN' } } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(services.length ? { makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s } })) } : {}),
+  };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${url}#webpage`,
+        url,
+        name: title,
+        isPartOf: { '@id': `${SITE}/#website` },
+        ...(card.updatedAt ? { dateModified: new Date(card.updatedAt).toISOString() } : {}),
+        mainEntity: { '@id': `${url}#entity` },
+      },
+      entity,
+    ],
+  };
+}
+
 // ─── GET /api/og/:username → { head } (meta tags for that card); ?body=1 adds { body } ──────
 router.get('/:username', async (req, res) => {
   try {
     const username = String(req.params.username || '').toLowerCase();
-    const card = await vCard.findOne({ username }).select('username personalInfo userId adminHidden').lean();
+    const card = await vCard.findOne({ username }).select('username personalInfo userId adminHidden dynamicLinks updatedAt').lean();
     if (!(await isPublicCard(card))) return res.status(404).json({ msg: 'Card not found' });
     // Owner's "Search Engine Indexing" switch (Advanced Settings).
     const settings = await VcardSettings.findOne({ vcardId: card._id }).select('seoIndexing').lean();
-    const indexable = settings?.seoIndexing !== false;
+    // Search engines only see real, live cards: indexing on, a name and designation filled in, and
+    // (while plans are on) a paid or lifetime owner (a trial card pauses after 24 hours).
+    const owner = PRICING_ENABLED ? await User.findById(card.userId).select('plan planExpiry lifetime email').lean() : null;
+    const indexable = settings?.seoIndexing !== false
+      && Boolean(card.personalInfo?.name && card.personalInfo?.designation)
+      && (!PRICING_ENABLED || (owner && isPaid(owner)));
 
     const p = card.personalInfo || {};
     const name = oneLine(p.name, 60) || card.username;
     const role = oneLine([p.designation, p.company].filter(Boolean).join(' · '), 70);
     const url = `${SITE}/${card.username}`;
-    // Same wording on every card (aicardly_meta_tags.xlsx, Oct 2026).
-    const title = `${name} Digital Business Card | Aicardly`;
-    const description = `View the ${name} digital business card on Aicardly. Save contact details, explore services and connect on WhatsApp or call in one tap.`;
+    // Title and description from the card (Aicardly_SEO_AEO_GEO_Implementation.md, Part C):
+    // "{name}, {designation} | Aicardly" if it fits in 58 characters, else "{name} | {designation}",
+    // else "{name} Digital Business Card | Aicardly".
+    // The role part only ("Founder, Educator · Promise Centre" → "Founder, Educator"); the company is separate.
+    const designation = oneLine(String(p.designation || '').split(/\s+[·|]\s+/)[0], 90);
+    const fit = (t) => (t.length <= 58 ? t : null);
+    const title = (designation && (fit(`${name}, ${designation} | Aicardly`) || fit(`${name} | ${designation}`)))
+      || `${name} Digital Business Card | Aicardly`;
+    const city = cityOf(card.dynamicLinks);
+    const services = (await Product.find({ vcardId: card._id }).sort('order').select('title').limit(3).lean())
+      .map((x) => oneLine(x.title, 40)).filter(Boolean);
+    const who = [name, designation].filter(Boolean).join(', ') + (city ? ` in ${city}` : '');
+    // As many of the top services as fit in 158 characters; none, the general wording.
+    const list = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0]);
+    const options = [3, 2, 1].filter((n) => n <= services.length)
+      .map((n) => `Connect with ${who}. Save contact, chat on WhatsApp or ask the AI about ${list(services.slice(0, n))}.`);
+    options.push(`Connect with ${who}. Save the contact, chat on WhatsApp or call in one tap, and ask the AI assistant your questions.`,
+      `Connect with ${who}. Save contact, chat on WhatsApp or ask the AI assistant.`);
+    const description = options.find((t) => t.length <= 158)
+      || cutWords(`Connect with ${who}. Save the contact, chat on WhatsApp or call in one tap, and ask the AI assistant your questions.`, 158);
     const generated = cardImage({ photo: p.profilePic, name, role, link: url.replace(/^https?:\/\//, '') });
     const image = generated || DEFAULT_IMAGE;
     const alt = `${name}'s digital business card on Aicardly`;
@@ -108,8 +188,10 @@ router.get('/:username', async (req, res) => {
     const tags = [
       `<title>${esc(title)}</title>`,
       `<meta name="description" content="${esc(description)}" />`,
-      `<meta name="robots" content="${indexable ? 'index, follow' : 'noindex, follow'}" />`,
+      `<meta name="robots" content="${indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'}" />`,
       `<link rel="canonical" href="${esc(url)}" />`,
+      `<link rel="alternate" hreflang="en-IN" href="${esc(url)}" />`,
+      `<link rel="alternate" hreflang="x-default" href="${esc(url)}" />`,
       `<meta property="og:type" content="profile" />`,
       `<meta property="og:site_name" content="Aicardly" />`,
       `<meta property="og:locale" content="en_IN" />`,
@@ -128,6 +210,7 @@ router.get('/:username', async (req, res) => {
       `<meta name="twitter:image" content="${esc(image)}" />`,
       `<meta name="twitter:image:alt" content="${esc(alt)}" />`,
     ];
+    if (indexable) tags.push(`<script type="application/ld+json">${JSON.stringify(profileSchema({ card, p, name, designation, title, url, city, services })).replace(/</g, '\\u003c')}</script>`);
     // Crawlers re-check often; a short shared cache keeps previews fresh after profile edits.
     res.set('Cache-Control', 'public, max-age=300, s-maxage=600');
     const body = req.query.body ? await cardBody(username) : undefined;

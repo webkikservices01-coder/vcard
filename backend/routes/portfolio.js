@@ -1,4 +1,5 @@
 const express = require('express');
+const nextOrder = require('../utils/nextOrder');
 const { fillShotsLater } = require('../utils/siteShot');
 const router = express.Router();
 
@@ -97,7 +98,7 @@ router.post('/bulk', auth, async (req, res) => {
         if (!links.length) return res.status(400).json({ msg: 'No valid links found. Paste links starting with http:// or https://' });
 
         const vcardId = await getOrCreateCardId(req.user.userId);
-        let order = await Portfolio.countDocuments({ vcardId });
+        let order = await nextOrder(Portfolio, vcardId);
         const items = await Promise.all(links.map(linkToItem));
         const saved = await Portfolio.insertMany(items.map(it => ({ ...it, vcardId, order: order++ })));
         res.json({ msg: `${saved.length} projects added`, items: saved });
@@ -141,7 +142,7 @@ router.post('/', [auth, itemUpload], async (req, res) => {
         const { title, description, url } = req.body;
         const coverImage = cover ? fileUrl(cover) : '';
 
-        const count = await Portfolio.countDocuments({ vcardId });
+        const count = await nextOrder(Portfolio, vcardId);
         const direct = isOwnCloudinaryUrl(req.body.fileUrl);
         const item = new Portfolio({
             vcardId, title, description, coverImage, url, order: count,

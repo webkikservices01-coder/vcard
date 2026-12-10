@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { QrCode, Nfc, Bot, Palette, BarChart3, ShieldCheck, FileText, Share2, ArrowRight, Check } from 'lucide-react';
+import { QrCode, Bot, Palette, BarChart3, ShieldCheck, FileText, Share2, ArrowRight, Check } from 'lucide-react';
 import MeshBackground from '../components/ui/MeshBackground';
 import PublicNav from '../components/PublicNav';
+import PageFaqs from '../components/PageFaqs';
 import PublicFooter from '../components/PublicFooter';
 
 // Public /features page: everything an Aicardly card can do, grouped for first-time visitors.
@@ -11,12 +12,6 @@ const GROUPS = [
     icon: Share2,
     title: 'Share in one tap',
     points: ['Your own link: aicardly.com/yourname', 'QR code to print or show on your phone', 'WhatsApp quick connect', 'One-tap Save Contact with photo and all your links'],
-  },
-  {
-    icon: Nfc,
-    title: 'Metal NFC business card',
-    points: ['Tap any iPhone or Android to open your card', 'Stainless steel with logo and name engraving', 'Linked to your digital card, update without reprinting'],
-    link: { to: '/metal-nfc-card', label: 'See the metal card' },
   },
   {
     icon: Bot,
@@ -60,10 +55,10 @@ export default function FeaturesPage() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff6b9d]">Features</p>
           <h1 className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight" style={{ color: 'var(--surface-text)' }}>
-            Everything your AI digital business card can do
+            Digital Business Card Features That Work While You Don't
           </h1>
           <p className="mx-auto mt-3 max-w-2xl" style={{ color: 'var(--surface-text-2)' }}>
-            Share by QR, NFC or link, let an AI assistant answer visitors, and see who is interested, all from one card.
+            Everything you need to share your details, answer questions and capture leads, from one link.
           </p>
         </motion.div>
 
@@ -111,6 +106,7 @@ export default function FeaturesPage() {
           </div>
         </div>
       </main>
+      <PageFaqs path="/features" />
       <PublicFooter />
     </div>
   );

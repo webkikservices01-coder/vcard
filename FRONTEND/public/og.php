@@ -49,8 +49,10 @@ function tags($title, $desc, $url, $site, $type = 'website') {
   return implode("\n    ", [
     '<title>' . e($title) . '</title>',
     '<meta name="description" content="' . e($desc) . '" />',
-    '<meta name="robots" content="index, follow" />',
+    '<meta name="robots" content="index, follow, max-image-preview:large" />',
     '<link rel="canonical" href="' . e($url) . '" />',
+    '<link rel="alternate" hreflang="en-IN" href="' . e($url) . '" />',
+    '<link rel="alternate" hreflang="x-default" href="' . e($url) . '" />',
     '<meta property="og:type" content="' . e($type) . '" />',
     '<meta property="og:site_name" content="Aicardly" />',
     '<meta property="og:locale" content="en_IN" />',
@@ -79,37 +81,48 @@ function noindex($title) {
 // used (null on a miss), so people opening a card never wait for the backend.
 // For a card ($kind ''), $body gets the card drawn on the server (HTML, '' if none), so it shows
 // before the app's JavaScript has loaded.
+// $wait: true = wait for the backend (bots, and the refresh after a response), 'short' = wait at
+// most 1.5 s (people opening a card the cache doesn't have: the server-drawn card shows far sooner
+// than the app could draw it), false = cache only.
+// A cached card younger than 10 minutes is used as it is. An older one (up to 7 days) is still
+// served at once, and $GLOBALS['staleCard'] asks for a refresh after the page has been sent; the
+// app redraws the card from fresh data anyway, so a stale copy only shows for a moment.
 function fetch_card($username, $wait, $kind = '', &$body = null) {
   $body = '';
   $cacheFile = sys_get_temp_dir() . '/aicardly-og-' . ($kind ? $kind . '-' : '') . $username . '.json';
-  if (is_file($cacheFile) && time() - filemtime($cacheFile) < 600) {
+  $age = is_file($cacheFile) ? time() - filemtime($cacheFile) : PHP_INT_MAX;
+  if ($age < 7 * 86400 && ($age < 600 || $wait !== true)) {
     $cached = json_decode(@file_get_contents($cacheFile), true);
     if (is_array($cached) && isset($cached['status'])) {
+      if ($age >= 600) $GLOBALS['staleCard'] = [$username, $kind];
       $body = (string) ($cached['body'] ?? '');
       return $cached['status'] === 404 ? 404 : $cached['head'];
     }
   }
   if (!$wait) return null;
   $url = BACKEND . '/api/og/' . ($kind ? $kind . '/' : '') . rawurlencode($username) . ($kind ? '' : '?body=1');
-  $body = false;
+  $resp = false;
   $status = 0;
+  $short = $wait === 'short';
   if (function_exists('curl_init')) {
     $ch = curl_init($url);
-    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_FOLLOWLOCATION => true]);
-    $body = curl_exec($ch);
+    curl_setopt_array($ch, $short
+      ? [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT_MS => 1500, CURLOPT_CONNECTTIMEOUT_MS => 800, CURLOPT_FOLLOWLOCATION => true, CURLOPT_NOSIGNAL => true]
+      : [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_FOLLOWLOCATION => true]);
+    $resp = curl_exec($ch);
     $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
   } elseif (ini_get('allow_url_fopen')) {
-    $ctx = stream_context_create(['http' => ['timeout' => 10, 'ignore_errors' => true]]);
-    $body = @file_get_contents($url, false, $ctx);
+    $ctx = stream_context_create(['http' => ['timeout' => $short ? 1.5 : 10, 'ignore_errors' => true]]);
+    $resp = @file_get_contents($url, false, $ctx);
     if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) $status = (int) $m[1];
   }
   if ($status === 404) {
     @file_put_contents($cacheFile, json_encode(['status' => 404]));
     return 404;
   }
-  if ($status !== 200 || !$body) return null;
-  $data = json_decode($body, true);
+  if ($status !== 200 || !$resp) return null;
+  $data = json_decode($resp, true);
   if (!is_array($data) || empty($data['head'])) return null;
   $body = is_string($data['body'] ?? null) ? $data['body'] : '';
   @file_put_contents($cacheFile, json_encode(['status' => 200, 'head' => $data['head'], 'body' => $body]));
@@ -131,10 +144,11 @@ if ($isPrivate) {
   $head = !empty($pg['noindex'])
     ? noindex($pg['title'])
     : tags($pg['title'], $pg['description'], $site . ($path === '/' ? '/' : $path), $site);
-  // Page-specific structured data (e.g. BreadcrumbList on /metal-nfc-card).
-  foreach (($pg['jsonld'] ?? []) as $ld) {
+  // The page's structured data (Organization, WebPage, BreadcrumbList, FAQPage, ...). The
+  // homepage's is already in index.html (vite.config.js, between the schema:home markers).
+  foreach (($path === '/' ? [] : ($pg['jsonld'] ?? [])) as $ld) {
     // "<" escaped so text inside the JSON can never close the script tag.
-    $head .= "\n    " . '<script type="application/ld+json">' . str_replace('<', '<', json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '</script>';
+    $head .= "\n    " . '<script type="application/ld+json">' . str_replace('<', '\u003c', json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '</script>';
   }
 } elseif (preg_match('#^/invite/([A-Za-z0-9-]{3,50})$#', $path, $m)) {
   // Wedding invitation: the couple's names, date and photo for WhatsApp / social previews.
@@ -153,7 +167,7 @@ if ($isPrivate) {
 } elseif ($path === '/wedding-preview') {
   $head = noindex('Invitation preview | Aicardly');
 } elseif (preg_match('#^/(?:c/)?([A-Za-z0-9-]{3,30})$#', $path, $m)) {
-  $card = fetch_card(strtolower($m[1]), $isBot, '', $cardBody);
+  $card = fetch_card(strtolower($m[1]), $isBot ? true : 'short', '', $cardBody);
   if ($card === null && !$isBot) $warmCard = strtolower($m[1]);
   if ($card === 404) {
     http_response_code(404);
@@ -169,6 +183,17 @@ if ($isPrivate) {
   $head = noindex('Page not found | Aicardly');
 }
 
+// Public pages drawn at build time (scripts/prerender.mjs): that page's own copy of index.html, with
+// its text already inside the root (search engines and AI crawlers read it without JavaScript).
+$usePre = false;
+if (!$isPrivate && $path !== '/' && isset($pages[$path]) && empty($pages[$path]['noindex']) && preg_match('#^/[a-z0-9-]+$#', $path)) {
+  $pre = @file_get_contents(__DIR__ . '/_pre' . $path . '.html');
+  if ($pre !== false && strpos($pre, '<!-- seo:start') !== false) {
+    $index = $pre;
+    $usePre = true;
+  }
+}
+
 if ($head !== null) {
   // Callback, so "$" or "\" in page text is never read as a regex back-reference.
   $index = preg_replace_callback('/<!-- seo:start.*?<!-- seo:end -->/s', function () use ($head) {
@@ -180,8 +205,8 @@ if ($head !== null) {
 if ($path !== '/') {
   $index = preg_replace('/\s*<!-- schema:home:start -->.*?<!-- schema:home:end -->/s', '', $index, 1);
   // The prerendered homepage markup (scripts/prerender.mjs) is only for "/"; other pages start
-  // from an empty root.
-  $index = preg_replace('/<!-- home:start -->.*?<!-- home:end -->/s', '<div id="root"></div>', $index, 1);
+  // from an empty root unless they have their own copy ($usePre).
+  if (!$usePre) $index = preg_replace('/<!-- home:start -->.*?<!-- home:end -->/s', '<div id="root"></div>', $index, 1);
 }
 // A card drawn on the server: shown at once over the (still empty) app, which removes it once it has
 // drawn the same card itself (src/pages/PublicVcard.jsx). Plus the card stylesheet it needs.
@@ -204,8 +229,10 @@ if ($cardBody !== '' && http_response_code() === 200 && preg_match('/<!-- card-c
 }
 echo $index;
 
-// Fill the card cache after the response has gone out (see the note at the top).
-if (!empty($warmCard) && function_exists('fastcgi_finish_request')) {
+// Fill the card cache after the response has gone out (see the note at the top), or refresh a
+// cached copy older than 10 minutes that this response used.
+if ((!empty($warmCard) || !empty($GLOBALS['staleCard'])) && function_exists('fastcgi_finish_request')) {
   fastcgi_finish_request();
-  fetch_card($warmCard, true);
+  if (!empty($warmCard)) fetch_card($warmCard, true);
+  else fetch_card($GLOBALS['staleCard'][0], true, $GLOBALS['staleCard'][1]);
 }

@@ -90,4 +90,28 @@ router.post('/change-password', auth, async (req, res) => {
     } catch (err) { res.status(500).send('Server Error'); }
 });
 
+// The signed-in user deletes their own account (Google Play / App Store require this in-app).
+// Same as "Remove" in the admin panel: the account can't sign in any more, every token already
+// issued stops working at once, and the public card goes offline. The data is purged later per
+// the privacy policy; support can restore it on request in the meantime.
+// Body: { confirm: 'DELETE' } so a stray request can't remove an account.
+router.post('/delete-account', auth, async (req, res) => {
+    try {
+        if (String(req.body?.confirm || '').trim().toUpperCase() !== 'DELETE') {
+            return res.status(400).json({ msg: 'Type DELETE to confirm.' });
+        }
+        const user = await User.findById(req.user.userId);
+        if (!user || user.deletedAt) return res.status(404).json({ msg: 'Account not found.' });
+        if (user.isAdmin) return res.status(403).json({ msg: 'Admin accounts are removed from the admin panel.' });
+        user.deletedAt = new Date();
+        user.tokensValidAfter = new Date();
+        await user.save();
+        require('../utils/accountStatus').forgetAccountStatus(user._id);
+        try {
+            require('../utils/logger').logEvent(req, 'user.self_delete', 'User deleted their own account', { userId: String(user._id) });
+        } catch { /* logging is best-effort */ }
+        res.json({ msg: 'Your account has been deleted.' });
+    } catch (err) { res.status(500).json({ msg: 'Could not delete the account. Please try again.' }); }
+});
+
 module.exports = router;

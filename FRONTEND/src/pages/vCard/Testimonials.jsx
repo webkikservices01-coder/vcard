@@ -157,13 +157,13 @@ const Testimonials = () => {
               <h2 className="text-xl font-bold" style={{ color: 'var(--surface-text)' }}>Testimonials</h2>
               <p className="text-sm" style={{ color: 'var(--surface-text-2)' }}>Customer reviews and feedback</p>
             </div>
-            <div className="flex items-center space-x-3">
-              <div className="relative">
+            <div className="flex w-full sm:w-auto flex-wrap items-center gap-2 sm:gap-3">
+              <div className="relative min-w-0 basis-full sm:basis-auto">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--surface-text-2)' }} />
                 <input
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="pl-9 pr-4 py-2 rounded-lg text-sm outline-none fast-transition focus:ring-2 focus:ring-brand-400"
+                  className="w-full sm:w-56 pl-9 pr-4 py-2 rounded-lg text-sm outline-none fast-transition focus:ring-2 focus:ring-brand-400"
                   style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
                   placeholder="Search..."
                 />
@@ -172,11 +172,11 @@ const Testimonials = () => {
             variant="ghost"
             onClick={() => setShowImport(true)}
             style={{ border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
-            className="hover:border-brand-500 hover:text-brand-500 shrink-0"
+            className="hover:border-brand-500 hover:text-brand-500 flex-1 sm:flex-initial whitespace-nowrap"
           >
             <Globe className="w-4 h-4" /><span>From website</span>
           </Button>
-              <GradientButton onClick={openCreate} className="!w-auto !py-2.5 !px-4 shrink-0">
+              <GradientButton onClick={openCreate} className="!w-auto !py-2.5 !px-4 flex-1 sm:flex-initial whitespace-nowrap">
                 <Plus className="w-4 h-4" /><span>Add</span>
               </GradientButton>
             </div>

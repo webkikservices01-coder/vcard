@@ -198,18 +198,18 @@ const Products = ({ kind = 'product' }) => {
               placeholder={copy.search}
             />
           </div>
-          <div className="flex shrink-0 flex-wrap gap-2">
+          <div className="flex w-full sm:w-auto flex-wrap gap-2">
             {(
               <Button
                 variant="ghost"
                 onClick={() => setShowImport(true)}
                 style={{ border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
-                className="hover:border-brand-500 hover:text-brand-500"
+                className="hover:border-brand-500 hover:text-brand-500 flex-1 sm:flex-initial whitespace-nowrap"
               >
                 <Globe className="w-4 h-4" /><span>Import from website</span>
               </Button>
             )}
-            <GradientButton onClick={openCreate} className="!w-auto px-5 shrink-0">
+            <GradientButton onClick={openCreate} className="!w-auto px-5 flex-1 sm:flex-initial whitespace-nowrap">
               <Plus className="w-4 h-4" /><span>Add {copy.one}</span>
             </GradientButton>
           </div>

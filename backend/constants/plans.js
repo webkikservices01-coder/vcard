@@ -94,12 +94,12 @@ const hasPaidAi = (u) => isLifetime(u) || CHAT_FILL_PLANS.includes(planOf(u));
 
 // What each plan includes. chats = AI chatbot conversations per calendar month on the owner's
 // card(s) (Infinity = unlimited); cards = digital cards on the account; themes = how many card
-// templates (first N of THEME_ORDER); nfcCard = a premium metal NFC card comes with the plan.
+// templates (first N of THEME_ORDER); nfcCard = a premium metal NFC card comes with the plan (none now: metal cards are no longer sold).
 // Keep in sync with FRONTEND/src/data/plans.jsx.
 const PLAN_LIMITS = {
   [PLANS.DIGITAL]: { cards: 1, chats: 10, themes: 1, nfcCard: false },
   [PLANS.SMART_AI]: { cards: 3, chats: 25, themes: 3, nfcCard: false },
-  [PLANS.AI_AGENT_PRO]: { cards: 7, chats: Infinity, themes: 10, nfcCard: true },
+  [PLANS.AI_AGENT_PRO]: { cards: 7, chats: Infinity, themes: 10, nfcCard: false },
 };
 
 // Card templates in unlock order: the free template first, then the ones the 3-theme plan adds.

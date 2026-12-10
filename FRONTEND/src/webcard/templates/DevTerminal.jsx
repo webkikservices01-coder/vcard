@@ -482,10 +482,13 @@ export function DevTerminal(props) {
       </div>
       {f?.above ? (
         <>
-          <div
+          <div className="wc-hscroll"
             style={{
               display: 'flex',
-              overflow: 'hidden',
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               marginTop: '18px',
               background: '#0D1117',
               borderTop: '1px solid #30363D',
@@ -540,9 +543,9 @@ export function DevTerminal(props) {
                   {'README.md'}
                 </div>
                 <div style={{ padding: '16px' }}>
-                  <h3 style={{ margin: '0 0 8px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
+                  <h2 style={{ margin: '0 0 8px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
                     {'# Profile'}
-                  </h3>
+                  </h2>
                   {V.bio ? <p style={{ margin: '0', fontSize: '16px', lineHeight: '1.6', color: '#C9D1D9' }}>{V.bio}</p> : null}
                   {V.stats?.length > 0 ? (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: '8px', marginTop: '14px' }}>
@@ -664,29 +667,29 @@ export function DevTerminal(props) {
         <>
           {CARD.services.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
                 <span style={{ color: '#8B949E' }}>{'## '}</span>
                 {'Services'}
-              </h3>
+              </h2>
               <ServiceSlides items={CARD.services} />
             </div>
           ) : null}
           <ProductCatalog items={CARD.products} />
           {CARD.testimonials.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
                 <span style={{ color: '#8B949E' }}>{'## '}</span>
                 {'Testimonials'}
-              </h3>
+              </h2>
               <TestimonialSlides items={CARD.testimonials} />
             </div>
           ) : null}
           {CARD.projects.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
                 <span style={{ color: '#8B949E' }}>{'## '}</span>
                 {'Projects'}
-              </h3>
+              </h2>
               <SwipeRow
                 style={{
                   display: 'flex',
@@ -792,10 +795,10 @@ export function DevTerminal(props) {
           ) : null}
           {CARD.reels.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
                 <span style={{ color: '#8B949E' }}>{'## '}</span>
                 {'Featured Videos'}
-              </h3>
+              </h2>
               <div
                 data-wc-reels="1"
                 style={{ display: 'flex', gap: '10px', overflowX: 'auto', scrollbarWidth: 'none', marginRight: '-16px' }}
@@ -859,19 +862,19 @@ export function DevTerminal(props) {
           ) : null}
           {CARD.photos.length > 0 ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
                 <span style={{ color: '#8B949E' }}>{'## '}</span>
                 {'Portfolio'}
-              </h3>
+              </h2>
               <PhotoSlides items={CARD.photos} />
             </div>
           ) : null}
           {CARD.showEnquiry ? (
             <div style={{ padding: '28px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
                 <span style={{ color: '#8B949E' }}>{'## '}</span>
                 {'Contact'}
-              </h3>
+              </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <EnquiryForm
                   fieldStyle={{
@@ -916,10 +919,10 @@ export function DevTerminal(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h3 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700' }}>
                 <span style={{ color: '#8B949E' }}>{'## '}</span>
                 {'QR'}
-              </h3>
+              </h2>
               <div
                 style={{
                   display: 'flex',

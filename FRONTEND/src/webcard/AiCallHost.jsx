@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { http } from '../utils/http';
-import { Phone, PhoneOff, Mic, MicOff, Video, VideoOff, SwitchCamera, X, MessageCircle, CalendarCheck, ExternalLink } from 'lucide-react';
+import { Phone, PhoneOff, Mic, MicOff, Video, VideoOff, SwitchCamera, X, MessageCircle, CalendarCheck, ExternalLink, Keyboard, Send } from 'lucide-react';
 import { openCalendly, CALENDLY_BOOKED } from './CalendlyOverlay';
+import { browserVoiceSupported, startBrowserCall } from './browserCall';
 
 /* =========================================================
    AiCallHost — live AI voice / video call from a public card.
@@ -27,6 +28,9 @@ const avg = (d) => {
   return d.length ? t / d.length / 255 : 0;
 };
 const MAX_STILLS = 24; // camera pictures sent per video call
+// A reply that says the AI is doing something right now (English / Hinglish), used to catch
+// "I'm opening the calendar" without the tool call.
+const PROMISED_ACTION = /\b(opening|i'?ll open|let me (open|book|check|send)|khol (rah[ie]|deti|deta)|book(ing)? kar|kar rah[ie]|kar deti|kar deta|bhej rah[ie]|bhej deti|bhej deta|send(ing)?|check(ing)? kar|dekh(ti|ta) hoon|ek (second|minute|pal)|one (sec|second|moment)|just a (sec|second|moment)|right away|abhi kar)/i;
 
 // WhatsApp link with the meeting written in: to the owner's WhatsApp when the card has one
 // (the message then sits in the caller's chat with the owner), otherwise to any chat they pick.
@@ -86,6 +90,10 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
   useEffect(() => {
     const booked = () => {
       setMeeting((m) => (m ? { ...m, calendlyBooked: true } : m));
+      if (bcall.current) {
+        bcall.current.sendText('(The caller has just confirmed the meeting on the Calendly calendar. Calendly emailed the invite to both. Confirm it in one short sentence.)');
+        return;
+      }
       if (dc.current?.readyState !== 'open') return;
       dc.current.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: '(The caller has just confirmed the meeting on the Calendly calendar. Calendly emailed the invite to both. Confirm it in one short sentence.)' }] } }));
       dc.current.send(JSON.stringify({ type: 'response.create' }));
@@ -94,9 +102,14 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
     return () => window.removeEventListener(CALENDLY_BOOKED, booked);
   }, []);
   const [waInfo, setWaInfo] = useState(null); // { sent, tapLink, topic } from send_whatsapp_info
+  // "Type it instead": numbers and emails are easy to mishear on a call, so the caller can type them.
+  const [typeOpen, setTypeOpen] = useState(false);
+  const [typed, setTyped] = useState('');
 
   const pc = useRef(null);
   const dc = useRef(null);
+  // Browser-voice call (calls.engine 'llm', no OpenAI): see browserCall.js.
+  const bcall = useRef(null);
   const dropTimer = useRef(null);
   const mic = useRef(null);
   const cam = useRef(null);
@@ -107,6 +120,7 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
   const timer = useRef(0);
   const stillTimer = useRef(0);
   const lastStill = useRef(0);
+  const nudges = useRef({ count: 0, pending: false, afterTool: false });
   const ctx = useRef(null);
   const callId = useRef('');
   const startedAt = useRef(0);
@@ -132,6 +146,8 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
 
   const cleanup = useCallback(() => {
     clearInterval(timer.current);
+    bcall.current?.stop();
+    bcall.current = null;
     clearInterval(stillTimer.current);
     cancelAnimationFrame(raf.current);
     try {
@@ -264,6 +280,9 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
     stills.current = 0;
     setMeeting(null);
     setWaInfo(null);
+    setTypeOpen(false);
+    setTyped('');
+    if (calls?.engine === 'llm') return startBrowserVoice();
     try {
       // Ask for the mic (and camera) first: if the visitor says no, nothing is charged.
       let media;
@@ -283,6 +302,7 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
 
       const { data } = await http.post(`${API}/api/ai-call/${slug}/start`, { mode, consent: true });
       callId.current = data.callId;
+      nudges.current = { count: 0, pending: false, afterTool: false };
 
       const peer = new RTCPeerConnection();
       pc.current = peer;
@@ -309,6 +329,36 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
           return;
         }
         if (ev.type === 'input_audio_buffer.speech_started' && mode === 'video' && Date.now() - lastStill.current > 15000) sendStill();
+        // The AI sometimes says "I'm opening the calendar / booking it" and ends its turn without
+        // calling the tool, so nothing happens until the caller says "do it". When a reply promises
+        // an action but has no tool call, remind it once to call the tool now.
+        if (ev.type === 'response.done' && ev.response?.status === 'completed') {
+          const out = ev.response.output || [];
+          const calledTool = out.some((o) => o.type === 'function_call');
+          const said = out
+            .flatMap((o) => (o.type === 'message' ? o.content || [] : []))
+            .map((c) => c.transcript || c.text || '')
+            .join(' ');
+          // The reply right after a tool's answer reports the result ("calendar khul gaya"): leave it.
+          const afterTool = nudges.current.afterTool;
+          nudges.current.afterTool = false;
+          // The AI asked for a number or email: offer the typing box right away.
+          if (!calledTool && /\b(number|nambar|no\.|email|e-mail|mail id|gmail)\b/i.test(said) && said.includes('?')) setTypeOpen(true);
+          if (calledTool || afterTool) nudges.current.pending = false;
+          else if (nudges.current.count < 3 && !nudges.current.pending && PROMISED_ACTION.test(said) && !said.includes('?') && dc.current?.readyState === 'open') {
+            nudges.current.count += 1;
+            nudges.current.pending = true;
+            dc.current.send(JSON.stringify({
+              type: 'conversation.item.create',
+              item: {
+                type: 'message',
+                role: 'system',
+                content: [{ type: 'input_text', text: 'You just told the caller you are doing it (opening the calendar, booking, checking times or sending on WhatsApp) but you did not call the tool, so nothing happened. If the caller has already agreed and you have the details, call the right tool (save_meeting_request, find_meeting_times or send_whatsapp_info) right now, without speaking first. If something is still missing, ask for it in one short sentence.' }],
+              },
+            }));
+            dc.current.send(JSON.stringify({ type: 'response.create' }));
+          } else nudges.current.pending = false;
+        }
         // The AI wrote down a meeting: save it, show the link, tell the AI how it went.
         if (ev.type === 'response.function_call_arguments.done' && ev.name === 'save_meeting_request') {
           let args = {};
@@ -333,6 +383,7 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
             .catch((err) => ({ ok: false, error: err.response?.data?.msg || 'Could not save the meeting' }))
             .then((output) => {
               if (dc.current?.readyState !== 'open') return;
+              nudges.current.afterTool = true;
               dc.current.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: ev.call_id, output: JSON.stringify(output) } }));
               dc.current.send(JSON.stringify({ type: 'response.create' }));
             });
@@ -351,6 +402,7 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
             .catch((err) => ({ ok: false, error: err.response?.data?.msg || 'Could not check the calendar' }))
             .then((output) => {
               if (dc.current?.readyState !== 'open') return;
+              nudges.current.afterTool = true;
               dc.current.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: ev.call_id, output: JSON.stringify(output) } }));
               dc.current.send(JSON.stringify({ type: 'response.create' }));
             });
@@ -372,6 +424,7 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
             .catch((err) => ({ ok: false, error: err.response?.data?.msg || 'Could not send it on WhatsApp' }))
             .then((output) => {
               if (dc.current?.readyState !== 'open') return;
+              nudges.current.afterTool = true;
               dc.current.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: ev.call_id, output: JSON.stringify(output) } }));
               dc.current.send(JSON.stringify({ type: 'response.create' }));
             });
@@ -420,7 +473,111 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
     }
   };
 
+  // Browser-voice engine: a camera still for the AI with the caller's words (at most every 12 s).
+  const grabStill = () => {
+    const v = selfVideo.current;
+    if (!v || !cam.current || !camOn || stills.current >= MAX_STILLS || !v.videoWidth || Date.now() - lastStill.current < 12000) return '';
+    const c = document.createElement('canvas');
+    c.width = 384;
+    c.height = Math.round((v.videoHeight / v.videoWidth) * 384);
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    stills.current++;
+    lastStill.current = Date.now();
+    return c.toDataURL('image/jpeg', 0.55);
+  };
+
+  const startBrowserVoice = async () => {
+    // iPhone/Safari only speak after a tap: start the voice inside the tap, before any await.
+    try {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+    } catch {
+      /* no speech */
+    }
+    try {
+      if (!browserVoiceSupported()) throw new Error('AI calls need Chrome, Edge or Samsung Internet on this device. Please use the chat instead.');
+      if (mode === 'video') {
+        try {
+          cam.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+        } catch {
+          throw new Error('Please allow the camera to start the video call.');
+        }
+        if (selfVideo.current) selfVideo.current.srcObject = cam.current;
+      }
+      const { data } = await http.post(`${API}/api/ai-call/${slug}/start`, { mode, consent: true });
+      callId.current = data.callId;
+      startedAt.current = Date.now();
+      setLeft(data.maxSeconds);
+      setStage('live');
+      timer.current = setInterval(() => {
+        const remaining = data.maxSeconds - Math.round((Date.now() - startedAt.current) / 1000);
+        setLeft(remaining);
+        if (remaining <= 0) end('Time is up for this call. You can call again or continue in the chat.');
+      }, 1000);
+      bcall.current = startBrowserCall({
+        slug,
+        callId: data.callId,
+        gender: data.gender,
+        getStill: mode === 'video' ? grabStill : null,
+        on: {
+          state: (st) => {
+            speakerRef.current = st;
+            setSpeaker(st);
+          },
+          level: (level) => {
+            if (ring.current) ring.current.style.transform = `scale(${1 + level * 0.22})`;
+            if (faceImg.current) faceImg.current.style.transform = `scale(${1.03 + level * 0.035})`;
+            if (mouth.current) mouth.current.setAttribute('ry', String(2.5 + level * 13));
+            bars.current.forEach((b, i) => {
+              if (b) b.style.height = `${6 + Math.min(1, level * (1 + i * 0.3)) * 22}px`;
+            });
+          },
+          meeting: (m) => {
+            setMeeting(m);
+            if (m.calendly) openCalendly(m.meetingUrl);
+          },
+          wa: setWaInfo,
+          askTyped: () => setTypeOpen(true),
+          error: (msg) => end(msg),
+        },
+      });
+    } catch (e) {
+      const msg = e.response?.data?.msg || e.message || 'Could not start the call. Please try again.';
+      if (callId.current) end(msg);
+      else {
+        cleanup();
+        setErr(msg);
+        setStage('error');
+      }
+    }
+  };
+
+  // The caller typed their number / email: hand it to the AI as exact text.
+  const sendTyped = (e) => {
+    e.preventDefault();
+    const v = typed.trim().slice(0, 120);
+    if (v && bcall.current) {
+      bcall.current.sendText(`(Typed by the caller on screen, so it is exact: ${v}. Use it exactly as typed and don't spell it back letter by letter.)`);
+      setTyped('');
+      setTypeOpen(false);
+      return;
+    }
+    if (!v || dc.current?.readyState !== 'open') return;
+    dc.current.send(JSON.stringify({
+      type: 'conversation.item.create',
+      item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: `(Typed by the caller on screen, so it is exact: ${v}. Use it exactly as typed and don't spell it back letter by letter.)` }] },
+    }));
+    dc.current.send(JSON.stringify({ type: 'response.create' }));
+    setTyped('');
+    setTypeOpen(false);
+  };
+
   const toggleMute = () => {
+    if (bcall.current) {
+      bcall.current.setMuted(!muted);
+      setMuted(!muted);
+      return;
+    }
     const t = mic.current?.getAudioTracks()[0];
     if (!t) return;
     t.enabled = muted;
@@ -450,7 +607,7 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
   const video = mode === 'video';
   const who = aiName && aiName !== 'AI Assistant' ? aiName : `${ownerName.split(' ')[0]}'s AI`;
   const status =
-    stage === 'connecting' ? 'Connecting…' : stage === 'live' ? (speaker === 'ai' ? 'Speaking…' : speaker === 'me' ? 'Listening…' : muted ? 'You are muted' : 'Say something…') : stage === 'ended' ? `Call ended${used ? ` · ${clock(used)}` : ''}` : '';
+    stage === 'connecting' ? 'Connecting…' : stage === 'live' ? (speaker === 'thinking' ? 'Thinking…' : speaker === 'ai' ? 'Speaking…' : speaker === 'me' ? 'Listening…' : muted ? 'You are muted' : 'Say something…') : stage === 'ended' ? `Call ended${used ? ` · ${clock(used)}` : ''}` : '';
 
   const face = (size) => (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
@@ -518,6 +675,11 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
           </>
         )}
         {status && <p className="mt-3 text-sm font-medium text-pink-200">{status}</p>}
+        {stage === 'live' && speaker === 'ai' && calls?.engine === 'llm' && (
+          <button type="button" onClick={() => bcall.current?.interrupt()} className="mt-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold">
+            Tap to interrupt
+          </button>
+        )}
 
         {waInfo && (
           <div className="mt-4 w-full max-w-sm rounded-2xl bg-white/[.08] p-4 text-left ring-1 ring-[#25D366]/50">
@@ -579,6 +741,34 @@ export default function AiCallHost({ slug, ownerName, aiName, avatar, initials, 
               )}
             </div>
           </div>
+        )}
+
+        {stage === 'live' && (
+          typeOpen ? (
+            <form onSubmit={sendTyped} className="mt-4 w-full max-w-sm rounded-2xl bg-white/[.08] p-3 text-left ring-1 ring-white/20">
+              <label htmlFor="call-typed" className="block px-1 text-xs font-semibold text-white/80">Type your WhatsApp number or email (exact, no mistakes)</label>
+              <div className="mt-2 flex gap-2">
+                <input
+                  id="call-typed"
+                  value={typed}
+                  onChange={(e) => setTyped(e.target.value)}
+                  autoComplete="email"
+                  inputMode="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="98xxxxxx10 or name@gmail.com"
+                  className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none ring-1 ring-white/20 focus:ring-emerald-400"
+                />
+                <button type="submit" aria-label="Send to the AI" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-500 disabled:opacity-40" disabled={!typed.trim()}>
+                  <Send className="h-4 w-4" />
+                </button>
+              </div>
+            </form>
+          ) : (
+            <button type="button" onClick={() => setTypeOpen(true)} className="mt-4 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold">
+              <Keyboard className="h-4 w-4" /> Type number / email instead
+            </button>
+          )
         )}
 
         {stage === 'ready' && (

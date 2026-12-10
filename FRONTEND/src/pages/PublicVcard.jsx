@@ -208,8 +208,9 @@ const PublicVcard = () => {
 
   // Every AI button opens the template's own chat sheet, wired to the card's AI persona.
   return (
-    // Page behind the card follows the card's light/dark look.
-    <div className="min-h-dvh" style={{ background: (look.mode || nativeModeOf(look.template)) === 'dark' ? '#050507' : '#E7E7EA' }}>
+    // Page behind the card follows the card's light/dark look. <main id="main"> is the page's main
+    // landmark and the "Skip to content" target.
+    <main id="main" tabIndex={-1} className="min-h-dvh outline-none" style={{ background: (look.mode || nativeModeOf(look.template)) === 'dark' ? '#050507' : '#E7E7EA' }}>
       <WebCard
         template={look.template}
         palette={look.palette}
@@ -236,7 +237,7 @@ const PublicVcard = () => {
           />
         </>
       )}
-    </div>
+    </main>
   );
 };
 

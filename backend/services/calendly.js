@@ -171,6 +171,8 @@ async function publicConfig(url) {
           duration: ev.duration || 30,
           schedulingUrl: `https://calendly.com/${link.profile}/${slug}`,
           owner: ev.profile?.name || '',
+          // The booking form's questions, so the confirmation page can open with them filled in.
+          questions: (ev.custom_fields || []).map((f) => ({ name: f.name, type: f.format, position: f.position })),
         };
       }
     }
@@ -231,8 +233,29 @@ function slotLink(cfg, m) {
   const u = new URL(`${String(cfg.schedulingUrl).replace(/\/+$/, '')}/${new Date(m.startsAt).toISOString().replace('.000Z', 'Z')}`);
   if (m.name) u.searchParams.set('name', m.name);
   if (m.email) u.searchParams.set('email', m.email);
-  if (m.purpose) u.searchParams.set('a1', m.purpose);
+  prefillAnswers(cfg, m).forEach(([k, v]) => u.searchParams.set(k, v));
   return u.toString();
+}
+
+// Calendly fills its booking questions from a1, a2, … (question position + 1). The phone question
+// gets the visitor's number (it is often required, so they'd otherwise have to type it), the first
+// text question what the meeting is about. Unknown questions: just a1 = what it is about.
+function prefillAnswers(cfg, m) {
+  const digits = String(m.whatsapp || '').replace(/\D/g, '');
+  const phone = m.whatsappE164 || (digits.length === 10 ? `+91${digits}` : digits.length > 10 ? `+${digits}` : '');
+  const qs = cfg?.questions || [];
+  if (!qs.length) return m.purpose ? [['a1', m.purpose]] : [];
+  const out = [];
+  let textDone = false;
+  for (const q of qs) {
+    const key = `a${Number(q.position) + 1}`;
+    if (q.type === 'phone_number' && phone) out.push([key, phone]);
+    else if (['text', 'string'].includes(q.type) && !textDone && m.purpose) {
+      out.push([key, m.purpose]);
+      textDone = true;
+    }
+  }
+  return out;
 }
 
 // Books the slot. Returns { when, joinUrl, cancelUrl, rescheduleUrl, eventUri }.

@@ -1,39 +1,33 @@
 # Aicardly
 
-> Aicardly is an AI-powered digital business card platform built and operated by Webkik Services, Delhi, India. Professionals create a digital business card in under 60 seconds and share it with a QR code, an NFC tap, or a custom public link (aicardly.com/yourname). Each card can include an AI chat assistant that greets visitors, answers questions, and captures leads 24/7. Aicardly also offers premium metal NFC business cards linked to the digital card. Visitors do not need to install any app. It is free to start.
+> Aicardly is an AI digital business card made in India by Webkik Services. Create a card in about 60 seconds and share it by QR code, NFC tap or a custom link (aicardly.com/yourname). A built-in AI assistant answers visitors 24/7 and captures leads. No app is needed to view a card.
 
-Aicardly is built for founders, consultants, real estate agents, creators, coaches, and agencies.
+## Pricing (per month, GST extra)
+- Free trial: 24 hours, no credit card, 1 card, 1 theme, 4 AI answers
+- Digital Card: ₹99 – 1 card, 1 theme, 10 AI chats/month, QR code, lead form, analytics
+- Smart AI Card: ₹199 – 3 cards, 3 themes, 25 AI chats/month, live AI voice calls, hidden branding
+- AI Agent Pro: ₹1,999 – 7 cards, all 10 themes, unlimited AI chats, voice and video calls, WhatsApp Business bot, AI lead scoring
 
-## Key facts
+## Make a card free
+- [AI Digital Card](https://aicardly.com/ai-digital-card): type your name to claim aicardly.com/your-name, design the card with a live preview, and it goes live free for 24 hours with no sign-up or payment
 
-- Product type: digital business card platform (SaaS) plus physical metal NFC business cards
-- Sharing methods: QR code, NFC tap, custom link, WhatsApp quick connect
-- AI feature: configurable AI persona and chat widget on every card
-- Analytics: profile views, link taps, and engagement dashboard
-- Pricing: free to start; premium metal NFC cards are sold separately
-- Company: Webkik Services, WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi - 110027, India
-- Contact: supportaicardly@gmail.com, +91-9868698698
+## Pages
+- [Features](https://aicardly.com/features)
+- [Pricing](https://aicardly.com/pricing)
+- [AI Digital Card](https://aicardly.com/ai-digital-card)
+- [Digital invites](https://aicardly.com/invites)
+- [FAQs](https://aicardly.com/faqs)
+- [About](https://aicardly.com/about-us)
+- [Contact](https://aicardly.com/contact-us)
 
-## Main pages
-
-- [Home](https://aicardly.com/): Overview of Aicardly, features, use cases, and how it works
-- [Features](https://aicardly.com/features): Everything an Aicardly card can do: QR, NFC, AI assistant, templates, portfolio, reels, documents, leads and insights
-- [Pricing](https://aicardly.com/pricing): Plans in INR, monthly or yearly, with a full feature comparison
-- [Metal NFC Business Card](https://aicardly.com/metal-nfc-card): Premium stainless steel NFC cards with logo and name engraving, linked to your digital card
-- [Create your card](https://aicardly.com/register): Sign up free and make your AI digital business card
-- [FAQs](https://aicardly.com/faqs): Answers about digital business cards, NFC, QR codes, and the AI chat widget
-
-## Company and policies
-
-- [About Us](https://aicardly.com/about-us)
-- [Contact Us](https://aicardly.com/contact-us)
+## Policies
 - [Privacy Policy](https://aicardly.com/privacy-policy)
 - [Terms and Conditions](https://aicardly.com/terms-conditions)
 - [Refund Policy](https://aicardly.com/refund-policy)
+- [Shipping Policy](https://aicardly.com/shipping-policy)
 - [Cancellation Policy](https://aicardly.com/cancellation-policy)
-- [How our AI uses data](https://aicardly.com/ai-data-privacy): Which AI model powers card assistants, what it sees and stores, and its guardrails
-- [Data Processing Addendum](https://aicardly.com/data-processing-addendum): DPDP Act terms for visitor data collected by cards
+- [How our AI uses data](https://aicardly.com/ai-data-privacy)
+- [Data Processing Addendum](https://aicardly.com/data-processing-addendum)
 
-## Optional
-
-- [Sitemap](https://aicardly.com/sitemap.xml)
+## Company
+Webkik Services, WZ-52, 2nd Floor, Tagore Garden, Delhi 110027, India · +91-9868698698 · supportaicardly@gmail.com

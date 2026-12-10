@@ -41,11 +41,9 @@ const CLAUDE_MODEL = 'claude-sonnet-5';
 // handles high-volume anonymous FAQ traffic, unlike the per-card/Jarvis routes.
 const PLATFORM_CHAT_MODEL = process.env.CHATBOT_MODEL || 'claude-haiku-4-5-20251001';
 
-const getAnthropic = () => {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  const Anthropic = require('@anthropic-ai/sdk');
-  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-};
+// NVIDIA when NVIDIA_API_KEY is set, else Anthropic (utils/llm.js translates; callers unchanged).
+const getAnthropic = () => require('../utils/llm').getLLM();
+const { callEngine } = require('../utils/llm');
 
 const getCardId = async (userId) => {
   const card = await vCard.findOne({ userId });
@@ -196,10 +194,16 @@ IMPORTANT: When sharing contact info, ALWAYS use the exact markdown format above
 
   // Testimonials
   if (testimonials.length > 0) {
-    const reviews = testimonials.map(t =>
-      `⭐ ${'★'.repeat(t.rating || 5)} — "${t.review}" — *${t.name}*`
+    const who = (t) => `*${t.name}*${t.role ? ` (${t.role})` : ''}`;
+    const reviews = testimonials.filter((t) => t.kind !== 'story').map(t =>
+      `⭐ ${'★'.repeat(t.rating || 5)} — "${t.review}" — ${who(t)}`
     ).join('\n');
-    sections.push(`=== CLIENT REVIEWS ===\n${reviews}`);
+    if (reviews) sections.push(`=== CLIENT REVIEWS ===\n${reviews}`);
+    // Case stories are the owner's own account of the work, not quotes from the client.
+    const stories = testimonials.filter((t) => t.kind === 'story').map(t =>
+      `• ${who(t)}: ${t.headline ? `${t.headline} ` : ''}${t.review}`
+    ).join('\n');
+    if (stories) sections.push(`=== CLIENT STORIES (written by the card owner about work with these clients; never present them as the client's own words) ===\n${stories}`);
   }
 
   // Highlights the owner added for the card templates
@@ -989,7 +993,7 @@ router.post('/jarvis', auth, async (req, res) => {
 
     const anthropic = getAnthropic();
     if (!anthropic) {
-      return res.status(503).json({ msg: 'Jarvis is not configured yet (missing ANTHROPIC_API_KEY).' });
+      return res.status(503).json({ msg: 'Jarvis is not configured yet (no AI key on the server).' });
     }
 
     const vcardId = await getCardId(req.user.userId);
@@ -1078,8 +1082,9 @@ async function publicPersona(username) {
     consentVersion: CHAT_CONSENT_VERSION,
     // Live AI calls this card offers (plan + owner's switches).
     calls: {
-      voice: !!process.env.OPENAI_API_KEY && callFeatures(owner).voice && persona.voiceCall !== false,
-      video: !!process.env.OPENAI_API_KEY && callFeatures(owner).video && persona.videoCall !== false,
+      voice: !!callEngine() && callFeatures(owner).voice && persona.voiceCall !== false,
+      video: !!callEngine() && callFeatures(owner).video && persona.videoCall !== false,
+      engine: callEngine(),
     },
   };
 }

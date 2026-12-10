@@ -63,7 +63,7 @@ async function sendInfo({ req, card, r, source, cohort }) {
 
   // One-line version for WhatsApp templates (no new lines allowed in template values).
   // The card's own list when it has one (complete and exact); else what the AI summarised.
-  const infoLine = clip(items.length ? items.join(' | ') : r.summary || `Everything about ${ownerName} is on the card`, 900);
+  const infoLine = clip(items.length ? items.join(' | ') : r.summary || `Everything about ${ownerName} is on the card`, 700); // WhatsApp caps the whole body at 1024 chars
 
   let sent = false;
   let ownerAlerted = false;
