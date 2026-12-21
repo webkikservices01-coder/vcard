@@ -293,10 +293,35 @@ const scanLimiter = require('express-rate-limit')({
 });
 // Reads card photos with the configured AI. If NVIDIA fails on the photos (size limits, model
 // busy or not serving images) and an Anthropic key is also set, the same request goes to Claude.
+// OPENAI_API_KEY set → OpenAI reads the photos first (OPENAI_SCAN_MODEL, default gpt-4.1-mini);
+// if that fails, the usual AI below takes over.
+async function readCardPhotosOpenAI(body) {
+  const { toOpenAiMessages } = require('../utils/llm');
+  const axios = require('axios');
+  const model = process.env.OPENAI_SCAN_MODEL || 'gpt-4.1-mini';
+  const { data } = await axios.post(
+    'https://api.openai.com/v1/chat/completions',
+    { model, max_tokens: body.max_tokens, temperature: 0, messages: toOpenAiMessages(null, body.messages) },
+    { headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' }, timeout: 60000 },
+  );
+  const text = data.choices?.[0]?.message?.content || '';
+  return { model: data.model || model, content: [{ type: 'text', text }], usage: { input_tokens: data.usage?.prompt_tokens || 0, output_tokens: data.usage?.completion_tokens || 0 } };
+}
+
 async function readCardPhotos(images) {
   const scan = require('../services/cardScan');
   const body = { model: CLAUDE_MODEL, max_tokens: 1500, messages: [{ role: 'user', content: scan.content(images) }] };
   const llm = getAnthropic();
+  if (process.env.OPENAI_API_KEY) {
+    try {
+      return await readCardPhotosOpenAI(body);
+    } catch (err) {
+      const d = err.response?.data;
+      const why = `OpenAI ${err.response?.status || ''}: ${d?.error?.message || err.message}`.trim();
+      if (!llm) throw new Error(why);
+      console.error(JSON.stringify({ event: 'card.scan.openai_failed', msg: why }));
+    }
+  }
   try {
     return await llm.messages.create(body);
   } catch (err) {
@@ -318,7 +343,7 @@ router.post('/scan-card', auth, scanLimiter, async (req, res) => {
       logEvent(req, 'card.scan', `Applied a scanned visiting card (overwrite): ${filled.join(', ') || 'nothing new'}`, { userId: req.user.userId });
       return res.json({ msg: filled.length ? `Updated from your card: ${filled.join(', ')}.` : 'Your card already has these details.', filled, kept, read: d, username: card.username });
     }
-    if (!getAnthropic()) return res.status(503).json({ msg: 'Card scanning is not set up yet. Please fill your details by hand.' });
+    if (!getAnthropic() && !process.env.OPENAI_API_KEY) return res.status(503).json({ msg: 'Card scanning is not set up yet. Please fill your details by hand.' });
     // One to three photos of the same card (front and back).
     const { images, error } = scan.readImages(req.body);
     if (error) return res.status(400).json({ msg: error });
@@ -354,8 +379,7 @@ const publicScanLimiter = require('express-rate-limit')({
 });
 router.post('/scan-card/public/:username', publicScanLimiter, async (req, res) => {
   try {
-    const anthropic = getAnthropic();
-    if (!anthropic) return res.status(503).json({ msg: 'Scanning is not available right now. Please type your details.' });
+    if (!getAnthropic() && !process.env.OPENAI_API_KEY) return res.status(503).json({ msg: 'Scanning is not available right now. Please type your details.' });
     const card = await vCard.findOne({ username: String(req.params.username || '').toLowerCase() }).select('_id userId adminHidden').lean();
     if (!card || card.adminHidden) return res.status(404).json({ msg: 'Card not found' });
     const scan = require('../services/cardScan');
