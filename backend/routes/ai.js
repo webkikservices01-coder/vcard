@@ -291,16 +291,39 @@ const scanLimiter = require('express-rate-limit')({
   legacyHeaders: false,
   message: { msg: 'Too many scans. Please wait a few minutes.' },
 });
+// Reads card photos with the configured AI. If NVIDIA fails on the photos (size limits, model
+// busy or not serving images) and an Anthropic key is also set, the same request goes to Claude.
+async function readCardPhotos(images) {
+  const scan = require('../services/cardScan');
+  const body = { model: CLAUDE_MODEL, max_tokens: 1500, messages: [{ role: 'user', content: scan.content(images) }] };
+  const llm = getAnthropic();
+  try {
+    return await llm.messages.create(body);
+  } catch (err) {
+    if (llm.provider !== 'nvidia' || !process.env.ANTHROPIC_API_KEY) throw err;
+    console.error(JSON.stringify({ event: 'card.scan.nvidia_failed', msg: err.message }));
+    const Anthropic = require('@anthropic-ai/sdk');
+    return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY }).messages.create(body);
+  }
+}
+
 router.post('/scan-card', auth, scanLimiter, async (req, res) => {
   try {
-    const anthropic = getAnthropic();
-    if (!anthropic) return res.status(503).json({ msg: 'Card scanning is not set up yet. Please fill your details by hand.' });
     const scan = require('../services/cardScan');
+    // "Replace my details": put an earlier reading on the card again, this time overwriting.
+    // No second AI call; the owner is only changing their own card.
+    if (req.body?.read && typeof req.body.read === 'object') {
+      const d = scan.parse(JSON.stringify(req.body.read));
+      const { card, filled, kept } = await scan.applyScan(req.user.userId, d, { overwrite: req.body.overwrite === true });
+      logEvent(req, 'card.scan', `Applied a scanned visiting card (overwrite): ${filled.join(', ') || 'nothing new'}`, { userId: req.user.userId });
+      return res.json({ msg: filled.length ? `Updated from your card: ${filled.join(', ')}.` : 'Your card already has these details.', filled, kept, read: d, username: card.username });
+    }
+    if (!getAnthropic()) return res.status(503).json({ msg: 'Card scanning is not set up yet. Please fill your details by hand.' });
     // One to three photos of the same card (front and back).
     const { images, error } = scan.readImages(req.body);
     if (error) return res.status(400).json({ msg: error });
-    const r = await anthropic.messages.create({ model: CLAUDE_MODEL, max_tokens: 1500, messages: [{ role: 'user', content: scan.content(images) }] });
-    logUsage({ route: 'scan-card', userId: req.user.userId, model: CLAUDE_MODEL, usage: r.usage });
+    const r = await readCardPhotos(images);
+    logUsage({ route: 'scan-card', userId: req.user.userId, model: r.model || CLAUDE_MODEL, usage: r.usage });
     let d;
     try {
       d = scan.parse(r.content.filter((b) => b.type === 'text').map((b) => b.text).join(''));
@@ -314,7 +337,8 @@ router.post('/scan-card', auth, scanLimiter, async (req, res) => {
     res.json({ msg: filled.length ? `Filled from your card: ${filled.join(', ')}.` : 'Your card already has these details.', filled, kept, read: d, username: card.username });
   } catch (err) {
     logEvent(req, 'card.scan.error', err.message, { level: 'error', userId: req.user?.userId });
-    res.status(500).json({ msg: 'Could not scan the card. Please try again.' });
+    // The owner sees the short reason too, so a failing AI provider is visible, not a mystery.
+    res.status(500).json({ msg: 'Could not scan the card. Please try again.', detail: String(err.message || '').slice(0, 200) });
   }
 });
 
@@ -338,8 +362,8 @@ router.post('/scan-card/public/:username', publicScanLimiter, async (req, res) =
     // The full model: on real photos (sideways, dark, two-sided) the small one misread numbers.
     const { images, error } = scan.readImages(req.body);
     if (error) return res.status(400).json({ msg: error });
-    const r = await anthropic.messages.create({ model: CLAUDE_MODEL, max_tokens: 1500, messages: [{ role: 'user', content: scan.content(images) }] });
-    logUsage({ route: 'scan-card-visitor', vcardId: card._id, userId: card.userId, model: CLAUDE_MODEL, usage: r.usage });
+    const r = await readCardPhotos(images);
+    logUsage({ route: 'scan-card-visitor', vcardId: card._id, userId: card.userId, model: r.model || CLAUDE_MODEL, usage: r.usage });
     let d;
     try {
       d = scan.parse(r.content.filter((b) => b.type === 'text').map((b) => b.text).join(''));
