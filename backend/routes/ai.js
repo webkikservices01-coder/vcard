@@ -234,6 +234,10 @@ IMPORTANT: When sharing contact info, ALWAYS use the exact markdown format above
     sections.push(`=== KNOWLEDGE BASE ===\n${persona.knowledge.map(k => `**${k.title}**\n${k.content}`).join('\n\n')}`);
   }
 
+  // Official knowledge from the owner's website for particular cards (constants/cardKnowledge.js).
+  const official = require('../constants/cardKnowledge').packPrompt(card.username);
+  if (official) sections.push(official);
+
   const niche = nicheOf(persona.niche);
   const offer = offerOf(persona);
   const guard = { niche: persona.niche, ownerBlocked: persona.blockedTopics || [] };
