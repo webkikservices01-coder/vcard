@@ -746,6 +746,48 @@ export function liveFrame(frames, live, props) {
 
 const KEY_RE = /^t\d+-(av|logo|cover|proj-(\d+))/;
 
+// The colour of an image's border when its edges are one plain colour (a logo on white, or on
+// transparent: then white), else null. Read from a small copy; any failure (no CORS) gives null.
+const plainCache = new Map();
+function usePlainEdges(src) {
+  const [seen, setSeen] = useState(null); // { src, value } once read
+  useEffect(() => {
+    if (!src || typeof window === 'undefined' || plainCache.has(src)) return undefined;
+    let live = true;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      let out = null;
+      try {
+        const n = 48;
+        const c = document.createElement('canvas');
+        c.width = n; c.height = n;
+        const g = c.getContext('2d');
+        g.drawImage(img, 0, 0, n, n);
+        const d = g.getImageData(0, 0, n, n).data;
+        const px = [];
+        for (let i = 0; i < n; i += 1) for (const [x, y] of [[0, i], [n - 1, i], [i, 0], [i, n - 1]]) {
+          const k = (y * n + x) * 4;
+          // transparent counts as white (shown on the white card frame)
+          px.push(d[k + 3] < 40 ? [255, 255, 255] : [d[k], d[k + 1], d[k + 2]]);
+        }
+        const avg = [0, 1, 2].map((j) => Math.round(px.reduce((a, p) => a + p[j], 0) / px.length));
+        const off = px.filter((p) => Math.abs(p[0] - avg[0]) + Math.abs(p[1] - avg[1]) + Math.abs(p[2] - avg[2]) > 36).length;
+        if (off / px.length < 0.04) out = `rgb(${avg.join(',')})`;
+      } catch {
+        out = null;
+      }
+      plainCache.set(src, out);
+      if (live) setSeen({ src, value: out });
+    };
+    img.onerror = () => { plainCache.set(src, null); };
+    img.src = src;
+    return () => { live = false; };
+  }, [src]);
+  if (!src) return null;
+  return seen && seen.src === src ? seen.value : plainCache.get(src) || null;
+}
+
 // Replaces the design tool's image slot with the card's real images.
 export function ImageSlot({ id, placeholder, shape, radius, style }) {
   // Ids carry the design's frame name (t4-proj-full-0); drop it to get the slot key.
@@ -760,6 +802,7 @@ export function ImageSlot({ id, placeholder, shape, radius, style }) {
     else if (m[2] !== undefined) src = CARD.projects?.[+m[2]]?.image;
   }
   const r = shape === 'circle' ? '50%' : shape === 'rounded' ? `${radius || 8}px` : undefined;
+  const plain = usePlainEdges(m && m[1] === 'av' ? src : null);
   const letters =
     m && m[1] === 'av' ? CARD.initials : m && m[1] === 'logo' ? (CARD.company || CARD.fullName || '').charAt(0).toUpperCase() : '';
   const showInitials = !src && !!letters;
@@ -796,9 +839,12 @@ export function ImageSlot({ id, placeholder, shape, radius, style }) {
           style={{
             width: '100%',
             height: '100%',
-            objectFit: 'cover',
+            // A logo on a plain background (its edges one colour) is shown whole, on that colour:
+            // cropping it to fill the box cuts off its lettering. Photos still fill the box.
+            objectFit: plain ? 'contain' : 'cover',
+            background: plain || undefined,
             // Portraits: keep the face (upper part) in the crop; website screenshots: keep the header.
-            objectPosition: /mshots/.test(src) ? 'top' : m && m[1] === 'av' ? 'center 22%' : undefined,
+            objectPosition: plain ? 'center' : /mshots/.test(src) ? 'top' : m && m[1] === 'av' ? 'center 22%' : undefined,
             display: 'block',
           }}
         />
