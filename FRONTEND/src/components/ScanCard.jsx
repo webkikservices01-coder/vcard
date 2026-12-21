@@ -19,7 +19,8 @@ export default function ScanCard({ onDone, compact = false }) {
     setBusy(true);
     setResult(null);
     try {
-      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/api/ai/scan-card`, { images }, { headers: { 'x-auth-token': localStorage.getItem('token') }, timeout: 90000 });
+      // overwrite: the scanned details replace what the card had, so a scan always fills the card.
+      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/api/ai/scan-card`, { images, overwrite: true }, { headers: { 'x-auth-token': localStorage.getItem('token') }, timeout: 90000 });
       setResult(data);
       toast.success(data.msg);
       window.dispatchEvent(new Event('vcard:data-changed'));
@@ -27,22 +28,6 @@ export default function ScanCard({ onDone, compact = false }) {
     } catch (err) {
       const d = err.response?.data;
       toast.error(d?.detail ? `${d.msg} (${d.detail})` : d?.msg || err.message || 'Could not scan the card. Please try again.');
-    } finally {
-      setBusy(false);
-    }
-  };
-  // The card already had a name, company… : put the scanned ones in their place (no new scan).
-  const replaceDetails = async () => {
-    if (!result?.read) return;
-    setBusy(true);
-    try {
-      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/api/ai/scan-card`, { read: result.read, overwrite: true }, { headers: { 'x-auth-token': localStorage.getItem('token') }, timeout: 30000 });
-      setResult({ ...data, kept: [] });
-      toast.success(data.msg);
-      window.dispatchEvent(new Event('vcard:data-changed'));
-      onDone?.(data);
-    } catch (err) {
-      toast.error(err.response?.data?.msg || 'Could not update the card. Please try again.');
     } finally {
       setBusy(false);
     }
@@ -93,11 +78,6 @@ export default function ScanCard({ onDone, compact = false }) {
             {result.kept?.length ? <> Kept what you had already written for: {result.kept.join(', ')}.</> : null}
           </span>
         </p>
-      )}
-      {result?.kept?.length > 0 && result.read && (
-        <button type="button" disabled={busy} onClick={replaceDetails} className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#E70C65] to-[#9F1C44] px-3.5 py-2 text-xs font-semibold text-white disabled:opacity-60">
-          Replace with the scanned details
-        </button>
       )}
     </div>
   );
