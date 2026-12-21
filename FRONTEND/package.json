@@ -8,7 +8,7 @@
     "build": "partytown copylib public/~partytown && vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "zip": "python scripts/make-zip.py",
+    "zip": "node scripts/make-zip.mjs",
     "build:card-ssr": "node scripts/build-card-ssr.mjs"
   },
   "dependencies": {
