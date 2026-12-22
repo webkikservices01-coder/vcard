@@ -32,7 +32,7 @@ The path: free Clarity Check, then the free or paid live webinar, then a First C
     },
     {
       title: 'Sessions with Dr. Marwah and prices (book at https://marwahlous.ai/sessions)',
-      content: `First Clarity Call: ₹1,999. 30 minutes, one to one, online, with Dr. Marwah. The first 15 minutes are free: you pay ₹1,999 when you book, and if you stop at 15 minutes the full ₹1,999 is refunded (5 to 7 working days, to the original payment method). Continue, and the full 30 minutes are yours; the ₹1,999 stays in your Marwahlous wallet for 7 days and comes off any package. First time clients only.
+      content: `First Clarity Call: ₹1,999. 30 minutes, one to one, online, with Dr. Marwah. You pay ₹1,999 when you book. Stop at 15 minutes for a full refund (started the same working day, usually 5 to 7 working days to the original payment method). If you continue, there's nothing more to pay. After completing the call, book the Clarity Program or Leadership Track within 7 days with the same mobile number and the ₹1,999 is deducted automatically (₹16,000 or ₹68,000). First time clients only. Never call the call "free": only the Clarity Check and the 15 daily AI minutes are free.
 Single Session: ₹4,999 for 60 minutes online, for returning clients with one clear problem. App members pay ₹4,499 for their first session.
 Clarity Program (most chosen): ₹17,999 for 4 sessions with Dr. Marwah over 6 to 8 weeks, with app support between sessions. After a First Clarity Call it becomes ₹16,000.
 Leadership Track: ₹69,999 for 6 sessions over 3 months, for founders, business owners and senior leaders. After a First Clarity Call it becomes ₹68,000.
@@ -44,7 +44,7 @@ How booking works: pick a session on the Sessions page, answer a few short quest
     },
     {
       title: 'AI coaches and the Marwahlous app',
-      content: `Between sessions you can chat with the AI coaches Amara, Zayn or Arjun, or call Amara or Zayn by voice or video, on the website or the Marwahlous app. 15 minutes free every day. Coach Zayn: warm and reflective, a calmer way to understand what is going on. Coach Amara: direct and accountable, checks in and keeps you on track. Coach Arjun: results focused, turns your patterns into simple insights.
+      content: `Arjun and Amara are AI coaches: chat with Arjun (typing), or call Amara by voice or video, on the website or the Marwahlous app. Sign in for 15 free minutes a day; extra minutes are a one-time payment and never expire. AI coaches do not hand you over to Dr. Marwah and no person reviews the AI chats.
 When the free minutes run out you can recharge: 30 minutes ₹199, 60 minutes ₹349 (most popular), 180 minutes ₹899 (best value). Bought minutes never expire. The AI subscription plans (Daily Companion and others) are listed at https://marwahlous.ai/ai-subscription.
 The Android app is on Google Play: https://play.google.com/store/apps/details?id=com.marwahlous.app (iOS is not out yet).`,
     },
@@ -77,9 +77,9 @@ Privacy: conversations are confidential. Marwahlous is coaching and self insight
   faqs: [
     { question: 'Is this therapy?', answer: 'No. Marwahlous is adult, non clinical coaching, not therapy or medical care. Clinical care with RCI licensed psychologists is coming soon. If you are in crisis, call Tele MANAS 14416 or 112.' },
     { question: 'Where do I start?', answer: 'Take the free Clarity Check (12 questions, about 4 minutes) at marwahlous.ai/diagnostic, then book a First Clarity Call with Dr. Marwah. The first 15 minutes are free.' },
-    { question: 'How does the free 15 minutes work?', answer: 'You pay ₹1,999 when you book the 30 minute First Clarity Call. Stop at 15 minutes and the full ₹1,999 is refunded. Continue, and it comes off any package within 7 days.' },
+    { question: 'How does the 15 minute refund work?', answer: 'You pay ₹1,999 when you book the 30 minute First Clarity Call. Stop at 15 minutes for a full refund. If you continue, there\'s nothing more to pay, and the ₹1,999 comes off the Clarity Program or Leadership Track if you book within 7 days.' },
     { question: 'How much is a session?', answer: 'First Clarity Call ₹1,999 (first 15 minutes free), Single Session ₹4,999 for 60 minutes, Clarity Program ₹17,999 for 4 sessions, Leadership Track ₹69,999 for 6 sessions. GST included.' },
-    { question: 'Can I talk to an AI coach?', answer: 'Yes. Chat with Amara, Zayn or Arjun, or call Amara or Zayn by voice or video, on marwahlous.ai or the Marwahlous app. 15 minutes free every day.' },
+    { question: 'Can I talk to an AI coach?', answer: 'Yes. If you prefer typing, chat with Arjun. If you\'d rather talk, call Amara. Both are AI coaches, on marwahlous.ai or the Marwahlous app. Sign in for 15 free minutes a day.' },
     { question: 'Do you work with companies?', answer: 'Yes: a 3 month leadership pilot (₹18,000 per leader), a 90 minute company talk (₹75,000 for up to 60 people) and leadership coaching. See marwahlous.ai/enterprise.' },
     { question: 'When is the next webinar?', answer: '27 December 2026, 2:00 to 3:30 PM India time, live online with Dr. Marwah. ₹849. Book at marwahlous.ai/webinar.' },
   ],
