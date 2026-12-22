@@ -12,6 +12,8 @@ import PAGES from '../data/landingPages.json';
 // /nfc-digital-contactless-card, /digital-business-card-tagore-garden, /digital-business-card-west-delhi).
 // The copy is in src/data/landingPages.json; title, description, FAQs and structured data are in
 // public/seo-pages.json. Every page sends people to /ai-digital-card to make their card.
+// Copy strings may hold **bold** and [anchor](/path) links. A section body is a list of
+// paragraphs (strings) and blocks: { h3 }, { ul: [...] }, { ol: [...] }.
 
 const STEPS = [
   { icon: Link2, title: 'Claim your link', text: 'Type your name and get aicardly.com/your-name.' },
@@ -23,6 +25,50 @@ const fadeUp = { initial: { opacity: 0, y: 16 }, whileInView: { opacity: 1, y: 0
 const text = { color: 'var(--surface-text)' };
 const text2 = { color: 'var(--surface-text-2)' };
 const card = { borderColor: 'var(--surface-border)', background: 'var(--surface-1)' };
+
+// Renders **bold** and [text](url) inside a copy string. Site paths use <Link>.
+function Rich({ s }) {
+  const parts = s.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
+  return parts.map((t, i) => {
+    const b = t.match(/^\*\*([^*]+)\*\*$/);
+    if (b) return <strong key={i} style={text}>{b[1]}</strong>;
+    const a = t.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (a) {
+      const cls = 'font-semibold text-[#E70C65] underline-offset-2 hover:underline';
+      return a[2].startsWith('/')
+        ? <Link key={i} to={a[2]} className={cls}>{a[1]}</Link>
+        : <a key={i} href={a[2]} target="_blank" rel="noopener noreferrer" className={cls}>{a[1]}</a>;
+    }
+    return t;
+  });
+}
+
+function Block({ b }) {
+  if (typeof b === 'string') return <p className="mt-3 leading-relaxed" style={text2}><Rich s={b} /></p>;
+  if (b.h3) return <h3 className="mt-6 text-lg font-bold" style={text}>{b.h3}</h3>;
+  if (b.ul) {
+    return (
+      <ul className="mt-4 space-y-2">
+        {b.ul.map((t) => (
+          <li key={t} className="flex gap-2 text-sm leading-relaxed" style={text2}><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> <span><Rich s={t} /></span></li>
+        ))}
+      </ul>
+    );
+  }
+  if (b.ol) {
+    return (
+      <ol className="mt-4 space-y-3">
+        {b.ol.map((t, i) => (
+          <li key={t} className="flex gap-3 text-sm leading-relaxed" style={text2}>
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#E70C65]/10 text-xs font-bold text-[#E70C65]">{i + 1}</span>
+            <span><Rich s={t} /></span>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  return null;
+}
 
 function CtaButtons({ center = false }) {
   return (
@@ -85,7 +131,7 @@ export default function SeoLanding() {
             <span className="inline-flex items-center gap-2 rounded-full border border-[#E70C65]/20 bg-[#E70C65]/10 px-3.5 py-1.5 text-xs font-semibold text-[#E70C65]">
               {local ? <MapPin className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5" />} {p.eyebrow}
             </span>
-            <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl" style={text}>{p.h1}</h1>
+            <h1 className="mt-4 text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl" style={text}>{p.h1}</h1>
             <p className="mt-4 text-lg" style={text2}>{p.sub}</p>
             <div className="mt-7"><CtaButtons /></div>
             <p className="mt-4 text-xs font-medium" style={text2}>Free for 24 hours · no app needed · plans from ₹99/month + GST</p>
@@ -95,22 +141,8 @@ export default function SeoLanding() {
 
         {/* Intro */}
         <motion.section {...fadeUp} className="mx-auto max-w-3xl space-y-4 px-6 py-6 text-base leading-relaxed" style={text2}>
-          {p.intro.map((t) => <p key={t.slice(0, 40)}>{t}</p>)}
+          {p.intro.map((t) => <p key={t.slice(0, 40)}><Rich s={t} /></p>)}
         </motion.section>
-
-        {/* Benefits */}
-        <section className="mx-auto max-w-6xl px-6 py-12" aria-labelledby="benefits-h">
-          <h2 id="benefits-h" className="text-center text-2xl font-bold sm:text-3xl" style={text}>What you get</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {p.benefits.map((b, i) => (
-              <motion.div key={b.t} {...fadeUp} transition={{ duration: 0.4, delay: i * 0.05 }} className="rounded-2xl border p-5 shadow-sm" style={card}>
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#E70C65] to-[#9F1C44] text-white"><Check className="h-4 w-4" /></span>
-                <h3 className="mt-3 font-bold" style={text}>{b.t}</h3>
-                <p className="mt-1 text-sm" style={text2}>{b.d}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
 
         {/* How it works */}
         <section className="mx-auto max-w-5xl px-6 py-10" aria-labelledby="how-h">
@@ -132,14 +164,7 @@ export default function SeoLanding() {
           {p.sections.map((s) => (
             <motion.section key={s.h} {...fadeUp}>
               <h2 className="text-2xl font-bold" style={text}>{s.h}</h2>
-              {s.p?.map((t) => <p key={t.slice(0, 40)} className="mt-3 leading-relaxed" style={text2}>{t}</p>)}
-              {s.points && (
-                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {s.points.map((t) => (
-                    <li key={t} className="flex gap-2 text-sm" style={text2}><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> {t}</li>
-                  ))}
-                </ul>
-              )}
+              {s.body.map((b, i) => <Block key={i} b={b} />)}
             </motion.section>
           ))}
         </div>
@@ -198,6 +223,20 @@ export default function SeoLanding() {
 
       <PageFaqs path={path} />
 
+      {p.cta && (
+        <section className="relative z-10 mx-auto max-w-4xl px-6 pb-14">
+          <div className="rounded-3xl bg-gradient-to-br from-[#1a0b16] via-[#3b0d2a] to-[#9F1C44] p-8 text-center shadow-2xl sm:p-10">
+            <p className="mx-auto max-w-2xl text-lg font-semibold leading-relaxed text-white sm:text-xl">{p.cta}</p>
+            <Link
+              to="/ai-digital-card"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#9F1C44] shadow-xl transition hover:-translate-y-0.5"
+            >
+              <Sparkles className="h-4 w-4" /> Start your free 24-hour trial <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </section>
+      )}
+
       {/* Related pages */}
       <nav aria-label="Related" className="relative z-10 mx-auto max-w-5xl px-6 pb-14">
         <h2 className="text-center text-sm font-bold uppercase tracking-wider" style={text2}>Also see</h2>
@@ -205,7 +244,7 @@ export default function SeoLanding() {
           {p.related.map((r) => (
             <li key={r}>
               <Link to={r} className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold text-[#E70C65] transition hover:-translate-y-0.5" style={card}>
-                {PAGES[r].h1.replace('Buy ', '')} <ArrowRight className="h-3.5 w-3.5" />
+                {PAGES[r].crumb} <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </li>
           ))}

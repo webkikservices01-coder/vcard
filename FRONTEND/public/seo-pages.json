@@ -2524,27 +2524,35 @@
     },
     "/ai-digital-business-card": {
       "title": "Buy AI Digital Business Card Online | Aicardly",
-      "description": "Buy an AI digital business card online from ₹99/month + GST. Your own link, QR code and NFC tap sharing, with an AI assistant that answers visitors 24/7.",
+      "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Try free for 24 hours.",
       "faqs": [
         {
-          "q": "What is an AI digital business card?",
-          "a": "It is your business card as a smart web page at your own link, with a built-in AI assistant. Visitors can save your contact, call or WhatsApp you, see your services and ask the AI questions about your business at any hour."
+          "q": "Can I buy an AI digital business card online without any app?",
+          "a": "Yes. You sign up and build your Aicardly card in the browser, and the people you share it with open it in their browser too. Nobody has to install anything."
         },
         {
-          "q": "How do I buy an AI digital business card online?",
-          "a": "Open aicardly.com/ai-digital-card, type your name to claim your link, design your card and it goes live free for 24 hours. Then pick a plan from ₹99 a month plus GST and pay securely by UPI, card or net banking."
+          "q": "How long does it take to set up my card?",
+          "a": "Signing up takes under a minute. Most people have a working card with their photo, services and AI persona ready in 10 to 15 minutes. You can keep adding to it later."
         },
         {
-          "q": "Do my visitors need an app?",
-          "a": "No. Your card opens in any phone browser from your link, QR code or an NFC tap. Nobody needs to install anything."
+          "q": "What languages does the AI assistant reply in?",
+          "a": "The assistant answers in English, Hindi and Hinglish, so visitors can type the way they normally talk."
         },
         {
-          "q": "Can I change my card after buying?",
-          "a": "Yes. Edit your details, photos, services and links from your dashboard at any time. Everyone with your link always sees the latest version."
+          "q": "Can I change my details after I've shared the card?",
+          "a": "Yes, as many times as you like. Edit anything from your dashboard and the change shows up instantly for everyone who has your link or QR code."
         },
         {
-          "q": "Is GST included in the price?",
-          "a": "Prices are shown before GST. 18% GST is added at checkout and shown separately on your invoice."
+          "q": "Is there a free trial before I pay?",
+          "a": "Yes. You get 24 hours free with 1 card, 1 theme and 4 AI chatbot answers. No credit card needed. After that, the card pauses until you choose a plan."
+        },
+        {
+          "q": "Are the prices inclusive of GST?",
+          "a": "No. Plans start at ₹99 a month plus GST. You get a proper GST invoice with every payment."
+        },
+        {
+          "q": "Is my visitors' data safe?",
+          "a": "Visitors give consent before they chat or send an enquiry, the platform is designed for India's DPDP Act, and Aicardly does not sell user data."
         }
       ],
       "faqHeading": "AI Digital Business Card Online: FAQs",
@@ -2553,18 +2561,51 @@
           "@context": "https://schema.org",
           "@graph": [
             {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": "https://aicardly.com/logo.png",
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-9868698698",
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ],
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in"
+              }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "inLanguage": "en-IN"
+            },
+            {
               "@type": "WebPage",
               "@id": "https://aicardly.com/ai-digital-business-card#webpage",
               "url": "https://aicardly.com/ai-digital-business-card",
               "name": "Buy AI Digital Business Card Online | Aicardly",
-              "description": "Buy an AI digital business card online from ₹99/month + GST. Your own link, QR code and NFC tap sharing, with an AI assistant that answers visitors 24/7.",
-              "inLanguage": "en-IN",
+              "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Try free for 24 hours.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
+              "about": {
+                "@id": "https://aicardly.com/ai-digital-business-card#product"
+              },
               "breadcrumb": {
                 "@id": "https://aicardly.com/ai-digital-business-card#breadcrumb"
-              }
+              },
+              "inLanguage": "en-IN"
             },
             {
               "@type": "BreadcrumbList",
@@ -2585,25 +2626,76 @@
               ]
             },
             {
-              "@type": "Service",
-              "@id": "https://aicardly.com/ai-digital-business-card#service",
-              "name": "AI Digital Business Card Online",
-              "serviceType": "Digital business card",
-              "provider": {
-                "@id": "https://aicardly.com/#organization"
-              },
+              "@type": "Product",
+              "@id": "https://aicardly.com/ai-digital-business-card#product",
+              "name": "AI Digital Business Card",
+              "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Try free for 24 hours.",
               "url": "https://aicardly.com/ai-digital-business-card",
-              "areaServed": {
-                "@type": "Country",
-                "name": "India"
+              "image": "https://aicardly.com/logo.png",
+              "brand": {
+                "@type": "Brand",
+                "name": "Aicardly"
               },
-              "offers": {
-                "@type": "AggregateOffer",
-                "priceCurrency": "INR",
-                "lowPrice": "99",
-                "highPrice": "1999",
-                "offerCount": "3"
-              }
+              "category": "Digital Business Card",
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Digital Card",
+                  "price": "99",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 99,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Smart AI Card",
+                  "price": "199",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 199,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "AI Agent Pro",
+                  "price": "1999",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 1999,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                }
+              ]
             },
             {
               "@type": "FAQPage",
@@ -2611,42 +2703,58 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "What is an AI digital business card?",
+                  "name": "Can I buy an AI digital business card online without any app?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "It is your business card as a smart web page at your own link, with a built-in AI assistant. Visitors can save your contact, call or WhatsApp you, see your services and ask the AI questions about your business at any hour."
+                    "text": "Yes. You sign up and build your Aicardly card in the browser, and the people you share it with open it in their browser too. Nobody has to install anything."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How do I buy an AI digital business card online?",
+                  "name": "How long does it take to set up my card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Open aicardly.com/ai-digital-card, type your name to claim your link, design your card and it goes live free for 24 hours. Then pick a plan from ₹99 a month plus GST and pay securely by UPI, card or net banking."
+                    "text": "Signing up takes under a minute. Most people have a working card with their photo, services and AI persona ready in 10 to 15 minutes. You can keep adding to it later."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Do my visitors need an app?",
+                  "name": "What languages does the AI assistant reply in?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No. Your card opens in any phone browser from your link, QR code or an NFC tap. Nobody needs to install anything."
+                    "text": "The assistant answers in English, Hindi and Hinglish, so visitors can type the way they normally talk."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I change my card after buying?",
+                  "name": "Can I change my details after I've shared the card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Edit your details, photos, services and links from your dashboard at any time. Everyone with your link always sees the latest version."
+                    "text": "Yes, as many times as you like. Edit anything from your dashboard and the change shows up instantly for everyone who has your link or QR code."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Is GST included in the price?",
+                  "name": "Is there a free trial before I pay?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Prices are shown before GST. 18% GST is added at checkout and shown separately on your invoice."
+                    "text": "Yes. You get 24 hours free with 1 card, 1 theme and 4 AI chatbot answers. No credit card needed. After that, the card pauses until you choose a plan."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Are the prices inclusive of GST?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Plans start at ₹99 a month plus GST. You get a proper GST invoice with every payment."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is my visitors' data safe?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Visitors give consent before they chat or send an enquiry, the platform is designed for India's DPDP Act, and Aicardly does not sell user data."
                   }
                 }
               ]
@@ -2656,28 +2764,36 @@
       ]
     },
     "/ai-smart-nfc-card": {
-      "title": "Buy AI Smart NFC Card Online | Aicardly",
-      "description": "Buy an AI smart NFC card online. One tap opens your digital business card with an AI assistant, WhatsApp button and Save Contact. Plans from ₹99/month + GST.",
+      "title": "Buy AI Smart NFC Card Online | Tap & Share | Aicardly",
+      "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹99/month.",
       "faqs": [
         {
-          "q": "What is an AI smart NFC card?",
-          "a": "It is a tap-to-share card linked to your Aicardly AI digital business card. A tap with any NFC phone opens your card, where visitors can save your contact, WhatsApp you and ask the AI assistant questions."
+          "q": "Does the other person need an app to read my AI smart NFC card?",
+          "a": "No. Their phone reads the card and opens your Aicardly profile in the browser. No download, no sign-up."
         },
         {
-          "q": "Does it work with iPhone and Android?",
-          "a": "Yes. Modern iPhones (XS and newer) and most Android phones read NFC. For phones without NFC, your QR code opens the same card."
+          "q": "Will my NFC card work with iPhones?",
+          "a": "Yes. iPhone XR, XS and newer models read NFC tags in the background without an app. Older iPhones can scan your QR code instead."
         },
         {
-          "q": "How do I put my card on an NFC card or tag?",
-          "a": "Copy your card link from your dashboard and write it to any NFC card, sticker or key tag with a free NFC writer app. It takes a few seconds and you never need to rewrite it when your details change."
+          "q": "What if my details change after I get the card?",
+          "a": "Just update them in your Aicardly dashboard. The chip only holds your link, so the next tap shows your new details. No reprinting."
         },
         {
-          "q": "Can I update my details after sharing?",
-          "a": "Yes. Change anything in your dashboard and the same tap or link shows the new details immediately."
+          "q": "Can I use an NFC card I already own?",
+          "a": "Yes. You can write your Aicardly link to any NFC card, sticker or key tag using a free NFC writer app."
         },
         {
-          "q": "How much does it cost?",
-          "a": "You can try the card free for 24 hours. Plans start at ₹99 a month plus GST."
+          "q": "How long does the metal NFC card take to arrive?",
+          "a": "Delivery usually takes 5 to 7 working days from design approval, anywhere in India. Remote areas and public holidays can add a few days."
+        },
+        {
+          "q": "What happens if the chip stops working?",
+          "a": "If the chip doesn't open your card within 30 days of delivery, Aicardly replaces it free of cost."
+        },
+        {
+          "q": "Can I try it before buying?",
+          "a": "Yes. You get a free 24-hour trial with 1 card, 1 theme and 4 AI answers, and you don't need a credit card."
         }
       ],
       "faqHeading": "AI Smart NFC Card Online: FAQs",
@@ -2686,18 +2802,51 @@
           "@context": "https://schema.org",
           "@graph": [
             {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": "https://aicardly.com/logo.png",
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-9868698698",
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ],
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in"
+              }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "inLanguage": "en-IN"
+            },
+            {
               "@type": "WebPage",
               "@id": "https://aicardly.com/ai-smart-nfc-card#webpage",
               "url": "https://aicardly.com/ai-smart-nfc-card",
-              "name": "Buy AI Smart NFC Card Online | Aicardly",
-              "description": "Buy an AI smart NFC card online. One tap opens your digital business card with an AI assistant, WhatsApp button and Save Contact. Plans from ₹99/month + GST.",
-              "inLanguage": "en-IN",
+              "name": "Buy AI Smart NFC Card Online | Tap & Share | Aicardly",
+              "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹99/month.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
+              "about": {
+                "@id": "https://aicardly.com/ai-smart-nfc-card#product"
+              },
               "breadcrumb": {
                 "@id": "https://aicardly.com/ai-smart-nfc-card#breadcrumb"
-              }
+              },
+              "inLanguage": "en-IN"
             },
             {
               "@type": "BreadcrumbList",
@@ -2718,25 +2867,76 @@
               ]
             },
             {
-              "@type": "Service",
-              "@id": "https://aicardly.com/ai-smart-nfc-card#service",
-              "name": "AI Smart NFC Card Online",
-              "serviceType": "Digital business card",
-              "provider": {
-                "@id": "https://aicardly.com/#organization"
-              },
+              "@type": "Product",
+              "@id": "https://aicardly.com/ai-smart-nfc-card#product",
+              "name": "AI Smart NFC Card",
+              "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹99/month.",
               "url": "https://aicardly.com/ai-smart-nfc-card",
-              "areaServed": {
-                "@type": "Country",
-                "name": "India"
+              "image": "https://aicardly.com/logo.png",
+              "brand": {
+                "@type": "Brand",
+                "name": "Aicardly"
               },
-              "offers": {
-                "@type": "AggregateOffer",
-                "priceCurrency": "INR",
-                "lowPrice": "99",
-                "highPrice": "1999",
-                "offerCount": "3"
-              }
+              "category": "Digital Business Card",
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Digital Card",
+                  "price": "99",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 99,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Smart AI Card",
+                  "price": "199",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 199,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "AI Agent Pro",
+                  "price": "1999",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 1999,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                }
+              ]
             },
             {
               "@type": "FAQPage",
@@ -2744,42 +2944,58 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "What is an AI smart NFC card?",
+                  "name": "Does the other person need an app to read my AI smart NFC card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "It is a tap-to-share card linked to your Aicardly AI digital business card. A tap with any NFC phone opens your card, where visitors can save your contact, WhatsApp you and ask the AI assistant questions."
+                    "text": "No. Their phone reads the card and opens your Aicardly profile in the browser. No download, no sign-up."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Does it work with iPhone and Android?",
+                  "name": "Will my NFC card work with iPhones?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Modern iPhones (XS and newer) and most Android phones read NFC. For phones without NFC, your QR code opens the same card."
+                    "text": "Yes. iPhone XR, XS and newer models read NFC tags in the background without an app. Older iPhones can scan your QR code instead."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How do I put my card on an NFC card or tag?",
+                  "name": "What if my details change after I get the card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Copy your card link from your dashboard and write it to any NFC card, sticker or key tag with a free NFC writer app. It takes a few seconds and you never need to rewrite it when your details change."
+                    "text": "Just update them in your Aicardly dashboard. The chip only holds your link, so the next tap shows your new details. No reprinting."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I update my details after sharing?",
+                  "name": "Can I use an NFC card I already own?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Change anything in your dashboard and the same tap or link shows the new details immediately."
+                    "text": "Yes. You can write your Aicardly link to any NFC card, sticker or key tag using a free NFC writer app."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How much does it cost?",
+                  "name": "How long does the metal NFC card take to arrive?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "You can try the card free for 24 hours. Plans start at ₹99 a month plus GST."
+                    "text": "Delivery usually takes 5 to 7 working days from design approval, anywhere in India. Remote areas and public holidays can add a few days."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What happens if the chip stops working?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "If the chip doesn't open your card within 30 days of delivery, Aicardly replaces it free of cost."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I try it before buying?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. You get a free 24-hour trial with 1 card, 1 theme and 4 AI answers, and you don't need a credit card."
                   }
                 }
               ]
@@ -2790,23 +3006,35 @@
     },
     "/smart-digital-contactless-card": {
       "title": "Buy Smart Digital Contactless Card Online | Aicardly",
-      "description": "Buy a smart digital contactless card online. Share your details with a tap, QR scan or link, no app needed. AI assistant included. From ₹99/month + GST.",
+      "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free 24-hour trial.",
       "faqs": [
         {
           "q": "What is a smart digital contactless card?",
-          "a": "It is a digital business card you share without paper: by NFC tap, QR code or link. It opens on any phone and includes an AI assistant that answers visitors' questions."
+          "a": "It's a digital business card that people can open by NFC tap, QR scan or link, with no app needed. The \"smart\" part is the AI assistant, lead capture and analytics built into your Aicardly card."
         },
         {
-          "q": "How do people receive my card?",
-          "a": "They tap your NFC card or tag, scan your QR code, or open your link aicardly.com/your-name. The card opens in their browser and they can save your contact in one tap."
+          "q": "Do I need a physical card to use it?",
+          "a": "No. You can share only by QR code, WhatsApp and link. A physical NFC card is optional."
         },
         {
-          "q": "Is it safe to share?",
-          "a": "Your card only shows the details you choose to add. You can hide or change anything from your dashboard at any time."
+          "q": "Can my whole team get cards?",
+          "a": "Yes. Smart AI Card gives you 3 cards and AI Agent Pro gives you 7, all under one account."
         },
         {
-          "q": "Can I try it before buying?",
-          "a": "Yes. Your card is free for 24 hours with no payment. After that, plans start at ₹99 a month plus GST."
+          "q": "How do I know if people opened my card?",
+          "a": "Your dashboard shows card views and link taps, and the enquiry form sends you an email alert every time someone fills it."
+        },
+        {
+          "q": "Can I print my QR code on flyers and standees?",
+          "a": "Yes. The QR code points to your card link, so it keeps working even after you update your details."
+        },
+        {
+          "q": "Does my card appear on Google?",
+          "a": "It can. Aicardly cards can show up in search results, and you can turn search indexing off any time if you'd rather keep it private."
+        },
+        {
+          "q": "What payment methods can I use?",
+          "a": "UPI, debit or credit card and net banking, through Cashfree. You receive a GST invoice for every payment."
         }
       ],
       "faqHeading": "Smart Digital Contactless Card Online: FAQs",
@@ -2815,18 +3043,51 @@
           "@context": "https://schema.org",
           "@graph": [
             {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": "https://aicardly.com/logo.png",
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-9868698698",
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ],
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in"
+              }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "inLanguage": "en-IN"
+            },
+            {
               "@type": "WebPage",
               "@id": "https://aicardly.com/smart-digital-contactless-card#webpage",
               "url": "https://aicardly.com/smart-digital-contactless-card",
               "name": "Buy Smart Digital Contactless Card Online | Aicardly",
-              "description": "Buy a smart digital contactless card online. Share your details with a tap, QR scan or link, no app needed. AI assistant included. From ₹99/month + GST.",
-              "inLanguage": "en-IN",
+              "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free 24-hour trial.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
+              "about": {
+                "@id": "https://aicardly.com/smart-digital-contactless-card#product"
+              },
               "breadcrumb": {
                 "@id": "https://aicardly.com/smart-digital-contactless-card#breadcrumb"
-              }
+              },
+              "inLanguage": "en-IN"
             },
             {
               "@type": "BreadcrumbList",
@@ -2847,25 +3108,76 @@
               ]
             },
             {
-              "@type": "Service",
-              "@id": "https://aicardly.com/smart-digital-contactless-card#service",
-              "name": "Smart Digital Contactless Card Online",
-              "serviceType": "Digital business card",
-              "provider": {
-                "@id": "https://aicardly.com/#organization"
-              },
+              "@type": "Product",
+              "@id": "https://aicardly.com/smart-digital-contactless-card#product",
+              "name": "Smart Digital Contactless Card",
+              "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free 24-hour trial.",
               "url": "https://aicardly.com/smart-digital-contactless-card",
-              "areaServed": {
-                "@type": "Country",
-                "name": "India"
+              "image": "https://aicardly.com/logo.png",
+              "brand": {
+                "@type": "Brand",
+                "name": "Aicardly"
               },
-              "offers": {
-                "@type": "AggregateOffer",
-                "priceCurrency": "INR",
-                "lowPrice": "99",
-                "highPrice": "1999",
-                "offerCount": "3"
-              }
+              "category": "Digital Business Card",
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Digital Card",
+                  "price": "99",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 99,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Smart AI Card",
+                  "price": "199",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 199,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "AI Agent Pro",
+                  "price": "1999",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 1999,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                }
+              ]
             },
             {
               "@type": "FAQPage",
@@ -2876,31 +3188,55 @@
                   "name": "What is a smart digital contactless card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "It is a digital business card you share without paper: by NFC tap, QR code or link. It opens on any phone and includes an AI assistant that answers visitors' questions."
+                    "text": "It's a digital business card that people can open by NFC tap, QR scan or link, with no app needed. The \"smart\" part is the AI assistant, lead capture and analytics built into your Aicardly card."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How do people receive my card?",
+                  "name": "Do I need a physical card to use it?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "They tap your NFC card or tag, scan your QR code, or open your link aicardly.com/your-name. The card opens in their browser and they can save your contact in one tap."
+                    "text": "No. You can share only by QR code, WhatsApp and link. A physical NFC card is optional."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Is it safe to share?",
+                  "name": "Can my whole team get cards?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Your card only shows the details you choose to add. You can hide or change anything from your dashboard at any time."
+                    "text": "Yes. Smart AI Card gives you 3 cards and AI Agent Pro gives you 7, all under one account."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I try it before buying?",
+                  "name": "How do I know if people opened my card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Your card is free for 24 hours with no payment. After that, plans start at ₹99 a month plus GST."
+                    "text": "Your dashboard shows card views and link taps, and the enquiry form sends you an email alert every time someone fills it."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I print my QR code on flyers and standees?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The QR code points to your card link, so it keeps working even after you update your details."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does my card appear on Google?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It can. Aicardly cards can show up in search results, and you can turn search indexing off any time if you'd rather keep it private."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What payment methods can I use?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "UPI, debit or credit card and net banking, through Cashfree. You receive a GST invoice for every payment."
                   }
                 }
               ]
@@ -2911,23 +3247,35 @@
     },
     "/nfc-digital-contactless-card": {
       "title": "Buy NFC Digital Contactless Card Online | Aicardly",
-      "description": "Buy an NFC digital contactless card online. One tap opens your digital business card with Save Contact, WhatsApp and an AI assistant. From ₹99/month + GST.",
+      "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹99/month.",
       "faqs": [
         {
-          "q": "What is an NFC digital contactless card?",
-          "a": "It is a card with an NFC chip that opens your digital business card when someone taps it with their phone. Your Aicardly card then shows your contact details, WhatsApp button, services and AI assistant."
+          "q": "Does an NFC digital contactless card need a battery or charging?",
+          "a": "No. The chip has no battery. The other person's phone powers it for a moment when they tap."
         },
         {
-          "q": "Do all phones support NFC?",
-          "a": "Most Android phones and iPhone XS or newer read NFC. If a phone has no NFC, the person can scan your QR code instead."
+          "q": "Which phones can read my NFC card?",
+          "a": "Most Android phones with NFC switched on, and iPhone XR, XS and newer. Anyone else can scan your QR code."
         },
         {
-          "q": "What happens if my phone number changes?",
-          "a": "Update it in your Aicardly dashboard. The same tap, QR code and link show the new number at once."
+          "q": "If I change my number, do I need a new card?",
+          "a": "No. The card only holds your Aicardly link. Update your number in the dashboard and every future tap shows the new one."
         },
         {
-          "q": "How much does it cost?",
-          "a": "You can try your card free for 24 hours. Plans start at ₹99 a month plus GST."
+          "q": "How much does the NFC digital contactless card cost?",
+          "a": "Plans start at ₹99 a month plus GST. The AI Agent Pro plan, at ₹1,999 a month plus GST, includes a premium metal NFC card shipped free in India."
+        },
+        {
+          "q": "Do you deliver outside India?",
+          "a": "Not at the moment. Physical cards ship to addresses anywhere in India."
+        },
+        {
+          "q": "Can I cancel my metal card order?",
+          "a": "Yes, if you cancel before engraving starts you get a full refund. Once engraving begins, the order can't be cancelled because the card carries your name and logo."
+        },
+        {
+          "q": "Can I use the card without the AI features?",
+          "a": "Yes. The AI assistant is there if you want it, but your card works perfectly well as a tap-to-share contact profile too."
         }
       ],
       "faqHeading": "NFC Digital Contactless Card Online: FAQs",
@@ -2936,18 +3284,51 @@
           "@context": "https://schema.org",
           "@graph": [
             {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": "https://aicardly.com/logo.png",
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-9868698698",
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ],
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in"
+              }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "inLanguage": "en-IN"
+            },
+            {
               "@type": "WebPage",
               "@id": "https://aicardly.com/nfc-digital-contactless-card#webpage",
               "url": "https://aicardly.com/nfc-digital-contactless-card",
               "name": "Buy NFC Digital Contactless Card Online | Aicardly",
-              "description": "Buy an NFC digital contactless card online. One tap opens your digital business card with Save Contact, WhatsApp and an AI assistant. From ₹99/month + GST.",
-              "inLanguage": "en-IN",
+              "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹99/month.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
+              "about": {
+                "@id": "https://aicardly.com/nfc-digital-contactless-card#product"
+              },
               "breadcrumb": {
                 "@id": "https://aicardly.com/nfc-digital-contactless-card#breadcrumb"
-              }
+              },
+              "inLanguage": "en-IN"
             },
             {
               "@type": "BreadcrumbList",
@@ -2968,25 +3349,76 @@
               ]
             },
             {
-              "@type": "Service",
-              "@id": "https://aicardly.com/nfc-digital-contactless-card#service",
-              "name": "NFC Digital Contactless Card Online",
-              "serviceType": "Digital business card",
-              "provider": {
-                "@id": "https://aicardly.com/#organization"
-              },
+              "@type": "Product",
+              "@id": "https://aicardly.com/nfc-digital-contactless-card#product",
+              "name": "NFC Digital Contactless Card",
+              "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹99/month.",
               "url": "https://aicardly.com/nfc-digital-contactless-card",
-              "areaServed": {
-                "@type": "Country",
-                "name": "India"
+              "image": "https://aicardly.com/logo.png",
+              "brand": {
+                "@type": "Brand",
+                "name": "Aicardly"
               },
-              "offers": {
-                "@type": "AggregateOffer",
-                "priceCurrency": "INR",
-                "lowPrice": "99",
-                "highPrice": "1999",
-                "offerCount": "3"
-              }
+              "category": "Digital Business Card",
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Digital Card",
+                  "price": "99",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 99,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Smart AI Card",
+                  "price": "199",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 199,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "AI Agent Pro",
+                  "price": "1999",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 1999,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                }
+              ]
             },
             {
               "@type": "FAQPage",
@@ -2994,34 +3426,58 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "What is an NFC digital contactless card?",
+                  "name": "Does an NFC digital contactless card need a battery or charging?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "It is a card with an NFC chip that opens your digital business card when someone taps it with their phone. Your Aicardly card then shows your contact details, WhatsApp button, services and AI assistant."
+                    "text": "No. The chip has no battery. The other person's phone powers it for a moment when they tap."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Do all phones support NFC?",
+                  "name": "Which phones can read my NFC card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Most Android phones and iPhone XS or newer read NFC. If a phone has no NFC, the person can scan your QR code instead."
+                    "text": "Most Android phones with NFC switched on, and iPhone XR, XS and newer. Anyone else can scan your QR code."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "What happens if my phone number changes?",
+                  "name": "If I change my number, do I need a new card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Update it in your Aicardly dashboard. The same tap, QR code and link show the new number at once."
+                    "text": "No. The card only holds your Aicardly link. Update your number in the dashboard and every future tap shows the new one."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How much does it cost?",
+                  "name": "How much does the NFC digital contactless card cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "You can try your card free for 24 hours. Plans start at ₹99 a month plus GST."
+                    "text": "Plans start at ₹99 a month plus GST. The AI Agent Pro plan, at ₹1,999 a month plus GST, includes a premium metal NFC card shipped free in India."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do you deliver outside India?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Not at the moment. Physical cards ship to addresses anywhere in India."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I cancel my metal card order?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, if you cancel before engraving starts you get a full refund. Once engraving begins, the order can't be cancelled because the card carries your name and logo."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I use the card without the AI features?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The AI assistant is there if you want it, but your card works perfectly well as a tap-to-share contact profile too."
                   }
                 }
               ]
@@ -3031,24 +3487,36 @@
       ]
     },
     "/digital-business-card-tagore-garden": {
-      "title": "Buy NFC Digital Business Card in Tagore Garden | Aicardly",
-      "description": "Buy an NFC digital business card in Tagore Garden, Delhi. AI digital cards, smart NFC and contactless cards from Aicardly, WZ-52 Tagore Garden. From ₹99/month.",
+      "title": "Buy NFC & AI Digital Business Card in Tagore Garden",
+      "description": "Buy NFC, AI and smart contactless digital business cards in Tagore Garden from Aicardly. Local Delhi team, tap-to-share, AI lead replies. Try free 24 hrs.",
       "faqs": [
         {
-          "q": "Where can I buy an NFC digital business card in Tagore Garden?",
-          "a": "From Aicardly, built by Webkik Services at WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi 110027. Make your card online at aicardly.com or call +91-9868698698 for help."
+          "q": "Where is Aicardly located in Tagore Garden?",
+          "a": "Our office is at WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi 110027. Call or WhatsApp +91-9868698698, Monday to Saturday, 10 AM to 7 PM."
         },
         {
-          "q": "Can I buy an AI digital business card in Tagore Garden?",
-          "a": "Yes. Your Aicardly card includes an AI assistant that answers your customers' questions 24/7. Make it online free for 24 hours, then pick a plan from ₹99 a month plus GST."
+          "q": "How fast can I get an NFC digital business card in Tagore Garden?",
+          "a": "Your digital profile goes live as soon as you sign up and set it up. The metal NFC card usually arrives in 5 to 7 working days after you approve the design."
         },
         {
-          "q": "Do you offer smart NFC and contactless cards in Tagore Garden?",
-          "a": "Yes. Your Aicardly card can be shared by NFC tap, QR code or link. Write your card link to any NFC card or tag for tap sharing, and use the QR code on your counter or brochures."
+          "q": "Can the AI on my card reply in Hindi?",
+          "a": "Yes. It answers in English, Hindi and Hinglish, so your customers can type the way they usually do."
         },
         {
-          "q": "Can someone help me set up my card?",
-          "a": "Yes. Our team is in Tagore Garden. Call or WhatsApp +91-9868698698 and we will help you set up your card."
+          "q": "I run a small shop. Is the ₹99 plan enough?",
+          "a": "For most single shops, yes. It gives you 1 card, 10 AI chats a month, a QR code, lead form and analytics. You can upgrade any time from your dashboard."
+        },
+        {
+          "q": "Do my customers need to download an app?",
+          "a": "No. Your card opens in their phone browser after a tap, scan or link click."
+        },
+        {
+          "q": "Can I give cards to my staff too?",
+          "a": "Yes. Smart AI Card covers 3 cards and AI Agent Pro covers 7 under one account."
+        },
+        {
+          "q": "Can I print the QR code on my shop board and bills?",
+          "a": "Yes. The QR code always points to your latest profile, so it keeps working even when your details change."
         }
       ],
       "faqHeading": "NFC Digital Business Card in Tagore Garden: FAQs",
@@ -3057,18 +3525,51 @@
           "@context": "https://schema.org",
           "@graph": [
             {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": "https://aicardly.com/logo.png",
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-9868698698",
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ],
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in"
+              }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "inLanguage": "en-IN"
+            },
+            {
               "@type": "WebPage",
               "@id": "https://aicardly.com/digital-business-card-tagore-garden#webpage",
               "url": "https://aicardly.com/digital-business-card-tagore-garden",
-              "name": "Buy NFC Digital Business Card in Tagore Garden | Aicardly",
-              "description": "Buy an NFC digital business card in Tagore Garden, Delhi. AI digital cards, smart NFC and contactless cards from Aicardly, WZ-52 Tagore Garden. From ₹99/month.",
-              "inLanguage": "en-IN",
+              "name": "Buy NFC & AI Digital Business Card in Tagore Garden",
+              "description": "Buy NFC, AI and smart contactless digital business cards in Tagore Garden from Aicardly. Local Delhi team, tap-to-share, AI lead replies. Try free 24 hrs.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
+              "about": {
+                "@id": "https://aicardly.com/digital-business-card-tagore-garden#service"
+              },
               "breadcrumb": {
                 "@id": "https://aicardly.com/digital-business-card-tagore-garden#breadcrumb"
-              }
+              },
+              "inLanguage": "en-IN"
             },
             {
               "@type": "BreadcrumbList",
@@ -3089,83 +3590,41 @@
               ]
             },
             {
-              "@type": "Service",
-              "@id": "https://aicardly.com/digital-business-card-tagore-garden#service",
-              "name": "NFC Digital Business Card in Tagore Garden",
-              "serviceType": "Digital business card",
-              "provider": {
-                "@id": "https://aicardly.com/#organization"
-              },
-              "url": "https://aicardly.com/digital-business-card-tagore-garden",
-              "areaServed": {
-                "@type": "Place",
-                "name": "Tagore Garden, Delhi"
-              },
-              "offers": {
-                "@type": "AggregateOffer",
-                "priceCurrency": "INR",
-                "lowPrice": "99",
-                "highPrice": "1999",
-                "offerCount": "3"
-              }
-            },
-            {
-              "@type": "FAQPage",
-              "@id": "https://aicardly.com/digital-business-card-tagore-garden#faq",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Where can I buy an NFC digital business card in Tagore Garden?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "From Aicardly, built by Webkik Services at WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi 110027. Make your card online at aicardly.com or call +91-9868698698 for help."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Can I buy an AI digital business card in Tagore Garden?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Your Aicardly card includes an AI assistant that answers your customers' questions 24/7. Make it online free for 24 hours, then pick a plan from ₹99 a month plus GST."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Do you offer smart NFC and contactless cards in Tagore Garden?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Your Aicardly card can be shared by NFC tap, QR code or link. Write your card link to any NFC card or tag for tap sharing, and use the QR code on your counter or brochures."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Can someone help me set up my card?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Our team is in Tagore Garden. Call or WhatsApp +91-9868698698 and we will help you set up your card."
-                  }
-                }
-              ]
-            },
-            {
               "@type": "ProfessionalService",
-              "@id": "https://aicardly.com/digital-business-card-tagore-garden#local",
+              "@id": "https://aicardly.com/#localbusiness",
               "name": "Aicardly by Webkik Services",
-              "url": "https://aicardly.com/digital-business-card-tagore-garden",
+              "url": "https://aicardly.com/",
+              "image": "https://aicardly.com/logo.png",
               "telephone": "+91-9868698698",
+              "email": "supportaicardly@gmail.com",
+              "priceRange": "₹99 - ₹1,999 per month + GST",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band",
-                "addressLocality": "Tagore Garden, New Delhi",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
                 "addressRegion": "Delhi",
                 "postalCode": "110027",
                 "addressCountry": "IN"
               },
-              "priceRange": "₹99–₹1,999",
+              "openingHoursSpecification": [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday"
+                  ],
+                  "opens": "10:00",
+                  "closes": "19:00"
+                }
+              ],
               "areaServed": [
                 {
                   "@type": "Place",
-                  "name": "Tagore Garden Extension, Delhi"
+                  "name": "Tagore Garden, Delhi"
                 },
                 {
                   "@type": "Place",
@@ -3178,51 +3637,200 @@
                 {
                   "@type": "Place",
                   "name": "Tilak Nagar, Delhi"
-                },
-                {
-                  "@type": "Place",
-                  "name": "Ramesh Nagar, Delhi"
-                },
-                {
-                  "@type": "Place",
-                  "name": "Vishnu Garden, Delhi"
-                },
-                {
-                  "@type": "Place",
-                  "name": "Khyala, Delhi"
-                },
-                {
-                  "@type": "Place",
-                  "name": "Hari Nagar, Delhi"
                 }
               ],
               "parentOrganization": {
                 "@id": "https://aicardly.com/#organization"
               }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/digital-business-card-tagore-garden#service",
+              "name": "Digital Business Card in Tagore Garden",
+              "serviceType": "NFC and AI Digital Business Card",
+              "description": "Buy NFC, AI and smart contactless digital business cards in Tagore Garden from Aicardly. Local Delhi team, tap-to-share, AI lead replies. Try free 24 hrs.",
+              "provider": {
+                "@id": "https://aicardly.com/#localbusiness"
+              },
+              "areaServed": [
+                {
+                  "@type": "Place",
+                  "name": "Tagore Garden, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Rajouri Garden, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Subhash Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Tilak Nagar, Delhi"
+                }
+              ],
+              "brand": {
+                "@type": "Brand",
+                "name": "Aicardly"
+              },
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Digital Card",
+                  "price": "99",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 99,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Smart AI Card",
+                  "price": "199",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 199,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "AI Agent Pro",
+                  "price": "1999",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 1999,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/digital-business-card-tagore-garden#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Where is Aicardly located in Tagore Garden?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Our office is at WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi 110027. Call or WhatsApp +91-9868698698, Monday to Saturday, 10 AM to 7 PM."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How fast can I get an NFC digital business card in Tagore Garden?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your digital profile goes live as soon as you sign up and set it up. The metal NFC card usually arrives in 5 to 7 working days after you approve the design."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can the AI on my card reply in Hindi?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. It answers in English, Hindi and Hinglish, so your customers can type the way they usually do."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "I run a small shop. Is the ₹99 plan enough?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "For most single shops, yes. It gives you 1 card, 10 AI chats a month, a QR code, lead form and analytics. You can upgrade any time from your dashboard."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do my customers need to download an app?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Your card opens in their phone browser after a tap, scan or link click."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I give cards to my staff too?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Smart AI Card covers 3 cards and AI Agent Pro covers 7 under one account."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I print the QR code on my shop board and bills?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The QR code always points to your latest profile, so it keeps working even when your details change."
+                  }
+                }
+              ]
             }
           ]
         }
       ]
     },
     "/digital-business-card-west-delhi": {
-      "title": "Buy NFC Digital Contactless Card in West Delhi | Aicardly",
-      "description": "Buy an NFC digital contactless card in West Delhi. AI digital business cards and smart NFC cards from Aicardly, Tagore Garden. Free 24h trial, from ₹99/month.",
+      "title": "Buy NFC Contactless & AI Business Card in West Delhi",
+      "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free 24-hour trial.",
       "faqs": [
         {
-          "q": "Where can I buy an NFC digital contactless card in West Delhi?",
-          "a": "From Aicardly, made by Webkik Services in Tagore Garden, West Delhi. Make your card online at aicardly.com or call +91-9868698698."
+          "q": "Which areas in West Delhi do you serve?",
+          "a": "All of West Delhi, including Rajouri Garden, Janakpuri, Punjabi Bagh, Tilak Nagar, Subhash Nagar, Kirti Nagar, Vikaspuri, Paschim Vihar and Uttam Nagar. The digital card works anywhere, and physical cards ship across India."
         },
         {
-          "q": "Do you serve all of West Delhi?",
-          "a": "Yes. Your card is made online, so it works anywhere. Customers across Rajouri Garden, Janakpuri, Punjabi Bagh, Tilak Nagar, Vikaspuri, Dwarka and nearby areas use Aicardly, and our team in Tagore Garden can help by phone or WhatsApp."
+          "q": "How long does delivery of the metal NFC card take in West Delhi?",
+          "a": "Usually 5 to 7 working days after you approve the design. You get tracking details on WhatsApp or email."
         },
         {
-          "q": "Can I get an AI digital business card in West Delhi?",
-          "a": "Yes. Every Aicardly card includes an AI assistant on the paid plans, starting at ₹99 a month plus GST. You can try your card free for 24 hours first."
+          "q": "Is the AI digital business card useful for a small shop?",
+          "a": "Yes. Even a single shop gets value from the AI answering basic questions like timings, prices and location while you're busy with customers."
         },
         {
-          "q": "Do I need an app to share it?",
-          "a": "No. Your card opens in any phone browser from an NFC tap, QR code or your link."
+          "q": "Can my customers open the card without NFC on their phone?",
+          "a": "Yes. They can scan your QR code or open your link on WhatsApp. The NFC tap is just one of the options."
+        },
+        {
+          "q": "Can I add my catalogue or price list?",
+          "a": "Yes. Add products and services with prices, or upload brochures and PDFs to your card."
+        },
+        {
+          "q": "What happens after the free trial ends?",
+          "a": "Your card pauses after 24 hours until you choose a plan. Nothing is charged automatically because no card details are needed for the trial."
+        },
+        {
+          "q": "Can I hide the Aicardly branding on my card?",
+          "a": "Yes. Aicardly branding is hidden on the Smart AI Card and AI Agent Pro plans."
         }
       ],
       "faqHeading": "NFC Digital Contactless Card in West Delhi: FAQs",
@@ -3231,18 +3839,51 @@
           "@context": "https://schema.org",
           "@graph": [
             {
+              "@type": "Organization",
+              "@id": "https://aicardly.com/#organization",
+              "name": "Aicardly",
+              "url": "https://aicardly.com/",
+              "logo": "https://aicardly.com/logo.png",
+              "email": "supportaicardly@gmail.com",
+              "telephone": "+91-9868698698",
+              "sameAs": [
+                "https://www.instagram.com/aicardly/",
+                "https://www.threads.net/@aicardly",
+                "https://www.linkedin.com/in/ai-cardly-360718442/",
+                "https://www.facebook.com/share/19ZQsqTj1Z/"
+              ],
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Webkik Services",
+                "url": "https://www.webkik.co.in"
+              }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://aicardly.com/#website",
+              "url": "https://aicardly.com/",
+              "name": "Aicardly",
+              "publisher": {
+                "@id": "https://aicardly.com/#organization"
+              },
+              "inLanguage": "en-IN"
+            },
+            {
               "@type": "WebPage",
               "@id": "https://aicardly.com/digital-business-card-west-delhi#webpage",
               "url": "https://aicardly.com/digital-business-card-west-delhi",
-              "name": "Buy NFC Digital Contactless Card in West Delhi | Aicardly",
-              "description": "Buy an NFC digital contactless card in West Delhi. AI digital business cards and smart NFC cards from Aicardly, Tagore Garden. Free 24h trial, from ₹99/month.",
-              "inLanguage": "en-IN",
+              "name": "Buy NFC Contactless & AI Business Card in West Delhi",
+              "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free 24-hour trial.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
+              "about": {
+                "@id": "https://aicardly.com/digital-business-card-west-delhi#service"
+              },
               "breadcrumb": {
                 "@id": "https://aicardly.com/digital-business-card-west-delhi#breadcrumb"
-              }
+              },
+              "inLanguage": "en-IN"
             },
             {
               "@type": "BreadcrumbList",
@@ -3263,87 +3904,45 @@
               ]
             },
             {
-              "@type": "Service",
-              "@id": "https://aicardly.com/digital-business-card-west-delhi#service",
-              "name": "NFC Digital Contactless Card in West Delhi",
-              "serviceType": "Digital business card",
-              "provider": {
-                "@id": "https://aicardly.com/#organization"
-              },
-              "url": "https://aicardly.com/digital-business-card-west-delhi",
-              "areaServed": {
-                "@type": "Place",
-                "name": "West Delhi, Delhi"
-              },
-              "offers": {
-                "@type": "AggregateOffer",
-                "priceCurrency": "INR",
-                "lowPrice": "99",
-                "highPrice": "1999",
-                "offerCount": "3"
-              }
-            },
-            {
-              "@type": "FAQPage",
-              "@id": "https://aicardly.com/digital-business-card-west-delhi#faq",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Where can I buy an NFC digital contactless card in West Delhi?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "From Aicardly, made by Webkik Services in Tagore Garden, West Delhi. Make your card online at aicardly.com or call +91-9868698698."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Do you serve all of West Delhi?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Your card is made online, so it works anywhere. Customers across Rajouri Garden, Janakpuri, Punjabi Bagh, Tilak Nagar, Vikaspuri, Dwarka and nearby areas use Aicardly, and our team in Tagore Garden can help by phone or WhatsApp."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Can I get an AI digital business card in West Delhi?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Every Aicardly card includes an AI assistant on the paid plans, starting at ₹99 a month plus GST. You can try your card free for 24 hours first."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Do I need an app to share it?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. Your card opens in any phone browser from an NFC tap, QR code or your link."
-                  }
-                }
-              ]
-            },
-            {
               "@type": "ProfessionalService",
-              "@id": "https://aicardly.com/digital-business-card-west-delhi#local",
+              "@id": "https://aicardly.com/#localbusiness",
               "name": "Aicardly by Webkik Services",
-              "url": "https://aicardly.com/digital-business-card-west-delhi",
+              "url": "https://aicardly.com/",
+              "image": "https://aicardly.com/logo.png",
               "telephone": "+91-9868698698",
+              "email": "supportaicardly@gmail.com",
+              "priceRange": "₹99 - ₹1,999 per month + GST",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band",
-                "addressLocality": "Tagore Garden, New Delhi",
+                "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
+                "addressLocality": "New Delhi",
                 "addressRegion": "Delhi",
                 "postalCode": "110027",
                 "addressCountry": "IN"
               },
-              "priceRange": "₹99–₹1,999",
+              "openingHoursSpecification": [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday"
+                  ],
+                  "opens": "10:00",
+                  "closes": "19:00"
+                }
+              ],
               "areaServed": [
                 {
                   "@type": "Place",
-                  "name": "Rajouri Garden, Delhi"
+                  "name": "West Delhi, Delhi"
                 },
                 {
                   "@type": "Place",
-                  "name": "Tagore Garden, Delhi"
+                  "name": "Rajouri Garden, Delhi"
                 },
                 {
                   "@type": "Place",
@@ -3363,6 +3962,10 @@
                 },
                 {
                   "@type": "Place",
+                  "name": "Kirti Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
                   "name": "Vikaspuri, Delhi"
                 },
                 {
@@ -3375,7 +3978,46 @@
                 },
                 {
                   "@type": "Place",
-                  "name": "Moti Nagar, Delhi"
+                  "name": "Tagore Garden, Delhi"
+                }
+              ],
+              "parentOrganization": {
+                "@id": "https://aicardly.com/#organization"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://aicardly.com/digital-business-card-west-delhi#service",
+              "name": "Digital Business Card in West Delhi",
+              "serviceType": "NFC and AI Digital Business Card",
+              "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free 24-hour trial.",
+              "provider": {
+                "@id": "https://aicardly.com/#localbusiness"
+              },
+              "areaServed": [
+                {
+                  "@type": "Place",
+                  "name": "West Delhi, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Rajouri Garden, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Janakpuri, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Punjabi Bagh, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Tilak Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Subhash Nagar, Delhi"
                 },
                 {
                   "@type": "Place",
@@ -3383,12 +4025,146 @@
                 },
                 {
                   "@type": "Place",
-                  "name": "Dwarka, Delhi"
+                  "name": "Vikaspuri, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Paschim Vihar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Uttam Nagar, Delhi"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Tagore Garden, Delhi"
                 }
               ],
-              "parentOrganization": {
-                "@id": "https://aicardly.com/#organization"
-              }
+              "brand": {
+                "@type": "Brand",
+                "name": "Aicardly"
+              },
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Digital Card",
+                  "price": "99",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 99,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Smart AI Card",
+                  "price": "199",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 199,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "AI Agent Pro",
+                  "price": "1999",
+                  "priceCurrency": "INR",
+                  "url": "https://aicardly.com/pricing",
+                  "availability": "https://schema.org/InStock",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 1999,
+                    "priceCurrency": "INR",
+                    "billingDuration": "P1M",
+                    "unitCode": "MON",
+                    "valueAddedTaxIncluded": false
+                  },
+                  "seller": {
+                    "@id": "https://aicardly.com/#organization"
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://aicardly.com/digital-business-card-west-delhi#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Which areas in West Delhi do you serve?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "All of West Delhi, including Rajouri Garden, Janakpuri, Punjabi Bagh, Tilak Nagar, Subhash Nagar, Kirti Nagar, Vikaspuri, Paschim Vihar and Uttam Nagar. The digital card works anywhere, and physical cards ship across India."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How long does delivery of the metal NFC card take in West Delhi?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Usually 5 to 7 working days after you approve the design. You get tracking details on WhatsApp or email."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is the AI digital business card useful for a small shop?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Even a single shop gets value from the AI answering basic questions like timings, prices and location while you're busy with customers."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can my customers open the card without NFC on their phone?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. They can scan your QR code or open your link on WhatsApp. The NFC tap is just one of the options."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I add my catalogue or price list?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Add products and services with prices, or upload brochures and PDFs to your card."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What happens after the free trial ends?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your card pauses after 24 hours until you choose a plan. Nothing is charged automatically because no card details are needed for the trial."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I hide the Aicardly branding on my card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Aicardly branding is hidden on the Smart AI Card and AI Agent Pro plans."
+                  }
+                }
+              ]
             }
           ]
         }
