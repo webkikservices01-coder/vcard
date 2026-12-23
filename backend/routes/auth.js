@@ -70,7 +70,8 @@ router.post('/register', authLimiter, async (req, res) => {
         }
 
         // Welcome email (best-effort; the account is already saved).
-        emailText('welcome', { name: nameParts[0], email }).then((t) => t.enabled && sendMail({
+        // background(): keeps the Vercel function alive until the email is handed over.
+        require('../utils/background')(emailText('welcome', { name: nameParts[0], email }).then((t) => t.enabled && sendMail({
             to: email,
             subject: t.subject,
             text: `Hi ${nameParts[0]},\n\nYour AiCardly account is ready. Sign in any time at ${SITE}/login to build your AI digital business card.\n\n– Team AiCardly`,
@@ -83,7 +84,7 @@ router.post('/register', authLimiter, async (req, res) => {
                 button: { label: 'Open my dashboard', url: `${SITE}/login` },
                 footer: "Didn't create this account? Just ignore this email.",
             }),
-        })).catch(() => {});
+        })).catch(() => {}));
 
         res.status(201).json({ token: signToken(user), user: { name: user.name, email: user.email, plan: user.plan } });
     } catch (err) {
@@ -322,7 +323,7 @@ router.post('/verify-email', forgotLimiter, async (req, res) => {
 
         // Welcome email now that the address is confirmed (best-effort).
         const first = user.firstName || user.name;
-        emailText('welcome', { name: first, email: user.email }).then((t) => t.enabled && sendMail({
+        require('../utils/background')(emailText('welcome', { name: first, email: user.email }).then((t) => t.enabled && sendMail({
             to: user.email,
             subject: t.subject,
             text: `Hi ${first},\n\nYour email is verified and your AiCardly account is ready: ${SITE}/login\n\n– Team AiCardly`,
@@ -331,7 +332,7 @@ router.post('/verify-email', forgotLimiter, async (req, res) => {
                 paragraphs: [t.intro],
                 button: { label: 'Open my dashboard', url: `${SITE}/login` },
             }),
-        })).catch(() => {});
+        })).catch(() => {}));
         res.json({ token: signToken(user) });
     } catch (err) {
         logEvent(req, 'auth.verify.error', err.message, { level: 'error', email });

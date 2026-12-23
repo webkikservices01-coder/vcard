@@ -1436,12 +1436,13 @@ router.post('/platform-lead', platformLeadLimiter, async (req, res) => {
     // A metal card order also opens an order in the admin panel (NFC orders).
     if (lead.source === 'metal-card') await require('../services/nfcOrders').orderFromLead(lead);
 
-    sendMail({
+    // background(): on Vercel the function would freeze right after res.json and drop the email.
+    require('../utils/background')(sendMail({
       // Alerts go to the team inbox that is read today; the public support address is COMPANY.email.
       to: process.env.LEAD_NOTIFY_EMAIL || 'webkikservices01@gmail.com',
       subject: `${lead.source === 'metal-card' ? 'New metal NFC card order' : 'New Aicardly lead'}: ${lead.name}`,
       text: `Name: ${lead.name}\nEmail: ${lead.email}\nPhone: ${lead.phone}\nBusiness: ${lead.businessName}\nNeed: ${lead.need}\nBudget: ${lead.budget}\nTimeline: ${lead.timeline}\n\nMessage:\n${lead.message}`,
-    });
+    }));
 
     res.json({ msg: `Thanks, ${lead.name}! Our team will reach out within one business day.` });
   } catch (err) {
