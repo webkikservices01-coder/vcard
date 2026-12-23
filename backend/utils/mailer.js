@@ -31,12 +31,22 @@ const sendMail = async ({ to, subject, text, html, attachments, replyTo, icalEve
     // The logo goes inside the email (cid:), so it shows even where remote images are blocked.
     const files = [...(attachments || [])];
     if (html && html.includes(`cid:${LOGO_CID}`)) files.push({ filename: 'aicardly-logo.png', path: LOGO_FILE, cid: LOGO_CID, contentDisposition: 'inline' });
-    const info = await t.sendMail({
+    const message = {
       from, to, subject, text, html, attachments: files,
       ...(icalEvent ? { icalEvent } : {}), // calendar invite (Gmail/Outlook show Add to calendar)
       replyTo: replyTo || BRAND.contact,
       headers: { 'X-Entity-Ref-ID': `${Date.now()}`, 'Auto-Submitted': 'auto-generated' },
-    });
+    };
+    let info;
+    try {
+      info = await t.sendMail(message);
+    } catch (err) {
+      // Hostinger's SMTP now and then drops the connection ("Connection closed unexpectedly",
+      // "Greeting never received"): one more try after a short pause.
+      if (!/ECONNECTION|ETIMEDOUT|ESOCKET|EDNS|Connection closed|Greeting never received|timeout/i.test(`${err.code} ${err.message}`)) throw err;
+      await new Promise((r) => setTimeout(r, 1500));
+      info = await t.sendMail(message);
+    }
     logEvent(null, 'mail.sent', `Email sent: "${subject}"`, { email: to, meta: { messageId: info.messageId } });
     return true;
   } catch (err) {

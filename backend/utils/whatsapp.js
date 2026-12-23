@@ -72,7 +72,13 @@ let templateIds = null;
 let templateIdsAt = 0;
 async function anantyaTemplateId(name, refresh = false) {
   if (refresh || !templateIds || Date.now() - templateIdsAt > 10 * 60 * 1000) {
-    const { data } = await axios.get(`${anantyaBase()}/api/Campaign/GetTemplates`, { headers: anantyaHeaders(), timeout: 15000 });
+    let data;
+    try {
+      ({ data } = await axios.get(`${anantyaBase()}/api/Campaign/GetTemplates`, { headers: anantyaHeaders(), timeout: 15000 }));
+    } catch (err) {
+      const s = err.response?.status;
+      throw new Error(s === 401 || s === 403 ? `Anantya ${s}: the API key was rejected (check ANANTYA_API_KEY)` : `Anantya templates: ${err.message}`);
+    }
     if (!data?.isSuccess) throw new Error(`Anantya templates: ${data?.message || 'request failed'}`);
     templateIds = new Map();
     for (const t of data.dataObj || []) {
