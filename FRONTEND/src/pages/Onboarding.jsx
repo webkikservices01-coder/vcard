@@ -4,8 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import ScanCard from '../components/ScanCard';
 import toast from 'react-hot-toast';
-import { Camera, User, Briefcase, Phone, Link2, ArrowRight, ArrowLeft, Check, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
-import AuthBrandPanel from '../components/AuthBrandPanel';
+import { Camera, User, Briefcase, Phone, Link2, ArrowRight, ArrowLeft, Check, CheckCircle2, Loader2, Sparkles, Store, Globe, Wand2, Sun, Moon, Lock } from 'lucide-react';
+import SmartCardPreview from '../components/SmartCardPreview';
+import { lookForIndustry, linksFromRead, INDUSTRY_CHIPS, PALETTES, NATIVE_MODE } from '../utils/industryLook';
 import GlassCard from '../components/ui/GlassCard';
 import Button from '../components/ui/Button';
 import IconButton from '../components/ui/IconButton';
@@ -85,14 +86,25 @@ const Onboarding = () => {
   const [photoPreview, setPhotoPreview] = useState(null);
   const [photoFile, setPhotoFile] = useState(null);
 
-  const [form, setForm] = useState({ name: '', designation: '', phone: '', slug: '' });
+  const [form, setForm] = useState({ name: '', industry: '', link: '', designation: '', company: '', bio: '', phone: '', slug: '' });
   const [slugTouched, setSlugTouched] = useState(false);
   const slugCheck = useUsernameCheck(form.slug.replace(/-+$/, ''));
-  const [themeId, setThemeId] = useState(DEFAULT_TEMPLATE_ID);
+  // The card's look: template + palette (0-4) + mode ('' = the template's own).
+  // lookByUser: they picked it themselves in step 2, so the AI no longer changes it.
+  const [look, setLook] = useState({ template: DEFAULT_TEMPLATE_ID, palette: 0, mode: '' });
+  const [lookByUser, setLookByUser] = useState(false);
+  const themeId = look.template;
   // Templates the plan unlocks (free trial & Digital Card 1, Smart AI Card 3, AI Agent Pro 10);
   // the rest show a lock. null = everything (pricing switched off).
   const [allowedThemes, setAllowedThemes] = useState(PRICING_ENABLED ? [DEFAULT_TEMPLATE_ID] : null);
   const selectedTemplate = templateMeta(themeId);
+
+  // AI smart start: what the AI guessed from the industry / link (see POST /api/ai/smart-start).
+  // ai = { industry, look, best, source, read } · designationByUser: they typed it, AI keeps off.
+  const [ai, setAi] = useState(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [designationByUser, setDesignationByUser] = useState(false);
+  const aiReq = useRef(0);
 
   useEffect(() => {
     const fetchInitial = async () => {
@@ -117,6 +129,10 @@ const Onboarding = () => {
           ...f,
           name: draft.name || cardName || user?.name || '',
           designation: draft.designation || '',
+          industry: draft.industry || '',
+          link: draft.link || '',
+          company: draft.company || '',
+          bio: draft.bio || '',
           phone: draft.phone || user?.phone || '',
           slug: draft.slug || '',
         }));
@@ -140,6 +156,76 @@ const Onboarding = () => {
     }
   }, [form, checking]);
 
+  // Industry typed → its look shows at once (keyword match), before the AI answers.
+  const setIndustry = (value) => {
+    const industry = value.slice(0, 80);
+    setForm((f) => ({ ...f, industry }));
+    const l = !lookByUser && lookForIndustry(industry, allowedThemes);
+    if (l) setLook({ template: l.template, palette: l.palette, mode: l.mode });
+  };
+
+  // Asks the AI: what this person does (designation, about line, services) and the best look.
+  // With a link, it reads the page too (website, Aicardly card, Instagram…). Only the newest
+  // answer counts; fields the user typed themselves are never replaced.
+  const runAi = async ({ quiet = true } = {}) => {
+    const industry = form.industry.trim();
+    const link = form.link.trim();
+    if (!industry && !link) return;
+    const id = ++aiReq.current;
+    setAiBusy(true);
+    try {
+      const { data } = await axios.post(`${API}/ai/smart-start`, { name: form.name, industry, link }, { headers: headers(), timeout: 45000 });
+      if (id !== aiReq.current) return;
+      setAi(data);
+      const d = data.read || {};
+      if (!lookByUser && data.look) setLook({ template: data.look.template, palette: data.look.palette, mode: data.look.mode || '' });
+      setForm((f) => {
+        const name = f.name.trim() ? f.name : d.name || f.name;
+        return {
+          ...f,
+          name,
+          industry: f.industry.trim() ? f.industry : data.industry || f.industry,
+          designation: designationByUser && f.designation.trim() ? f.designation : d.designation || f.designation,
+          company: d.company || f.company,
+          bio: d.tagline || f.bio,
+          phone: f.phone.trim() ? f.phone : d.whatsapp || d.phones?.[0]?.number || f.phone,
+          slug: slugTouched ? f.slug : slugify(name),
+        };
+      });
+      if (!quiet) {
+        if (data.source && !data.source.read) toast('Link could not be read fully, so the AI guessed from the link and your industry. Please check the details.', { icon: 'ℹ️', duration: 5000 });
+        else toast.success(`AI filled your card${data.industry ? ` for ${data.industry}` : ''}. Check the details below.`);
+      }
+    } catch (err) {
+      if (id !== aiReq.current) return;
+      if (!quiet) toast.error(err.response?.data?.msg || 'AI could not read that. Please fill the details yourself.');
+    } finally {
+      if (id === aiReq.current) setAiBusy(false);
+    }
+  };
+
+  // After typing stops on the industry field, the AI refines the card (once per change).
+  const lastAsked = useRef('');
+  useEffect(() => {
+    if (checking || step !== 1) return;
+    const key = form.industry.trim().toLowerCase();
+    if (key.length < 3 || key === lastAsked.current) return;
+    const t = setTimeout(() => {
+      lastAsked.current = key;
+      runAi();
+    }, 1300);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form.industry, checking, step]);
+
+  const fetchFromLink = () => {
+    if (!form.link.trim()) {
+      toast.error('Paste your website, card or Instagram link first');
+      return;
+    }
+    runAi({ quiet: false });
+  };
+
   // A scanned visiting card fills the form (and has already saved the rest to the card).
   const [scanned, setScanned] = useState(false);
   const onScanned = (r) => {
@@ -149,9 +235,13 @@ const Onboarding = () => {
       ...f,
       name: d.name || f.name,
       designation: d.designation || f.designation,
+      company: d.company || f.company,
+      bio: d.tagline || f.bio,
+      link: f.link || d.website || '',
       phone: d.whatsapp || d.phones?.[0] || f.phone,
       slug: r.username || f.slug,
     }));
+    if (d.designation) setDesignationByUser(true);
     if (r.username) setSlugTouched(true);
   };
 
@@ -165,6 +255,12 @@ const Onboarding = () => {
     if (!file) return;
     setPhotoFile(file);
     setPhotoPreview(URL.createObjectURL(file));
+  };
+
+  // A look chosen by hand in step 2 (the AI won't change it after this).
+  const pickLook = (l) => {
+    setLook(l);
+    setLookByUser(true);
   };
 
   const goToTheme = () => {
@@ -193,11 +289,25 @@ const Onboarding = () => {
         headers: { ...headers(), 'Content-Type': 'multipart/form-data' },
       });
 
+      // The look (palette, light/dark), the about line and the business name.
+      await axios.post(`${API}/vcard`, {
+        themeOptions: { palette: look.palette, mode: look.mode || '' },
+        ...(form.company.trim() ? { company: form.company.trim() } : {}),
+        ...(form.bio.trim() ? { bio: form.bio.trim() } : {}),
+      }, { headers: headers() });
+
       // After a scan the card already has its contact links (phone included): keep them.
       if (form.phone.trim() && !scanned) {
         await axios.post(`${API}/vcard`, {
           dynamicLinks: [{ fieldType: 'phone', title: 'Phone', url: form.phone.trim() }],
         }, { headers: headers() });
+      }
+
+      // What the AI found on their link (contacts that are on the page, services) goes on the
+      // card the same way a scanned visiting card does. Typed fields are kept as they are.
+      const d = ai?.read;
+      if (d && (d.services?.length || d.phones?.length || d.emails?.length || d.website || d.whatsapp || d.instagram || d.linkedin || d.facebook || d.youtube || d.address)) {
+        await axios.post(`${API}/ai/scan-card`, { read: d, overwrite: false }, { headers: headers() }).catch(() => {});
       }
 
       setSuccess(true);
@@ -228,10 +338,42 @@ const Onboarding = () => {
     );
   }
 
+  const previewProps = {
+    look,
+    name: form.name,
+    designation: [form.designation, form.company].filter((x) => x && x.trim()).join(' · '),
+    bio: form.bio,
+    photo: photoPreview,
+    links: linksFromRead(ai?.read, form.phone.trim()),
+    services: ai?.read?.services || [],
+  };
+  const lookName = PALETTES[look.template]?.[look.palette]?.[0];
+  const lookCaption = (
+    <p className="mt-3 text-center text-xs" style={{ color: 'var(--surface-text-2)' }}>
+      {aiBusy ? (
+        <span className="inline-flex items-center gap-1.5"><Loader2 className="h-3 w-3 animate-spin" /> AI is designing your card…</span>
+      ) : (
+        <>
+          <span className="font-semibold">{templateMeta(look.template).name} · {lookName}</span>
+          {ai?.look?.reason && !lookByUser ? <span className="block mt-0.5 opacity-80">✨ {ai.look.reason}</span> : null}
+        </>
+      )}
+    </p>
+  );
+
   return (
     <div className="min-h-screen flex font-['Inter'] relative" style={{ background: 'var(--surface-bg)' }}>
       <div className="lg:hidden absolute inset-0"><MeshBackground /></div>
-      <AuthBrandPanel />
+      {/* Live preview of the card being made (desktop); on phones it shows under the form. */}
+      <div className="relative hidden overflow-hidden bg-[#07090E] lg:sticky lg:top-0 lg:flex lg:h-screen lg:self-start lg:w-[46%] shrink-0 flex-col items-center justify-center border-r border-white/10 px-8 py-6">
+        <div className="pointer-events-none absolute top-1/4 left-1/4 h-56 w-56 rounded-full bg-[#E70C65]/20 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-1/4 right-1/4 h-56 w-56 rounded-full bg-[#6366f1]/20 blur-3xl" />
+        <p className="relative mb-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#ff6b9d]">
+          <Wand2 className="h-3.5 w-3.5" /> Your card · live preview
+        </p>
+        <div className="relative w-full"><SmartCardPreview {...previewProps} height={600} /></div>
+        <div className="relative [&_p]:!text-slate-300">{lookCaption}</div>
+      </div>
 
       <ThemeToggle className="fixed top-5 right-5 z-20" />
 
@@ -326,8 +468,89 @@ const Onboarding = () => {
                         </motion.div>
 
                         {[
-                          { key: 'name', label: 'Full Name', icon: User, type: 'text', placeholder: 'Shubham Khurana', onChange: handleNameChange },
-                          { key: 'designation', label: 'Designation / Company', icon: Briefcase, type: 'text', placeholder: 'Founder, Acme Studio' },
+                          { key: 'name', label: 'Full Name / Business name', icon: User, type: 'text', placeholder: 'Shubham Khurana', onChange: handleNameChange },
+                        ].map(({ key, label, icon: Icon, type, placeholder, onChange }) => (
+                          <div key={key}>
+                            <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--surface-text)' }}>{label}</label>
+                            <div className="relative">
+                              <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--surface-text-2)' }} />
+                              <input
+                                type={type} required value={form[key]} onChange={onChange} placeholder={placeholder}
+                                className="w-full pl-10 pr-4 py-2.5 rounded-lg outline-none transition text-sm focus:ring-2 focus:ring-brand-400 fast-transition"
+                                style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
+                              />
+                            </div>
+                          </div>
+                        ))}
+
+                        {/* Industry → the theme changes as they type; the AI fills the rest. */}
+                        <div>
+                          <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--surface-text)' }}>
+                            Your industry / kya kaam karte hain?
+                          </label>
+                          <div className="relative">
+                            <Store className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--surface-text-2)' }} />
+                            <input
+                              type="text" value={form.industry}
+                              onChange={(e) => setIndustry(e.target.value)}
+                              placeholder="e.g. Dental clinic, Real estate, CA firm"
+                              className="w-full pl-10 pr-10 py-2.5 rounded-lg outline-none transition text-sm focus:ring-2 focus:ring-brand-400 fast-transition"
+                              style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
+                            />
+                            {aiBusy && <Loader2 className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 animate-spin text-brand-500" />}
+                          </div>
+                          {!form.industry.trim() && (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {INDUSTRY_CHIPS.map((c) => (
+                                <button
+                                  key={c} type="button"
+                                  onClick={() => setIndustry(c)}
+                                  className="rounded-full px-2.5 py-1 text-[11px] font-medium transition hover:border-brand-400"
+                                  style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text-2)' }}
+                                >
+                                  {c}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--surface-text)' }}>
+                            Website, card or Instagram link <span className="font-normal" style={{ color: 'var(--surface-text-2)' }}>(optional)</span>
+                          </label>
+                          <div className="flex gap-2">
+                            <div className="relative flex-1">
+                              <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--surface-text-2)' }} />
+                              <input
+                                type="text" inputMode="url" value={form.link}
+                                onChange={(e) => setForm((f) => ({ ...f, link: e.target.value.slice(0, 300) }))}
+                                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); fetchFromLink(); } }}
+                                placeholder="yourwebsite.com or @instagram"
+                                className="w-full pl-10 pr-3 py-2.5 rounded-lg outline-none transition text-sm focus:ring-2 focus:ring-brand-400 fast-transition"
+                                style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
+                              />
+                            </div>
+                            <button
+                              type="button" onClick={fetchFromLink} disabled={aiBusy}
+                              className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-brand-600 to-brand-700 px-3 text-xs font-bold text-white disabled:opacity-60"
+                            >
+                              {aiBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Wand2 className="w-3.5 h-3.5" />} Fetch
+                            </button>
+                          </div>
+                          <p className="text-[11px] mt-1" style={{ color: 'var(--surface-text-2)' }}>AI reads it and fills your details, services and theme.</p>
+                        </div>
+
+                        {ai?.industry && (
+                          <div className="rounded-xl px-3 py-2 text-xs" style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text-2)' }}>
+                            <span className="font-semibold text-brand-500">✨ AI:</span> {ai.industry}
+                            {ai.read?.services?.length ? ` · ${ai.read.services.length} services found` : ''}
+                            {ai.source?.title ? ` · from ${ai.source.title}` : ''}
+                          </div>
+                        )}
+
+                        {[
+                          { key: 'designation', label: 'Designation', icon: Briefcase, type: 'text', placeholder: 'Founder, Acme Studio', onChange: (e) => { setDesignationByUser(true); setForm((f) => ({ ...f, designation: e.target.value })); } },
                           { key: 'phone', label: 'Phone', icon: Phone, type: 'tel', placeholder: '+91 98765 43210' },
                         ].map(({ key, label, icon: Icon, type, placeholder, onChange }, i) => (
                           <motion.div
@@ -350,6 +573,18 @@ const Onboarding = () => {
                             </div>
                           </motion.div>
                         ))}
+
+                        {form.bio && (
+                          <div>
+                            <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--surface-text)' }}>About line <span className="font-normal text-brand-500">✨ AI</span></label>
+                            <textarea
+                              rows={2} value={form.bio}
+                              onChange={(e) => setForm((f) => ({ ...f, bio: e.target.value.slice(0, 300) }))}
+                              className="w-full px-3 py-2 rounded-lg outline-none transition text-sm focus:ring-2 focus:ring-brand-400 resize-none"
+                              style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--surface-text)' }}
+                            />
+                          </div>
+                        )}
 
                         <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, delay: 0.21 }}>
                           <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--surface-text)' }}>Card URL</label>
@@ -376,6 +611,12 @@ const Onboarding = () => {
                             Continue
                           </Button>
                         </motion.div>
+
+                        <div className="lg:hidden pt-2">
+                          <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-brand-500">Your card · live preview</p>
+                          <SmartCardPreview {...previewProps} height={460} />
+                          {lookCaption}
+                        </div>
                       </motion.div>
                     ) : (
                       <motion.div
@@ -388,12 +629,58 @@ const Onboarding = () => {
                       >
                         <SelectedTemplate template={selectedTemplate} />
 
+                        {ai?.look && !lookByUser && (
+                          <p className="-mt-2 text-xs" style={{ color: 'var(--surface-text-2)' }}>
+                            <span className="font-semibold text-brand-500">✨ AI picked this for {ai.industry || 'you'}.</span> {ai.look.reason}
+                          </p>
+                        )}
+                        {ai?.best && allowedThemes && !allowedThemes.includes(ai.best.template) && (
+                          <p className="-mt-2 flex items-start gap-1.5 text-xs" style={{ color: 'var(--surface-text-2)' }}>
+                            <Lock className="mt-0.5 h-3 w-3 shrink-0" />
+                            <span>Best match for your industry: <b>{templateMeta(ai.best.template).name}</b> (on paid plans; you can switch to it after upgrading).</span>
+                          </p>
+                        )}
+
+                        {/* Colours and light / dark of the chosen template. */}
+                        <div className="flex items-center gap-3">
+                          <div className="flex flex-1 flex-wrap gap-2">
+                            {(PALETTES[look.template] || []).map(([pName, swatch], i) => (
+                              <button
+                                key={pName} type="button" title={pName} aria-label={pName}
+                                onClick={() => pickLook({ ...look, palette: i })}
+                                className={`h-7 w-7 rounded-full border-2 transition ${look.palette === i ? 'scale-110 border-brand-500' : 'border-transparent'}`}
+                                style={{ background: swatch, boxShadow: '0 0 0 1px var(--surface-border)' }}
+                              />
+                            ))}
+                          </div>
+                          <div className="flex rounded-lg p-0.5" style={{ background: 'var(--surface-2)' }}>
+                            {[['light', Sun], ['dark', Moon]].map(([m, Icon]) => {
+                              const on = (look.mode || NATIVE_MODE[look.template] || 'light') === m;
+                              return (
+                                <button
+                                  key={m} type="button" title={m === 'light' ? 'Light' : 'Dark'} aria-label={m === 'light' ? 'Light' : 'Dark'}
+                                  onClick={() => pickLook({ ...look, mode: m })}
+                                  className={`rounded-md px-2 py-1 ${on ? 'bg-brand-600 text-white' : ''}`}
+                                  style={on ? undefined : { color: 'var(--surface-text-2)' }}
+                                >
+                                  <Icon className="h-3.5 w-3.5" />
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="lg:hidden">
+                          <SmartCardPreview {...previewProps} height={420} />
+                          {lookCaption}
+                        </div>
+
                         <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                           {TEMPLATE_META.map((t, i) => {
                             const locked = !!allowedThemes && !allowedThemes.includes(t.id);
                             return (
                               <div key={t.id} className="relative">
-                                <TemplateSwatch template={t} name={form.name} index={i} selected={themeId === t.id} onClick={() => (locked ? toast('This template is on a higher plan: Smart AI Card has 3 templates and AI Agent Pro all 10. You can upgrade any time.', { icon: '🔒' }) : setThemeId(t.id))} />
+                                <TemplateSwatch template={t} name={form.name} index={i} selected={themeId === t.id} onClick={() => (locked ? toast('This template is on a higher plan: Smart AI Card has 3 templates and AI Agent Pro all 10. You can upgrade any time.', { icon: '🔒' }) : t.id !== look.template && pickLook({ template: t.id, palette: 0, mode: '' }))} />
                                 {locked && <span className="pointer-events-none absolute right-1 top-1 rounded-full bg-black/70 px-1.5 py-0.5 text-[9px] font-bold text-white">🔒 PRO</span>}
                               </div>
                             );

@@ -1325,6 +1325,36 @@ router.post('/theme', auth, themeLimiter, async (req, res) => {
   }
 });
 
+// ─── POST /api/ai/smart-start  { name, industry, link } → details + the card's look ─────────────
+// Onboarding: the AI guesses what the new user does (from their industry and/or a link: website,
+// Aicardly card, Instagram…) and picks one of the ready looks among the templates their plan
+// allows. Nothing is saved here; onboarding saves it when the card is made.
+const smartStartLimiter = require('express-rate-limit')({
+  windowMs: 10 * 60 * 1000,
+  limit: 30,
+  keyGenerator: (req) => `user:${req.user.userId}`,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { msg: 'Too many tries. Please wait a few minutes.' },
+});
+router.post('/smart-start', auth, smartStartLimiter, async (req, res) => {
+  try {
+    const { PRICING_ENABLED, allowedThemes } = require('../constants/plans');
+    const user = PRICING_ENABLED ? await User.findById(req.user.userId).select('plan planExpiry lifetime email') : null;
+    const allowed = PRICING_ENABLED ? allowedThemes(user) : null;
+    const { name, industry, link } = req.body || {};
+    const r = await require('../services/smartStart').guess({ name, industry, link, allowed });
+    logUsage({ route: 'smart-start', userId: req.user.userId, model: r.model, usage: r.usage });
+    logEvent(req, 'onboarding.smart_start', `AI guessed "${r.industry}" → ${r.look.template} #${r.look.palette} ${r.look.mode}${r.source ? ` from ${r.source.url}` : ''}`, { userId: req.user.userId });
+    const { model, usage, ...out } = r;
+    res.json(out);
+  } catch (err) {
+    if (err.status && err.status < 500) return res.status(err.status).json({ msg: err.message });
+    logEvent(req, 'onboarding.smart_start.error', err.message, { level: 'error', userId: req.user?.userId });
+    res.status(err.status || 500).json({ msg: 'AI could not set up your card right now. Please pick a theme yourself.', detail: String(err.message || '').slice(0, 200) });
+  }
+});
+
 // ─── Cardy: public platform assistant for the marketing site ─────────────────
 // Persona, knowledge and rules all live in constants/chatbotKnowledge.js (built once at startup).
 // The admin panel's "Website chatbot" settings: extra knowledge and the booking link. The prompt
