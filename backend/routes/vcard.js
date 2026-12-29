@@ -96,7 +96,15 @@ router.post('/', [auth, upload.fields([{ name: 'profileImage' }, { name: 'banner
         }
         if (req.body.themeOptions && typeof req.body.themeOptions === 'object') {
             const o = req.body.themeOptions;
-            if (o.palette !== undefined) updateFields['themeOptions.palette'] = Math.max(0, Math.min(4, parseInt(o.palette, 10) || 0));
+            // An AI theme is rebuilt from its seed colours here, so only tokens our code made are stored.
+            if (o.custom && typeof o.custom === 'object') {
+                try {
+                    updateFields['themeOptions.custom'] = require('../services/aiTheme').buildCustom(o.custom);
+                } catch (e) {
+                    return res.status(400).json({ msg: e.message || 'That AI theme could not be saved.' });
+                }
+            }
+            if (o.palette !== undefined) updateFields['themeOptions.palette'] = Math.max(0, Math.min(5, parseInt(o.palette, 10) || 0));
             if (o.mode !== undefined) updateFields['themeOptions.mode'] = ['light', 'dark'].includes(o.mode) ? o.mode : '';
             if (o.counter !== undefined) updateFields['themeOptions.counter'] = !!o.counter;
             if (o.heroBio !== undefined) updateFields['themeOptions.heroBio'] = !!o.heroBio;

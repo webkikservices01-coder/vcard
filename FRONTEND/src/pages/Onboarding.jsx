@@ -93,6 +93,8 @@ const Onboarding = () => {
   // lookByUser: they picked it themselves in step 2, so the AI no longer changes it.
   const [look, setLook] = useState({ template: DEFAULT_TEMPLATE_ID, palette: 0, mode: '' });
   const [lookByUser, setLookByUser] = useState(false);
+  // The brand-new theme the AI designed for them (POST /api/ai/design-theme): { template, mode, custom }.
+  const [aiDesign, setAiDesign] = useState(null);
   const themeId = look.template;
   // Templates the plan unlocks (free trial & Digital Card 1, Smart AI Card 3, AI Agent Pro 10);
   // the rest show a lock. null = everything (pricing switched off).
@@ -173,6 +175,11 @@ const Onboarding = () => {
     if (!industry && !link) return;
     const id = ++aiReq.current;
     setAiBusy(true);
+    // At the same time the AI designs their own theme (colours, fonts, layout) for the business.
+    const designing = axios
+      .post(`${API}/ai/design-theme`, { name: form.name, industry, link }, { headers: headers(), timeout: 60000 })
+      .then((r) => (r.data?.custom?.light ? r.data : null))
+      .catch(() => null);
     try {
       const { data } = await axios.post(`${API}/ai/smart-start`, { name: form.name, industry, link }, { headers: headers(), timeout: 45000 });
       if (id !== aiReq.current) return;
@@ -192,6 +199,11 @@ const Onboarding = () => {
           slug: slugTouched ? f.slug : slugify(name),
         };
       });
+      const design = await designing;
+      if (design && id === aiReq.current) {
+        setAiDesign(design);
+        if (!lookByUser) setLook({ template: design.template, palette: 5, mode: design.mode || '', custom: design.custom });
+      }
       if (!quiet) {
         if (data.source && !data.source.read) toast('Link could not be read fully, so the AI guessed from the link and your industry. Please check the details.', { icon: 'ℹ️', duration: 5000 });
         else toast.success(`AI filled your card${data.industry ? ` for ${data.industry}` : ''}. Check the details below.`);
@@ -291,7 +303,7 @@ const Onboarding = () => {
 
       // The look (palette, light/dark), the about line and the business name.
       await axios.post(`${API}/vcard`, {
-        themeOptions: { palette: look.palette, mode: look.mode || '' },
+        themeOptions: look.palette === 5 && look.custom ? { palette: 5, mode: look.mode || '', custom: look.custom } : { palette: look.palette, mode: look.mode || '' },
         ...(form.company.trim() ? { company: form.company.trim() } : {}),
         ...(form.bio.trim() ? { bio: form.bio.trim() } : {}),
       }, { headers: headers() });
@@ -347,7 +359,9 @@ const Onboarding = () => {
     links: linksFromRead(ai?.read, form.phone.trim()),
     services: ai?.read?.services || [],
   };
-  const lookName = PALETTES[look.template]?.[look.palette]?.[0];
+  const aiLook = look.palette === 5 && look.custom;
+  const lookName = aiLook ? `✨ ${look.custom.name}` : PALETTES[look.template]?.[look.palette]?.[0];
+  const lookReason = aiLook ? look.custom.reason : ai?.look?.reason;
   const lookCaption = (
     <p className="mt-3 text-center text-xs" style={{ color: 'var(--surface-text-2)' }}>
       {aiBusy ? (
@@ -355,7 +369,7 @@ const Onboarding = () => {
       ) : (
         <>
           <span className="font-semibold">{templateMeta(look.template).name} · {lookName}</span>
-          {ai?.look?.reason && !lookByUser ? <span className="block mt-0.5 opacity-80">✨ {ai.look.reason}</span> : null}
+          {lookReason && !lookByUser ? <span className="block mt-0.5 opacity-80">✨ {lookReason}</span> : null}
         </>
       )}
     </p>
@@ -629,9 +643,9 @@ const Onboarding = () => {
                       >
                         <SelectedTemplate template={selectedTemplate} />
 
-                        {ai?.look && !lookByUser && (
+                        {lookReason && !lookByUser && (
                           <p className="-mt-2 text-xs" style={{ color: 'var(--surface-text-2)' }}>
-                            <span className="font-semibold text-brand-500">✨ AI picked this for {ai.industry || 'you'}.</span> {ai.look.reason}
+                            <span className="font-semibold text-brand-500">✨ {aiLook ? `AI designed "${look.custom.name}" for ${ai?.industry || aiDesign?.industry || 'you'}.` : `AI picked this for ${ai?.industry || 'you'}.`}</span> {lookReason}
                           </p>
                         )}
                         {ai?.best && allowedThemes && !allowedThemes.includes(ai.best.template) && (
@@ -644,6 +658,17 @@ const Onboarding = () => {
                         {/* Colours and light / dark of the chosen template. */}
                         <div className="flex items-center gap-3">
                           <div className="flex flex-1 flex-wrap gap-2">
+                            {aiDesign && (
+                              <button
+                                type="button" title={`AI theme: ${aiDesign.custom.name}`} aria-label={`AI theme: ${aiDesign.custom.name}`}
+                                onClick={() => pickLook({ template: aiDesign.template, palette: 5, mode: aiDesign.mode || '', custom: aiDesign.custom })}
+                                className={`flex h-7 items-center gap-1 rounded-full border-2 pl-0.5 pr-2 text-[11px] font-semibold transition ${aiLook ? 'border-brand-500' : 'border-transparent'}`}
+                                style={{ boxShadow: '0 0 0 1px var(--surface-border)', color: 'var(--surface-text)' }}
+                              >
+                                <span className="h-5 w-5 rounded-full" style={{ background: `linear-gradient(135deg, ${aiDesign.custom.seeds.primary}, ${aiDesign.custom.seeds.accent})` }} />
+                                ✨ AI
+                              </button>
+                            )}
                             {(PALETTES[look.template] || []).map(([pName, swatch], i) => (
                               <button
                                 key={pName} type="button" title={pName} aria-label={pName}

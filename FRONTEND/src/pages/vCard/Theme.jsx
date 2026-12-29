@@ -24,7 +24,8 @@ const headers = () => ({ 'x-auth-token': localStorage.getItem('token') });
 
 const lookOf = (card) => {
   const o = card?.themeOptions || {};
-  return { palette: o.palette || 0, mode: o.mode || '', counter: o.counter !== false };
+  // custom: the AI-designed theme (palette 5), kept while other palettes are tried.
+  return { palette: o.palette === 5 && !o.custom ? 0 : o.palette || 0, mode: o.mode || '', counter: o.counter !== false, custom: o.custom || null };
 };
 
 // Template Studio: pick one of the WebCard templates and see it live with the owner's own content.
@@ -88,10 +89,14 @@ const Theme = () => {
   const handleSave = async () => {
     setSaving(true);
     try {
-      await axios.post(`${API}/api/vcard`, { theme: selected, themeOptions: look }, { headers: headers() });
+      const { custom, ...opts } = look;
+      const { data } = await axios.post(`${API}/api/vcard`, { theme: selected, themeOptions: look.palette === 5 && custom ? { ...opts, custom } : opts }, { headers: headers() });
+      // The server rebuilds an AI theme from its colours: keep the copy it stored.
+      const stored = { ...look, custom: data?.card?.themeOptions?.custom || custom };
+      setLook(stored);
       setSaved(selected);
-      setSavedLook(look);
-      if (payload?.card) writeThemeCache({ payload: { ...payload, card: { ...payload.card, theme: selected, themeOptions: look } }, aiPersona });
+      setSavedLook(stored);
+      if (payload?.card) writeThemeCache({ payload: { ...payload, card: { ...payload.card, theme: selected, themeOptions: stored } }, aiPersona });
       window.dispatchEvent(new Event('vcard:data-changed'));
       toast.success('Template saved!');
       setShowPopup(true);
@@ -110,20 +115,26 @@ const Theme = () => {
       toast.error('Set your card link in Vcard Profile first.');
       return;
     }
+    if (look.palette === 5 && dirty) {
+      toast('Save your AI theme first, then preview it on your live card.');
+      return;
+    }
     const target = id || selected;
     const detail = target && (target !== saved || lookDirty) ? { template: target, palette: look.palette, mode: look.mode || undefined } : null;
     window.dispatchEvent(new CustomEvent('card:preview', { detail }));
   };
 
   const meta = templateMeta(selected);
-  const lookDirty = look.palette !== savedLook.palette || look.mode !== savedLook.mode || look.counter !== savedLook.counter;
+  const aiKey = (c) => (c ? JSON.stringify([c.name, c.seeds, c.fonts]) : '');
+  const lookDirty =
+    look.palette !== savedLook.palette || look.mode !== savedLook.mode || look.counter !== savedLook.counter || (look.palette === 5 && aiKey(look.custom) !== aiKey(savedLook.custom));
   const dirty = selected !== saved || lookDirty;
   // Picker and Theme controls share one value: template + palette + mode + counter.
   const choice = { template: selected, ...look };
   const onChoice = (c) => {
     startTransition(() => {
       setSelected(c.template);
-      setLook({ palette: c.palette, mode: c.mode, counter: c.counter ?? look.counter });
+      setLook({ palette: c.palette, mode: c.mode, counter: c.counter ?? look.counter, custom: look.custom });
     });
   };
   const previewTemplate = useDeferredValue(selected);
@@ -169,7 +180,18 @@ const Theme = () => {
                 </span>
               )}
             </div>
-            <AiThemePick key={payload?.card?._id || 'new'} card={payload?.card} allowed={allowedThemes} dark={isDark} onPick={(l) => onChoice({ ...l, counter: look.counter })} />
+            <AiThemePick
+              key={payload?.card?._id || 'new'}
+              card={payload?.card}
+              dark={isDark}
+              current={look.palette === 5 ? look.custom : null}
+              onDesign={(d) =>
+                startTransition(() => {
+                  setSelected(d.template);
+                  setLook({ palette: 5, mode: d.mode, counter: look.counter, custom: d.custom });
+                })
+              }
+            />
             <LiveTemplatePicker value={choice} onChange={(c) => onChoice({ ...c, counter: look.counter })} dark={isDark} allowed={allowedThemes} />
 
             {/* Theme: 5 palettes, Light/Dark, live visitor counter (upstream Theme sheet) */}
@@ -177,9 +199,29 @@ const Theme = () => {
               <div className="mb-4">
                 <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Theme</h3>
                 <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                  {meta?.name} · palette 1 in its own mode is the original design.
+                  {meta?.name} · {look.palette === 5 ? 'AI theme' : 'palette 1 in its own mode is the original design.'}
                 </p>
               </div>
+              {look.custom && (
+                <button
+                  type="button"
+                  onClick={() => setLook({ ...look, palette: 5 })}
+                  aria-pressed={look.palette === 5}
+                  className={`mb-4 flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left cursor-pointer transition-colors ${
+                    look.palette === 5 ? 'border-pink-500 ring-2 ring-pink-500/30' : isDark ? 'border-white/15 hover:bg-white/5' : 'border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <span className="flex -space-x-1.5">
+                    {[look.custom.seeds?.primary, look.custom.seeds?.secondary, look.custom.seeds?.accent].filter(Boolean).map((c) => (
+                      <span key={c} className="h-6 w-6 rounded-full border-2 border-white" style={{ background: c }} />
+                    ))}
+                  </span>
+                  <span className="min-w-0">
+                    <span className={`block text-sm font-semibold truncate ${isDark ? 'text-white' : 'text-slate-900'}`}>✨ {look.custom.name}</span>
+                    <span className={`block text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Your AI theme{look.palette === 5 ? ' · in use' : ' · tap to use'}</span>
+                  </span>
+                </button>
+              )}
               <ThemeControls value={choice} onChange={onChoice} dark={isDark} />
             </div>
           </GlassCard>
@@ -203,7 +245,7 @@ const Theme = () => {
                 style={{ transform: 'translateZ(0)', '--wc-vw': '390px' }}
               >
                 <div className="h-full overflow-y-auto overscroll-contain" style={{ scrollbarWidth: 'none' }}>
-                  <WebCard template={previewTemplate} palette={previewLook.palette} mode={previewLook.mode || undefined} counter={previewLook.counter} data={payload} aiPersona={aiPersona} />
+                  <WebCard template={previewTemplate} palette={previewLook.palette} mode={previewLook.mode || undefined} counter={previewLook.counter} custom={previewLook.custom} data={payload} aiPersona={aiPersona} />
                 </div>
               </div>
             </GlassCard>

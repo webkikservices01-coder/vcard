@@ -58,7 +58,7 @@ export const LiveThumb = memo(function LiveThumb({ template, palette, mode, heig
   }, []);
   const s = w / 390;
   const info = templateInfo(template);
-  const bg = info.palettes[palette][mode || info.native].bg;
+  const bg = (info.palettes[palette] || info.palettes[0])[mode || info.native].bg;
   return (
     <div ref={box} style={{ position: 'relative', height, borderRadius: 14, overflow: 'hidden', background: bg, transform: 'translateZ(0)' }}>
       {seen && w > 0 && (
@@ -85,7 +85,7 @@ export default function LiveTemplatePicker({ value, onChange, dark = false, allo
   // Light/Dark for all thumbnails; starts on the chosen template's look.
   const [mode, setMode] = useState(() => value.mode || templateInfo(value.template)?.native || 'light');
   // Palette shown on each thumbnail (the chosen one keeps the saved palette).
-  const [pal, setPal] = useState(() => TEMPLATES.map((t) => (t.id === value.template ? value.palette : 0)));
+  const [pal, setPal] = useState(() => TEMPLATES.map((t) => (t.id === value.template && value.palette <= 4 ? value.palette : 0)));
 
   const fg = dark ? '#F5F2F4' : '#1A1A1A';
   const muted = dark ? '#B7AEB5' : '#5C5C66';

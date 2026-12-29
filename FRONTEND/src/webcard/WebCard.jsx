@@ -54,9 +54,9 @@ export const nativeModeOf = (id) => templateInfo(resolveTemplate(id))?.native ||
 
 // Only the template (no counter, sheets or viewers), in a palette and mode. Used by the live
 // thumbnails in the template picker; reads the card data WebCard (or applyCard) already set.
-export function TemplateView({ template, palette = 0, mode }) {
+export function TemplateView({ template, palette = 0, mode, custom }) {
   const t = TEMPLATES.find((x) => x.id === resolveTemplate(template));
-  const theme = useMemo(() => buildTheme(t.id, palette, mode || t.native), [t.id, palette, mode, t.native]);
+  const theme = useMemo(() => buildTheme(t.id, palette, mode || t.native, custom), [t.id, palette, mode, t.native, custom]);
   const C = t.Component;
   return (
     <WcThemeCtx.Provider value={theme}>
@@ -83,18 +83,21 @@ function Ready({ onReady }) {
   return null;
 }
 
-export default function WebCard({ template, data, aiPersona, videoRoomUrl, palette, mode, counter, share = false, onReady, ...rest }) {
+// custom: an AI-designed theme (palette 5); defaults to the card's saved themeOptions.custom.
+export default function WebCard({ template, data, aiPersona, videoRoomUrl, palette, mode, counter, custom, share = false, onReady, ...rest }) {
   const id = resolveTemplate(template);
   const t = TEMPLATES.find((x) => x.id === id);
   const payload = data || DEMO_PAYLOAD;
   applyCard(buildCard(payload, { aiPersona, videoRoomUrl }));
 
   const opts = payload.card?.themeOptions || {};
-  const p = Math.max(0, Math.min(4, Number(palette ?? opts.palette ?? 0) || 0));
+  const ai = custom ?? opts.custom;
+  let p = Math.max(0, Math.min(5, Number(palette ?? opts.palette ?? 0) || 0));
+  if (p === 5 && !(ai && ai.light && ai.dark)) p = 0;
   const m = mode || opts.mode || t.native;
   const showCounter = (counter ?? opts.counter ?? true) && !!payload.card?.username;
-  const theme = useMemo(() => buildTheme(t.id, p, m), [t.id, p, m]);
-  const T = tokensFor(t.id, p, m);
+  const theme = useMemo(() => buildTheme(t.id, p, m, p === 5 ? ai : null), [t.id, p, m, ai]);
+  const T = tokensFor(t.id, p, m, ai);
 
   const root = useRef(null);
   useReelCarousel(root);

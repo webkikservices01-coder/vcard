@@ -11906,15 +11906,16 @@ function fromHsl(h, s, l, a = 1) {
 		a
 	};
 }
-function buildTheme(id, p = 0, mode) {
+function buildTheme(id, p = 0, mode, custom) {
 	const info = templateInfo(id);
 	const M = META[id];
 	if (!info || !M) return null;
 	const m = mode || info.native;
-	if (p === 0 && m === info.native) return null;
-	const key = `${id}-${p}-${m}`;
+	const ai = isCustom(p, custom);
+	if (!ai && p === 0 && m === info.native) return null;
+	const key = ai ? `${id}-ai${hashStr(JSON.stringify([custom[m], custom.fonts]))}-${m}` : `${id}-${p > 4 ? 0 : p}-${m}`;
 	if (THEMES.has(key)) return THEMES.get(key);
-	const T = info.palettes[p][m];
+	const T = ai ? custom[m] : info.palettes[p > 4 ? 0 : p][m];
 	const H = (c) => toHsl(parse(c));
 	const th = {
 		key,
@@ -11934,8 +11935,10 @@ function buildTheme(id, p = 0, mode) {
 		tBgRgb: parse(T.bg)
 	};
 	th.map = (c) => mapColor(th, c);
+	if (ai && custom.fonts) th.fonts = custom.fonts;
 	THEMES.set(key, th);
 	injectPseudo(th);
+	injectFonts(th);
 	return th;
 }
 function neutralL(th, l) {
@@ -12009,6 +12012,7 @@ function themeStyle(th, style, ctx) {
 		const v = style[k];
 		s[k] = typeof v === "string" ? mapStr(th, v) : v;
 	}
+	if (th.fonts && typeof s.fontFamily === "string") s.fontFamily = mapFont(th, s.fontFamily);
 	const bc = firstColor(s.background || s.backgroundColor || s.backgroundImage);
 	let bg = ctx.bg;
 	if (bc && bc.a >= .6) bg = over(bc, ctx.bg);
@@ -12081,6 +12085,22 @@ function themeTree(th, el) {
 		color: parse(th.map(el.props.style && el.props.style.color || "#111111"))
 	});
 }
+function mapFont(th, ff) {
+	if (/JetBrains Mono|monospace/i.test(ff)) return ff;
+	const f = /^\s*['"]?Inter\b/i.test(ff) ? th.fonts.body : th.fonts.display;
+	return f ? `'${f}', ${ff}` : ff;
+}
+function injectFonts(th) {
+	if (typeof globalThis.__wcDoc === "undefined" || !th.fonts) return;
+	const fams = [...new Set([th.fonts.display, th.fonts.body].filter(Boolean))];
+	const id = "wcf-" + fams.join("-").replace(/\W+/g, "");
+	if (!fams.length || globalThis.__wcDoc.getElementById(id)) return;
+	const el = globalThis.__wcDoc.createElement("link");
+	el.id = id;
+	el.rel = "stylesheet";
+	el.href = `https://fonts.googleapis.com/css2?${fams.map((f) => `family=${f.replace(/ /g, "+")}:wght@400;500;600;700;800`).join("&")}&display=swap`;
+	globalThis.__wcDoc.head.appendChild(el);
+}
 function injectPseudo(th) {
 	if (typeof globalThis.__wcDoc === "undefined") return;
 	const id = "wct-" + th.key;
@@ -12091,7 +12111,7 @@ function injectPseudo(th) {
 	el.textContent = rules;
 	globalThis.__wcDoc.head.appendChild(el);
 }
-var import_react$11, META, templateInfo, tokensFor, clamp, fmt, lum, ratio, over, mixRgb, hueDist, THEMES, COLOR_RE, mapStr;
+var import_react$11, META, templateInfo, isCustom, tokensFor, hashStr, clamp, fmt, lum, ratio, over, mixRgb, hueDist, THEMES, COLOR_RE, mapStr;
 var init_themeTree = __esmMin((() => {
 	import_react$11 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_palettes();
@@ -12209,10 +12229,17 @@ var init_themeTree = __esmMin((() => {
 		}
 	};
 	templateInfo = (id) => palettes_default.find((t) => t.id === id);
-	tokensFor = (id, p = 0, mode) => {
+	isCustom = (p, custom) => p === 5 && custom && custom.light && custom.dark;
+	tokensFor = (id, p = 0, mode, custom) => {
 		const t = templateInfo(id);
 		const m = mode || t.native;
-		return t.palettes[p][m];
+		if (isCustom(p, custom)) return custom[m];
+		return t.palettes[p > 4 ? 0 : p][m];
+	};
+	hashStr = (s) => {
+		let h = 0;
+		for (let i = 0; i < s.length; i++) h = h * 31 + s.charCodeAt(i) | 0;
+		return (h >>> 0).toString(36);
 	};
 	clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 	fmt = ({ r, g, b, a }) => a >= 1 ? "#" + [
@@ -15772,6 +15799,67 @@ function liveFrame(frames, live, props) {
 		...props && props.dark && dark ? { t: dark.t } : {}
 	};
 }
+function usePlainEdges(src) {
+	const [seen, setSeen] = (0, import_react$7.useState)(null);
+	(0, import_react$7.useEffect)(() => {
+		if (!src || typeof globalThis.__wcWin === "undefined" || plainCache.has(src)) return void 0;
+		let live = true;
+		const img = new globalThis.__wcImage();
+		img.crossOrigin = "anonymous";
+		img.onload = () => {
+			let out = null;
+			try {
+				const n = 48;
+				const c = globalThis.__wcDoc.createElement("canvas");
+				c.width = n;
+				c.height = n;
+				const g = c.getContext("2d");
+				g.drawImage(img, 0, 0, n, n);
+				const d = g.getImageData(0, 0, n, n).data;
+				const px = [];
+				for (let i = 0; i < n; i += 1) for (const [x, y] of [
+					[0, i],
+					[47, i],
+					[i, 0],
+					[i, 47]
+				]) {
+					const k = (y * n + x) * 4;
+					px.push(d[k + 3] < 40 ? [
+						255,
+						255,
+						255
+					] : [
+						d[k],
+						d[k + 1],
+						d[k + 2]
+					]);
+				}
+				const avg = [
+					0,
+					1,
+					2
+				].map((j) => Math.round(px.reduce((a, p) => a + p[j], 0) / px.length));
+				if (px.filter((p) => Math.abs(p[0] - avg[0]) + Math.abs(p[1] - avg[1]) + Math.abs(p[2] - avg[2]) > 36).length / px.length < .04) out = `rgb(${avg.join(",")})`;
+			} catch {
+				out = null;
+			}
+			plainCache.set(src, out);
+			if (live) setSeen({
+				src,
+				value: out
+			});
+		};
+		img.onerror = () => {
+			plainCache.set(src, null);
+		};
+		img.src = src;
+		return () => {
+			live = false;
+		};
+	}, [src]);
+	if (!src) return null;
+	return seen && seen.src === src ? seen.value : plainCache.get(src) || null;
+}
 function ImageSlot({ id, placeholder, shape, radius, style }) {
 	const m = String(id || "").replace(/-(full|hero|small|chat|dark)(?=-|$)/, "").match(KEY_RE);
 	let src = null;
@@ -15782,6 +15870,7 @@ function ImageSlot({ id, placeholder, shape, radius, style }) {
 		else if (m[2] !== void 0) src = CARD.projects?.[+m[2]]?.image;
 	}
 	const r = shape === "circle" ? "50%" : shape === "rounded" ? `${radius || 8}px` : void 0;
+	const plain = usePlainEdges(m && m[1] === "av" ? src : null);
 	const letters = m && m[1] === "av" ? CARD.initials : m && m[1] === "logo" ? (CARD.company || CARD.fullName || "").charAt(0).toUpperCase() : "";
 	const showInitials = !src && !!letters;
 	if (m && m[1] === "cover" && src) {
@@ -15812,8 +15901,9 @@ function ImageSlot({ id, placeholder, shape, radius, style }) {
 			style: {
 				width: "100%",
 				height: "100%",
-				objectFit: "cover",
-				objectPosition: /mshots/.test(src) ? "top" : m && m[1] === "av" ? "center 22%" : void 0,
+				objectFit: plain ? "contain" : "cover",
+				background: plain || void 0,
+				objectPosition: plain ? "center" : /mshots/.test(src) ? "top" : m && m[1] === "av" ? "center 22%" : void 0,
 				display: "block"
 			}
 		}) : showInitials ? /* @__PURE__ */ (0, import_jsx_runtime$7.jsx)("span", {
@@ -17514,7 +17604,7 @@ function DocList({ files, boxStyle }) {
 		})
 	});
 }
-var import_react$7, import_jsx_runtime$7, DCLogic, VIDEO_CHIP, AI_CALL_CHIP, AI_VIDEO_CHIP, API, store, newSessionId, chipBtn, toolBtn, CALL_ICONS, CARD_KIND, WcThemeCtx, KEY_RE, EMBED_BASE, IG_W, reelStore, openReel, closeReel, rowStep, pauseRow, isPdfUrl, openLink, statLink, pdfStore, openPdf, enquire, enquireLabel, serviceLink, DOC_ICON, docKind, fmtSize;
+var import_react$7, import_jsx_runtime$7, DCLogic, VIDEO_CHIP, AI_CALL_CHIP, AI_VIDEO_CHIP, API, store, newSessionId, chipBtn, toolBtn, CALL_ICONS, CARD_KIND, WcThemeCtx, KEY_RE, plainCache, EMBED_BASE, IG_W, reelStore, openReel, closeReel, rowStep, pauseRow, isPdfUrl, openLink, statLink, pdfStore, openPdf, enquire, enquireLabel, serviceLink, DOC_ICON, docKind, fmtSize;
 var init_dc_runtime = __esmMin((() => {
 	import_react$7 = /* @__PURE__ */ __toESM(require_react(), 1);
 	init_speech();
@@ -17588,6 +17678,7 @@ var init_dc_runtime = __esmMin((() => {
 	};
 	WcThemeCtx = (0, import_react$7.createContext)(null);
 	KEY_RE = /^t\d+-(av|logo|cover|proj-(\d+))/;
+	plainCache = /* @__PURE__ */ new Map();
 	EMBED_BASE = {
 		instagram: 326,
 		facebook: 320
@@ -34676,7 +34767,7 @@ function Ready({ onReady }) {
 	}, [onReady]);
 	return null;
 }
-function WebCard({ template, data, aiPersona, videoRoomUrl, palette, mode, counter, share = false, onReady, ...rest }) {
+function WebCard({ template, data, aiPersona, videoRoomUrl, palette, mode, counter, custom, share = false, onReady, ...rest }) {
 	const id = resolveTemplate(template);
 	const t = TEMPLATES.find((x) => x.id === id);
 	const payload = data || DEMO_PAYLOAD;
@@ -34685,15 +34776,18 @@ function WebCard({ template, data, aiPersona, videoRoomUrl, palette, mode, count
 		videoRoomUrl
 	}));
 	const opts = payload.card?.themeOptions || {};
-	const p = Math.max(0, Math.min(4, Number(palette ?? opts.palette ?? 0) || 0));
+	const ai = custom ?? opts.custom;
+	let p = Math.max(0, Math.min(5, Number(palette ?? opts.palette ?? 0) || 0));
+	if (p === 5 && !(ai && ai.light && ai.dark)) p = 0;
 	const m = mode || opts.mode || t.native;
 	const showCounter = (counter ?? opts.counter ?? true) && !!payload.card?.username;
-	const theme = (0, import_react$6.useMemo)(() => buildTheme(t.id, p, m), [
+	const theme = (0, import_react$6.useMemo)(() => buildTheme(t.id, p, m, p === 5 ? ai : null), [
 		t.id,
 		p,
-		m
+		m,
+		ai
 	]);
-	const T = tokensFor(t.id, p, m);
+	const T = tokensFor(t.id, p, m, ai);
 	const root = (0, import_react$6.useRef)(null);
 	useReelCarousel(root);
 	const stats = useVisitorStats(showCounter);

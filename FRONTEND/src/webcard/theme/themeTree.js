@@ -19,10 +19,15 @@ export const META = {
 };
 
 export const templateInfo = (id) => PALETTES.find((t) => t.id === id);
-export const tokensFor = (id, p = 0, mode) => {
+// Palette 5 = the card's AI-designed theme (themeOptions.custom: { name, fonts, light, dark }).
+export const AI_PALETTE = 5;
+const isCustom = (p, custom) => p === AI_PALETTE && custom && custom.light && custom.dark;
+export const tokensFor = (id, p = 0, mode, custom) => {
   const t = templateInfo(id); const m = mode || t.native;
-  return t.palettes[p][m];
+  if (isCustom(p, custom)) return custom[m];
+  return t.palettes[(p > 4 ? 0 : p)][m];
 };
+const hashStr = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 
 /* ---------- colour maths ---------- */
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -57,14 +62,15 @@ const hueDist = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 36
 
 /* ---------- theme ---------- */
 const THEMES = new Map();
-export function buildTheme(id, p = 0, mode) {
+export function buildTheme(id, p = 0, mode, custom) {
   const info = templateInfo(id); const M = META[id];
   if (!info || !M) return null;
   const m = mode || info.native;
-  if (p === 0 && m === info.native) return null; // original design
-  const key = `${id}-${p}-${m}`;
+  const ai = isCustom(p, custom);
+  if (!ai && p === 0 && m === info.native) return null; // original design
+  const key = ai ? `${id}-ai${hashStr(JSON.stringify([custom[m], custom.fonts]))}-${m}` : `${id}-${(p > 4 ? 0 : p)}-${m}`;
   if (THEMES.has(key)) return THEMES.get(key);
-  const T = info.palettes[p][m];
+  const T = ai ? custom[m] : info.palettes[(p > 4 ? 0 : p)][m];
   const H = (c) => toHsl(parse(c));
   const th = {
     key, pfx: M.pfx, cache: new Map(),
@@ -73,8 +79,10 @@ export function buildTheme(id, p = 0, mode) {
     tBgRgb: parse(T.bg),
   };
   th.map = (c) => mapColor(th, c);
+  if (ai && custom.fonts) th.fonts = custom.fonts;
   THEMES.set(key, th);
   injectPseudo(th);
+  injectFonts(th);
   return th;
 }
 
@@ -117,6 +125,7 @@ function fixContrast(fg, bg) {
 function themeStyle(th, style, ctx) {
   const s = {};
   for (const k in style) { const v = style[k]; s[k] = typeof v === 'string' ? mapStr(th, v) : v; }
+  if (th.fonts && typeof s.fontFamily === 'string') s.fontFamily = mapFont(th, s.fontFamily);
   const bgRaw = s.background || s.backgroundColor || s.backgroundImage;
   const bc = firstColor(bgRaw);
   let bg = ctx.bg;
@@ -165,6 +174,23 @@ export function themeTree(th, el) {
   const bg = parse(firstColor(el.props.style && (el.props.style.background || el.props.style.backgroundColor)) ? fmt(firstColor(el.props.style.background || el.props.style.backgroundColor)) : '#FFFFFF');
   const start = { bg: parse(th.map(fmt(bg))), color: parse(th.map(el.props.style && el.props.style.color || '#111111')) };
   return walk(th, root, start);
+}
+
+// AI themes: the template's heading fonts become the theme's display font, Inter its body font
+// (the code font of Dev Terminal stays, it is that layout's identity).
+function mapFont(th, ff) {
+  if (/JetBrains Mono|monospace/i.test(ff)) return ff;
+  const f = /^\s*['"]?Inter\b/i.test(ff) ? th.fonts.body : th.fonts.display;
+  return f ? `'${f}', ${ff}` : ff;
+}
+function injectFonts(th) {
+  if (typeof document === 'undefined' || !th.fonts) return;
+  const fams = [...new Set([th.fonts.display, th.fonts.body].filter(Boolean))];
+  const id = 'wcf-' + fams.join('-').replace(/\W+/g, '');
+  if (!fams.length || document.getElementById(id)) return;
+  const el = document.createElement('link'); el.id = id; el.rel = 'stylesheet';
+  el.href = `https://fonts.googleapis.com/css2?${fams.map((f) => `family=${f.replace(/ /g, '+')}:wght@400;500;600;700;800`).join('&')}&display=swap`;
+  document.head.appendChild(el);
 }
 
 function injectPseudo(th) {

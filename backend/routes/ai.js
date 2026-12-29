@@ -1355,6 +1355,28 @@ router.post('/smart-start', auth, smartStartLimiter, async (req, res) => {
   }
 });
 
+// ─── POST /api/ai/design-theme  { industry, link, vibe, avoid[] } → a brand-new AI theme ────────
+// Template Studio / onboarding: the AI designs the card's own colours, fonts, light/dark and
+// layout for the business. Nothing is saved here; the page saves it as themeOptions.custom.
+router.post('/design-theme', auth, smartStartLimiter, async (req, res) => {
+  try {
+    const { PRICING_ENABLED, allowedThemes } = require('../constants/plans');
+    const user = PRICING_ENABLED ? await User.findById(req.user.userId).select('plan planExpiry lifetime email') : null;
+    const allowed = PRICING_ENABLED ? allowedThemes(user) : null;
+    const card = await vCard.findOne({ userId: req.user.userId }).select('personalInfo').lean().catch(() => null);
+    const { name, industry, link, vibe, avoid } = req.body || {};
+    const r = await require('../services/aiTheme').design({ name, industry, link, vibe, card, allowed, avoid: Array.isArray(avoid) ? avoid : [] });
+    logUsage({ route: 'design-theme', userId: req.user.userId, model: r.model, usage: r.usage });
+    logEvent(req, 'theme.ai_design', `AI designed "${r.custom.name}" on ${r.template} (${r.mode}) for "${r.industry}"`, { userId: req.user.userId });
+    const { model, usage, ...out } = r;
+    res.json(out);
+  } catch (err) {
+    if (err.status && err.status < 500) return res.status(err.status).json({ msg: err.message });
+    logEvent(req, 'theme.ai_design.error', err.message, { level: 'error', userId: req.user?.userId });
+    res.status(500).json({ msg: 'AI could not design a theme right now. Please try again.', detail: String(err.message || '').slice(0, 200) });
+  }
+});
+
 // ─── Cardy: public platform assistant for the marketing site ─────────────────
 // Persona, knowledge and rules all live in constants/chatbotKnowledge.js (built once at startup).
 // The admin panel's "Website chatbot" settings: extra knowledge and the booking link. The prompt

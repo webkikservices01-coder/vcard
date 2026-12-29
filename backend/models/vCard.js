@@ -11,7 +11,10 @@ const vCardSchema = new mongoose.Schema({
     // Look of the chosen template: one of its 5 colour palettes, light/dark ('' = the template's
     // own mode), and whether the live visitor counter shows on the card.
     themeOptions: {
-        palette: { type: Number, default: 0, min: 0, max: 4 },
+        // 0-4: the template's ready palettes; 5: the AI-designed theme in `custom`.
+        palette: { type: Number, default: 0, min: 0, max: 5 },
+        // AI theme (services/aiTheme.buildCustom): name, seeds, fonts and light/dark tokens.
+        custom:  { type: Object, default: undefined },
         mode:    { type: String, enum: ['', 'light', 'dark'], default: '' },
         counter: { type: Boolean, default: true },
         // false: the short bio under the name is left out (it still shows in the Profile section).

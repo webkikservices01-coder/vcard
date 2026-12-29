@@ -136,13 +136,13 @@ Rules:
 - look: the best choice among ONLY these allowed templates: ALLOWED. Pick the palette whose colour fits the industry (e.g. clinic → green/teal/blue, law → navy/burgundy, beauty → rose/berry, luxury → gold, tech → violet/cyan). mode: light or dark, whichever suits the industry. name: a 2-3 word name for the look; reason: max 14 words on why it fits.`;
 
 // OpenAI first when its key is set (fast, JSON mode), else the configured AI (NVIDIA / Claude).
-async function askJson(system, user) {
+async function askJson(system, user, opts = {}) {
   if (process.env.OPENAI_API_KEY) {
     try {
       const model = process.env.OPENAI_TEXT_MODEL || process.env.OPENAI_SCAN_MODEL || 'gpt-4.1-mini';
       const { data } = await axios.post(
         'https://api.openai.com/v1/chat/completions',
-        { model, max_tokens: 1200, temperature: 0.3, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] },
+        { model, max_tokens: 1200, temperature: opts.temperature ?? 0.3, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] },
         { headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, timeout: 30000 },
       );
       return { text: data.choices?.[0]?.message?.content || '', model: data.model || model, usage: { input_tokens: data.usage?.prompt_tokens || 0, output_tokens: data.usage?.completion_tokens || 0 } };
@@ -233,4 +233,4 @@ async function guess({ name, industry, link, allowed }) {
   };
 }
 
-module.exports = { guess, readLink, CATALOG };
+module.exports = { guess, readLink, askJson, CATALOG };

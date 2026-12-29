@@ -43,7 +43,7 @@ export default function SmartCardPreview({ look, name, designation, company, bio
         style={{ height, transform: 'translateZ(0)', scrollbarWidth: 'none' }}
       >
         <Suspense fallback={spinner}>
-          <WebCard key={`${look.template}`} template={look.template} palette={look.palette} mode={look.mode || undefined} data={data} counter={false} />
+          <WebCard key={`${look.template}`} template={look.template} palette={look.palette} mode={look.mode || undefined} custom={look.custom} data={data} counter={false} />
         </Suspense>
       </div>
     </div>
