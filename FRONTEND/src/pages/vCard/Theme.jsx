@@ -16,6 +16,7 @@ import { ThemeControls } from '../../webcard/components/ThemeSheet';
 import { templateIdOf, templateMeta } from '../../webcard/templates/TemplatePicker';
 import { readThemeCache, writeThemeCache, loadThemeStudio } from '../../utils/themeStudioCache';
 import FreePlanNotice from '../../components/FreePlanNotice';
+import AiThemePick from '../../components/AiThemePick';
 import { PRICING_ENABLED } from '../../utils/plan';
 
 const API = import.meta.env.VITE_API_URL;
@@ -168,6 +169,7 @@ const Theme = () => {
                 </span>
               )}
             </div>
+            <AiThemePick key={payload?.card?._id || 'new'} card={payload?.card} allowed={allowedThemes} dark={isDark} onPick={(l) => onChoice({ ...l, counter: look.counter })} />
             <LiveTemplatePicker value={choice} onChange={(c) => onChoice({ ...c, counter: look.counter })} dark={isDark} allowed={allowedThemes} />
 
             {/* Theme: 5 palettes, Light/Dark, live visitor counter (upstream Theme sheet) */}
