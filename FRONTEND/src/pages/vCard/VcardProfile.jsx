@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Upload, Copy, Save, UserCircle, 
-  Mic, Sparkles, CheckCheck, Radio, 
+  Mic, Sparkles, CheckCheck, 
   Image as ImageIcon, Loader2, Trash2, X 
 } from 'lucide-react';
 import axios from 'axios';
@@ -12,7 +12,6 @@ import ActionPopup from '../../components/ActionPopup';
 import VoiceFillAssistant from '../../components/VoiceFillAssistant';
 import { useNavigate } from 'react-router-dom';
 import { usePlan, hasVoiceFill } from '../../utils/plan';
-import MeshBackground from '../../components/ui/MeshBackground';
 import LiveCardPreview from '../../components/LiveCardPreview';
 import ScanCard from '../../components/ScanCard';
 import { useTheme } from '../../context/ThemeContext';
@@ -33,11 +32,6 @@ const zoomHeaderVariant = {
     y: 0,
     transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
   },
-};
-
-const tapCompression = {
-  scale: 0.97,
-  transition: { duration: 0.15, ease: 'easeOut' },
 };
 
 const VcardProfile = () => {
@@ -336,65 +330,54 @@ const VcardProfile = () => {
 
   return (
     <>
-      <div className={`w-full max-w-7xl mx-auto space-y-8 pb-16 transition-colors duration-500 ${
+      <div className={`w-full max-w-7xl mx-auto space-y-6 pb-16 transition-colors duration-500 ${
         isDark ? 'text-slate-100 selection:bg-[#E70C65] selection:text-white' : 'text-slate-900 selection:bg-[#E70C65] selection:text-white'
       }`}>
         <style>{`
           .clean-glass {
-            background: ${isDark ? 'rgba(11, 15, 25, 0.75)' : '#ffffff'};
-            border: 1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(231, 12, 101, 0.12)'};
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: ${isDark ? '0 15px 35px rgba(0, 0, 0, 0.4)' : '0 15px 35px rgba(231, 12, 101, 0.04)'};
+            background: var(--surface-1);
+            border: 1px solid ${isDark ? 'rgba(255,255,255,0.08)' : '#e5e6eb'};
+            box-shadow: 0 2px 3px rgba(35, 42, 68, 0.03);
           }
           .cyber-input {
-            background: ${isDark ? 'rgba(255, 255, 255, 0.03)' : '#faf8fa'};
-            border: 1px solid ${isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(231, 12, 101, 0.18)'};
-            color: ${isDark ? '#f8fafc' : '#0f172a'};
-            transition: all 0.25s ease;
+            background: ${isDark ? 'rgba(255,255,255,0.03)' : '#ffffff'};
+            border: 1px solid ${isDark ? 'rgba(255,255,255,0.12)' : '#dadde5'};
+            color: ${isDark ? '#f8fafc' : '#1e202c'};
+            border-radius: 9px;
+            transition: border-color .15s, box-shadow .15s;
           }
           .cyber-input:focus {
-            border-color: #E70C65;
-            box-shadow: 0 0 16px rgba(231, 12, 101, 0.2);
-            background: ${isDark ? 'rgba(255, 255, 255, 0.06)' : '#ffffff'};
+            border-color: #cf3570;
+            box-shadow: 0 0 0 3px ${isDark ? 'rgba(200,17,85,0.25)' : '#fff0f6'};
           }
         `}</style>
 
-        <motion.div variants={zoomHeaderVariant} initial="hidden" animate="visible">
-          <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-[#E70C65] via-[#cf0a55] to-[#9F1C44] p-7 sm:p-8 text-white shadow-xl shadow-[#E70C65]/20 border border-white/20">
-            <MeshBackground className="opacity-30" />
-            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-2 backdrop-blur-md shadow-sm">
-                  <Sparkles className="w-3.5 h-3.5 text-yellow-300 animate-pulse" /> Live Profile Studio
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                  Identity & Visuals
-                </h1>
-                <p className="text-xs sm:text-sm mt-1 text-pink-100 font-medium">
-                  Update your contact avatar, card background surface, and custom routing link.
-                </p>
-              </div>
-
-              {hasVoiceFill(plan) && (
-                <motion.button
-                  whileHover={{ scale: 1.04 }} 
-                  whileTap={tapCompression}
-                  type="button"
-                  onClick={() => setShowVoiceFill(true)}
-                  className="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-[#9F1C44] text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow-lg hover:bg-slate-50 transition-all cursor-pointer"
-                >
-                  <Mic className="w-4 h-4 animate-pulse text-[#E70C65]" />
-                  <span>Fill with Voice</span>
-                </motion.button>
-              )}
-            </div>
+        <motion.div variants={zoomHeaderVariant} initial="hidden" animate="visible" className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight leading-tight" style={{ color: 'var(--surface-text)', letterSpacing: '-1px' }}>
+              Profile details
+            </h1>
+            <p className="mt-1 text-[13px] sm:text-sm" style={{ color: 'var(--surface-text-2)' }}>
+              Choose what people see on your digital card.
+            </p>
           </div>
+
+          {hasVoiceFill(plan) && (
+            <button
+              type="button"
+              onClick={() => setShowVoiceFill(true)}
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-[10px] border px-4 py-2.5 text-[13px] font-bold transition-colors hover:bg-[#fff1f6] dark:hover:bg-[#c81155]/15 cursor-pointer"
+              style={{ background: 'var(--surface-1)', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#dfe1e8', color: 'var(--surface-text)' }}
+            >
+              <Mic className="w-4 h-4 text-[#c81155]" />
+              <span>Fill with Voice</span>
+            </button>
+          )}
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-12 items-start">
           <div className="lg:col-span-7">
-            <div className="clean-glass rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div className="clean-glass rounded-[17px] p-5 sm:p-[25px]">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <ScanCard compact />
                 <p className="-mt-3 text-[11px]" style={{ color: 'var(--surface-text-2)' }} aria-live="polite">
@@ -658,7 +641,7 @@ const VcardProfile = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#E70C65]/30 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-[10px] bg-[#c81155] px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#a20743] disabled:opacity-70 cursor-pointer"
                   >
                     {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                     <span>{saving ? 'Deploying…' : 'Save & Deploy'}</span>
@@ -668,17 +651,13 @@ const VcardProfile = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 sticky top-24 space-y-4">
-            <div className="clean-glass rounded-3xl p-5 shadow-2xl">
-              <div className="flex items-center justify-between mb-2 px-2">
-                <div className="flex items-center gap-2">
-                  <Radio className="w-3.5 h-3.5 text-[#ff6b9d] animate-pulse" />
-                  <span className={`text-xs font-bold uppercase tracking-wider ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                    Your Live Card
-                  </span>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                  Updates as you type
+          <div className="lg:col-span-5 lg:sticky lg:top-[140px] space-y-4">
+            <div>
+              <div className="flex items-center justify-between mb-4 px-1">
+                <h2 className="text-[17px] font-bold tracking-tight" style={{ color: 'var(--surface-text)' }}>Card preview</h2>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#157459] dark:text-emerald-400">
+                  <span className="h-[7px] w-[7px] rounded-full bg-[#1fba89]" aria-hidden="true" />
+                  Live updates
                 </span>
               </div>
 
@@ -695,7 +674,7 @@ const VcardProfile = () => {
               />
 
               <p className={`text-center text-[11px] mt-2 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                This is your real card with your template and colours. Scroll inside to see every section.
+                Your real card, with your template and colours. Scroll inside to see every section.
               </p>
             </div>
           </div>

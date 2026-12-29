@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Home, UserCircle, LifeBuoy, CreditCard, Receipt, LogOut,
-  ChevronDown, Bot, X, Send, PartyPopper
+  ChevronDown, Bot, X, Send, PartyPopper, PanelLeftClose, PanelLeftOpen
 } from 'lucide-react';
 import { hasCardAi, PRICING_ENABLED } from '../utils/plan';
 import Logo from './ui/Logo';
@@ -26,7 +26,7 @@ const mainItems = [
   { name: 'Support',      icon: LifeBuoy,   path: '/dashboard/support' },
 ];
 
-const NavPill = ({ active, children, delay = 0, ...props }) => (
+const NavPill = ({ active, children, delay = 0, collapsed = false, ...props }) => (
   <motion.div 
     initial={{ opacity: 0, scale: 0.90, x: -20 }}
     animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -48,7 +48,7 @@ const NavPill = ({ active, children, delay = 0, ...props }) => (
       whileHover={{ scale: 1.01, x: 4 }}
       whileTap={{ scale: 0.98 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative z-10 flex items-center space-x-3.5 px-3.5 py-3 rounded-xl text-sm font-medium cursor-pointer transition-colors ${
+      className={`relative z-10 flex items-center space-x-3.5 px-3.5 py-3 rounded-xl text-sm font-medium cursor-pointer transition-colors ${collapsed ? 'lg:justify-center lg:space-x-0 lg:px-0' : ''} ${
         active ? 'text-white font-semibold shadow-sm' : 'hover:bg-brand-500/10'
       }`}
       style={!active ? { color: 'var(--surface-text-2)' } : undefined}
@@ -63,6 +63,18 @@ const Sidebar = ({ isOpen, onClose, userPlan }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [isAiOpen, setIsAiOpen] = useState(location.pathname.includes('/dashboard/vcard/ai'));
+  // Desktop only: shrink the sidebar to icons. Remembered on this device.
+  const [collapsed, setCollapsed] = useState(() => {
+    try { return localStorage.getItem('sidebarCollapsed') === '1'; } catch { return false; }
+  });
+  const toggleCollapsed = () => {
+    setCollapsed((c) => {
+      try { localStorage.setItem('sidebarCollapsed', c ? '0' : '1'); } catch { /* ignore */ }
+      return !c;
+    });
+  };
+  // Labels hide only on desktop when collapsed; the phone menu always shows them.
+  const hideLg = collapsed ? 'lg:hidden' : '';
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -94,7 +106,7 @@ const Sidebar = ({ isOpen, onClose, userPlan }) => {
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className={`
-          fixed lg:sticky top-0 inset-y-0 left-0 z-40 w-68 glass rounded-none lg:rounded-r-2xl
+          fixed lg:sticky top-0 inset-y-0 left-0 z-40 w-68 ${collapsed ? 'lg:w-[84px]' : ''} transition-[width] duration-300 glass rounded-none lg:rounded-r-2xl
           flex flex-col h-screen shrink-0 overflow-y-auto border-r
           ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
         `}
@@ -102,42 +114,51 @@ const Sidebar = ({ isOpen, onClose, userPlan }) => {
         style={{ background: 'var(--surface-1)', borderColor: 'var(--surface-border)' }}
       >
         {/* Logo Header */}
-        <div className="h-20 flex items-center justify-between px-6 shrink-0" style={{ borderBottom: '1px solid var(--surface-border)' }}>
-          <Logo size={32} to="/dashboard" />
+        <div className={`h-20 flex items-center justify-between px-6 shrink-0 ${collapsed ? 'lg:justify-center lg:px-2' : ''}`} style={{ borderBottom: '1px solid var(--surface-border)' }}>
+          <Logo size={32} to="/dashboard" className={collapsed ? 'lg:hidden' : ''} />
+          {collapsed && <Logo size={32} to="/dashboard" showWordmark={false} className="hidden lg:flex" />}
           <IconButton onClick={onClose} title="Close menu" size="sm" className="lg:hidden hover:text-brand-500">
             <X className="w-5 h-5" />
           </IconButton>
         </div>
 
         {/* Navigation Section with Clean Spacing */}
-        <nav className="flex-1 px-4 py-5 space-y-2 overflow-y-auto">
-          <Link to="/dashboard" onClick={onClose} className="block">
-            <NavPill active={isActive('/dashboard')} delay={0.05}>
-              <Home className="w-4 h-4 shrink-0" />
-              <span>Dashboard</span>
+        <nav className={`flex-1 px-4 py-5 space-y-2 overflow-y-auto ${collapsed ? 'lg:px-3' : ''}`}>
+          <Link to="/dashboard" onClick={onClose} className="block" title={collapsed ? 'Dashboard' : undefined}>
+            <NavPill active={isActive('/dashboard')} delay={0.05} collapsed={collapsed}>
+              <Home className="w-[18px] h-[18px] shrink-0" />
+              <span className={hideLg}>Dashboard</span>
             </NavPill>
           </Link>
 
-          <Link to="/dashboard/vcard/profile" onClick={onClose} className="block">
-            <NavPill active={isVcardActive} delay={0.1}>
-              <UserCircle className="w-4 h-4 shrink-0" />
-              <span>My Card</span>
+          <Link to="/dashboard/vcard/profile" onClick={onClose} className="block" title={collapsed ? 'My Card' : undefined}>
+            <NavPill active={isVcardActive} delay={0.1} collapsed={collapsed}>
+              <UserCircle className="w-[18px] h-[18px] shrink-0" />
+              <span className={hideLg}>My Card</span>
             </NavPill>
           </Link>
 
           {/* AI Features dropdown */}
           <div className="pt-1">
-            <button onClick={() => setIsAiOpen(!isAiOpen)} className="w-full text-left">
-              <NavPill active={isAiActive} delay={0.15}>
-                <Bot className="w-4 h-4 shrink-0" />
-                <span className="flex-1">AI Features</span>
+            <button
+              onClick={() => {
+                // Icons only on desktop: open AI Persona directly instead of a sub-menu.
+                if (collapsed && window.matchMedia('(min-width: 1024px)').matches) { navigate('/dashboard/vcard/ai-persona'); return; }
+                setIsAiOpen(!isAiOpen);
+              }}
+              className="w-full text-left"
+              title={collapsed ? 'AI Features' : undefined}
+            >
+              <NavPill active={isAiActive} delay={0.15} collapsed={collapsed}>
+                <Bot className="w-[18px] h-[18px] shrink-0" />
+                <span className={`flex-1 ${hideLg}`}>AI Features</span>
                 {!hasAi && (
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded tracking-wider" style={{ background: 'var(--surface-2)', color: 'var(--surface-text-2)' }}>PRO</span>
+                  <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded tracking-wider ${hideLg}`} style={{ background: 'var(--surface-2)', color: 'var(--surface-text-2)' }}>PRO</span>
                 )}
                 {hasAi && (
-                  <span className="text-[9px] bg-emerald-500/15 text-emerald-500 font-bold px-1.5 py-0.5 rounded">ON</span>
+                  <span className={`text-[9px] bg-emerald-500/15 text-emerald-500 font-bold px-1.5 py-0.5 rounded ${hideLg}`}>ON</span>
                 )}
-                <motion.span animate={{ rotate: isAiOpen ? 180 : 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
+                <motion.span animate={{ rotate: isAiOpen ? 180 : 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} className={hideLg}>
                   <ChevronDown className="w-3.5 h-3.5 opacity-70" />
                 </motion.span>
               </NavPill>
@@ -150,7 +171,7 @@ const Sidebar = ({ isOpen, onClose, userPlan }) => {
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
+                  className={`overflow-hidden ${hideLg}`}
                 >
                   <div className="mt-1 ml-4 pl-3 space-y-1.5 py-1" style={{ borderLeft: '2px solid var(--surface-border)' }}>
                     {aiSubItems.map((item) => (
@@ -197,10 +218,10 @@ const Sidebar = ({ isOpen, onClose, userPlan }) => {
           </div>
 
           {mainItems.map((item, idx) => (
-            <Link key={item.path} to={item.path} onClick={onClose} className="block">
-              <NavPill active={isActive(item.path)} delay={0.2 + (idx * 0.05)}>
-                <item.icon className="w-4 h-4 shrink-0" />
-                <span>{item.name}</span>
+            <Link key={item.path} to={item.path} onClick={onClose} className="block" title={collapsed ? item.name : undefined}>
+              <NavPill active={isActive(item.path)} delay={0.2 + (idx * 0.05)} collapsed={collapsed}>
+                <item.icon className="w-[18px] h-[18px] shrink-0" />
+                <span className={hideLg}>{item.name}</span>
               </NavPill>
             </Link>
           ))}
@@ -211,11 +232,11 @@ const Sidebar = ({ isOpen, onClose, userPlan }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="p-4 shrink-0 space-y-3 mt-auto" 
+          className={`p-4 shrink-0 space-y-1 mt-auto ${collapsed ? 'lg:px-3' : ''}`} 
           style={{ borderTop: '1px solid var(--surface-border)' }}
         >
           {PRICING_ENABLED && userPlan && (
-            <div className="px-4 py-3 rounded-xl flex items-center justify-between" style={{ background: 'var(--surface-2)', border: '1px solid var(--surface-border)' }}>
+            <div className={`px-4 py-3 mb-2 rounded-xl flex items-center justify-between ${hideLg}`} style={{ background: 'var(--surface-2)', border: '1px solid var(--surface-border)' }}>
               <div>
                 <p className="text-[10px] uppercase tracking-wider font-semibold opacity-70" style={{ color: 'var(--surface-text-2)' }}>Current Plan</p>
                 <p className="text-xs font-black tracking-wide mt-0.5 truncate" style={{ color: 'var(--surface-text)' }}>{userPlan}</p>
@@ -223,16 +244,28 @@ const Sidebar = ({ isOpen, onClose, userPlan }) => {
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             </div>
           )}
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            title={collapsed ? 'Expand menu' : 'Collapse menu'}
+            aria-label={collapsed ? 'Expand menu' : 'Collapse menu'}
+            className={`hidden lg:flex items-center space-x-3.5 px-3.5 py-3 w-full rounded-xl hover:bg-brand-500/10 hover:text-brand-500 text-sm font-medium cursor-pointer transition-colors ${collapsed ? 'lg:justify-center lg:space-x-0 lg:px-0' : ''}`}
+            style={{ color: 'var(--surface-text-2)' }}
+          >
+            {collapsed ? <PanelLeftOpen className="w-[18px] h-[18px] shrink-0" /> : <PanelLeftClose className="w-[18px] h-[18px] shrink-0" />}
+            <span className={hideLg}>Collapse menu</span>
+          </button>
           <motion.button
             whileHover={{ scale: 1.01, x: 2 }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             onClick={handleLogout}
-            className="flex items-center space-x-3.5 px-3.5 py-3 w-full rounded-xl hover:bg-brand-500/10 hover:text-brand-500 text-sm font-medium cursor-pointer transition-colors"
+            title={collapsed ? 'Logout' : undefined}
+            className={`flex items-center space-x-3.5 px-3.5 py-3 w-full rounded-xl ${collapsed ? 'lg:justify-center lg:space-x-0 lg:px-0' : ''} hover:bg-brand-500/10 hover:text-brand-500 text-sm font-medium cursor-pointer transition-colors`}
             style={{ color: 'var(--surface-text-2)' }}
           >
-            <LogOut className="w-4 h-4 shrink-0" />
-            <span>Logout</span>
+            <LogOut className="w-[18px] h-[18px] shrink-0" />
+            <span className={hideLg}>Logout</span>
           </motion.button>
         </motion.div>
       </motion.aside>
