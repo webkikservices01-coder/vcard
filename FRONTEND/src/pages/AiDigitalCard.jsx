@@ -10,6 +10,7 @@ import MeshBackground from '../components/ui/MeshBackground';
 import PublicNav from '../components/PublicNav';
 import PublicFooter from '../components/PublicFooter';
 import PageFaqs from '../components/PageFaqs';
+import AiCardGuide from '../components/AiCardGuide';
 import { plans, withGst, inr } from '../data/plans';
 import signupRules from '../data/signupRules.json';
 
@@ -142,8 +143,8 @@ const STEPS = [
 // What a plan adds to the card: shown locked while they design and after the free card is made,
 // so the next step is always "unlock it".
 const PREMIUM = [
-  { icon: Bot, title: 'AI assistant on your card', text: 'Answers your visitors 24/7 and collects their details', plan: 'Digital Card' },
-  { icon: BarChart3, title: 'Leads & analytics', text: 'See who viewed your card and tapped your links', plan: 'Digital Card' },
+  { icon: Bot, title: 'AI assistant on your card', text: 'Answers your visitors 24/7 and collects their details', plan: 'Smart AI Card' },
+  { icon: BarChart3, title: 'Leads & analytics', text: 'See who viewed your card and tapped your links', plan: 'Smart AI Card' },
   { icon: PhoneCall, title: 'Live AI voice call', text: 'Visitors talk to your AI, it books meetings', plan: 'Smart AI Card' },
   { icon: EyeOff, title: 'Hide Aicardly branding', text: 'Your card, only your name on it', plan: 'Smart AI Card' },
   { icon: Video, title: 'AI video call', text: 'A face-to-face AI that represents you', plan: 'AI Agent Pro' },
@@ -625,7 +626,7 @@ function BillingToggle({ billing, setBilling }) {
 // The plan cards. `onBuy(plan)` makes each card a buy button; otherwise they select `planId`.
 function PlanGrid({ billing, planId, setPlanId, onBuy, busyId }) {
   return (
-    <div className="mt-8 grid gap-5 md:grid-cols-3">
+    <div className="mx-auto mt-8 grid max-w-3xl gap-5 md:grid-cols-2">
       {plans.map((p, i) => {
         const on = p.id === planId;
         return (
@@ -945,7 +946,7 @@ export default function AiDigitalCard() {
             <Sparkles className="h-3.5 w-3.5" /> 24 hours free · no sign-up · no payment
           </span>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl" style={{ color: 'var(--surface-text)' }}>
-            {designing ? <>Design your <span className="bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] bg-clip-text text-transparent">AI digital card</span></> : <>Make your <span className="bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] bg-clip-text text-transparent">AI digital card</span> free</>}
+            {designing ? <>Design your <span className="bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] bg-clip-text text-transparent">AI digital card</span></> : <>Design Your Free <span className="bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] bg-clip-text text-transparent">AI Digital Business Card</span></>}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl" style={{ color: 'var(--surface-text-2)' }}>
             {designing
@@ -1066,6 +1067,8 @@ export default function AiDigitalCard() {
         </>
         )}
       </main>
+
+      {!designing && <AiCardGuide onStart={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.getElementById('c-name')?.focus({ preventScroll: true }), 400); }} />}
 
       <PageFaqs path="/ai-digital-card" />
       <PublicFooter />

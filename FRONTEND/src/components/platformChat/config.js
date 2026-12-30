@@ -63,7 +63,7 @@ export const FLOW_STEPS = [
     key: 'budget',
     question: "What's a comfortable monthly budget?",
     type: 'chips',
-    options: ['Under ₹150/mo', '₹150–400/mo', 'I need a custom / enterprise setup'],
+    options: ['Up to ₹300/mo', '₹300–500/mo', 'I need a custom / enterprise setup'],
   },
 ];
 
@@ -74,18 +74,15 @@ export const recommendFromAnswers = (answers) => {
   if (answers.budget === 'I need a custom / enterprise setup') {
     return { type: 'lead' };
   }
-  if (answers.need === 'Just a digital business card') {
-    return { type: 'plan', plan: planByName('DIGITAL CARD') };
-  }
-  if (answers.need === 'AI chat widget for my card') {
+  // Digital Card is no longer sold: a plain card starts on Smart AI Card (the free trial comes first).
+  if (answers.need === 'Just a digital business card' || answers.need === 'AI chat widget for my card') {
     return { type: 'plan', plan: planByName('SMART AI CARD') };
   }
   if (answers.need === 'Voice AI agent + WhatsApp bot') {
     return { type: 'plan', plan: planByName('AI AGENT PRO') };
   }
   // "Not sure, need advice" — fall back to budget as the signal.
-  if (answers.budget === 'Under ₹150/mo') return { type: 'plan', plan: planByName('DIGITAL CARD') };
-  if (answers.budget === '₹150–400/mo') return { type: 'plan', plan: planByName('SMART AI CARD') };
+  if (answers.budget === 'Up to ₹300/mo') return { type: 'plan', plan: planByName('SMART AI CARD') };
   return { type: 'plan', plan: planByName('AI AGENT PRO') };
 };
 
@@ -101,7 +98,8 @@ const FEATURE_LABELS = {
   whiteLabelOption: 'White-label Option',
 };
 
-const BASELINE = planByName('DIGITAL CARD').features;
+// The basics every plan has (what the retired Digital Card plan had), so highlights show what a plan adds.
+const BASELINE = { qrCode: true, vcfDownload: true, linkTapTracking: true, leadCaptureForm: true, whatsappButton: true, seoIndexing: true, darkLightMode: true, aiChatWidget: true };
 
 // The 3 features that actually justify recommending this plan over the entry
 // tier — not just the first 3 booleans in the object, which are always the

@@ -7,11 +7,11 @@ const PLANS = {
 // What each plan costs. The server charges from this table only; the browser just says which
 // plan and billing period it wants, so a changed amount in the request can't buy a plan cheaper.
 // Keep in sync with FRONTEND/src/data/plans.jsx (display only).
+// Plans on sale: a 24-hour free trial (services/trial.js), then Smart AI Card or AI Agent Pro.
+// Digital Card (PLANS.DIGITAL) is no longer sold; accounts that bought it keep it until it expires.
 const CATALOG = {
-  'digital-id':    { name: PLANS.DIGITAL,      monthly: 99,  yearly: 999 },
-  'smart-ai-card': { name: PLANS.SMART_AI,     monthly: 199, yearly: 1999 },
-  // ₹1 for now, to test live payments and invoices end to end (was ₹399 / ₹3,999).
-  'ai-agent-pro':  { name: PLANS.AI_AGENT_PRO, monthly: 1999, yearly: 9999 },
+  'smart-ai-card': { name: PLANS.SMART_AI,     monthly: 300, yearly: 2999 },
+  'ai-agent-pro':  { name: PLANS.AI_AGENT_PRO, monthly: 500, yearly: 5999 },
 };
 
 // GST is added on top of every plan price (the prices above are before GST).

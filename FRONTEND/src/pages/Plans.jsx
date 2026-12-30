@@ -28,7 +28,7 @@ const getCashfree = () => {
 const FeatureComparisonTable = ({ highlightId }) => (
   <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
     <div className="min-w-[560px]">
-      <div className="grid grid-cols-4" style={{ borderBottom: '1px solid var(--surface-border)' }}>
+      <div className="grid grid-cols-3" style={{ borderBottom: '1px solid var(--surface-border)' }}>
         <div className="px-4 py-3 text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-text-2)' }}>Feature</div>
         {plans.map(p => (
           <div key={p.id} className={`px-3 py-3 text-center text-xs font-black tracking-wide ${
@@ -41,9 +41,9 @@ const FeatureComparisonTable = ({ highlightId }) => (
 
       {featureSections.map((section) => (
         <div key={section.label}>
-          <div className={`grid grid-cols-4 ${section.highlight ? 'bg-gray-950' : ''}`}
+          <div className={`grid grid-cols-3 ${section.highlight ? 'bg-gray-950' : ''}`}
             style={{ borderBottom: '1px solid var(--surface-border)', ...(section.highlight ? {} : { background: 'var(--surface-2)' }) }}>
-            <div className={`px-4 py-2.5 col-span-4 text-xs font-bold uppercase tracking-widest ${
+            <div className={`px-4 py-2.5 col-span-3 text-xs font-bold uppercase tracking-widest ${
               section.highlight ? 'text-white' : ''
             }`} style={!section.highlight ? { color: 'var(--surface-text-2)' } : undefined}>
               {section.highlight ? '🤖 ' : ''}{section.label}
@@ -51,7 +51,7 @@ const FeatureComparisonTable = ({ highlightId }) => (
           </div>
 
           {section.features.map(({ key, label, type }) => (
-            <div key={key} className="grid grid-cols-4 hover:bg-[var(--surface-2)] fast-transition" style={{ borderBottom: '1px solid var(--surface-border)' }}>
+            <div key={key} className="grid grid-cols-3 hover:bg-[var(--surface-2)] fast-transition" style={{ borderBottom: '1px solid var(--surface-border)' }}>
               <div className="px-4 py-3 text-xs" style={{ color: 'var(--surface-text-2)' }}>{label}</div>
               {plans.map(plan => {
                 const val = plan.features[key];
@@ -247,7 +247,7 @@ const Plans = () => {
       </div>
 
       {/* Plan Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-5">
         {plans.map((plan, i) => {
           const price = billing === 'yearly' ? plan.price.yearly : plan.price.monthly;
           return (
@@ -306,7 +306,7 @@ const Plans = () => {
                 </div>
                 <p className="text-xs mb-5" style={{ color: 'var(--surface-text-2)' }}>
                   + 18% GST per {billing === 'yearly' ? 'year' : 'month'} ({inr(withGst(price))} total) · billed {billing}
-                  {billing === 'yearly' && yearlySaving(plan).amount > 0 && (
+                  {billing === 'yearly' && yearlySaving(plan).pct >= 1 && (
                     <span className="block text-green-600 font-semibold">
                       Works out to ₹{yearlySaving(plan).perMonth.toLocaleString('en-IN')}/month · you save {yearlySaving(plan).pct}% (₹{yearlySaving(plan).amount.toLocaleString('en-IN')} a year)
                     </span>

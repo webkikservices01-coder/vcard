@@ -59,7 +59,7 @@ export default function FreePlanNotice({ show = ['ai'], className = '' }) {
       title: over ? 'Your card’s AI chatbot is paused' : `Free AI chatbot: ${t.left} of ${t.limit} chats left`,
       text: over
         ? `Visitors used your ${t.limit} free AI chats, so the chatbot is hidden on your card. Pick a plan to switch it back on: Smart AI Card gives 25 chats a month plus AI voice calls.`
-        : `On the free trial your card’s AI answers ${t.limit} questions. Pick a plan for more: Digital Card 10 chats a month, Smart AI Card 25 plus AI voice calls, AI Agent Pro unlimited.`,
+        : `On the free trial your card’s AI answers ${t.limit} questions. Pick a plan for more: Smart AI Card 25 chats a month plus AI voice calls, AI Agent Pro unlimited.`,
       cta: 'Upgrade for chatbot',
     });
   }

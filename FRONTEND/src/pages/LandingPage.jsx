@@ -35,7 +35,10 @@ import {
 import PublicFooter, { COMPANY } from "../components/PublicFooter";
 import ThemeToggle from "../components/ui/ThemeToggle";
 import LogoMark from "../components/ui/LogoMark";
-import { plans as realPlans, FREE_TRIAL } from "../data/plans";
+import { plans as paidPlans, FREE_PLAN, FREE_TRIAL } from "../data/plans";
+
+// Free (the 24-hour trial) first, then the paid plans.
+const realPlans = [{ ...FREE_PLAN, price: { monthly: 0 }, free: true }, ...paidPlans];
 import HOME_SCHEMA from "../data/homeSchema.json";
 import HomeExplainer from "../components/HomeExplainer";
 import TryYourCard from "../components/TryYourCard";
@@ -210,7 +213,7 @@ const features = [
 ];
 
 const PLAN_ICONS = {
-  "digital-id": Zap,
+  "free-trial": Zap,
   "smart-ai-card": Bot,
   "ai-agent-pro": Phone,
 };
@@ -233,7 +236,7 @@ const useCases = [
 const stats = [
   { value: "10", label: "Card Themes" },
   { value: "24/7", label: "AI Assistant On Your Card" },
-  { value: "₹99", label: "Plans From / Month" },
+  { value: "₹300", label: "Plans From / Month" },
 ];
 
 const audience = [
@@ -1428,7 +1431,7 @@ export function LandingPage() {
 
                     <div className="mt-8 flex items-end gap-1.5">
                       <span className={`text-5xl font-black tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>₹{p.price.monthly}</span>
-                      <span className={`pb-1.5 text-sm font-medium ${isDark ? "text-slate-400" : "text-slate-500"}`}>/ Month + GST</span>
+                      <span className={`pb-1.5 text-sm font-medium ${isDark ? "text-slate-400" : "text-slate-500"}`}>{p.free ? "/ 24 hours" : "/ Month + GST"}</span>
                     </div>
                     <p className={`mt-2 text-sm ${isDark ? "text-slate-300" : "text-slate-600"}`}>{p.tagline}</p>
 
@@ -1448,10 +1451,10 @@ export function LandingPage() {
                     </ul>
 
                     <Link 
-                      to="/register" 
+                      to={p.free ? "/ai-digital-card" : "/register"} 
                       className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E70C65] to-[#9F1C44] py-3.5 text-sm font-bold text-white shadow-lg shadow-[#E70C65]/30 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-[#E70C65]/50 active:scale-95 cursor-pointer"
                     >
-                      <span>Choose {p.name}</span>
+                      <span>{p.free ? "Start free" : `Choose ${p.name}`}</span>
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>

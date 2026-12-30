@@ -33,7 +33,7 @@ async function welcome(userId, { trial = false } = {}) {
         heading: trial ? 'Your card is live: 24 hours free' : 'Your card is live',
         paragraphs: [
           `Hi ${first}, ${trial ? 'your' : 'thanks for your payment. Your'} AI digital business card is live at <a href="${cardUrl}">${cardUrl.replace(/^https?:\/\//, '')}</a>.`,
-          ...(trial ? [`It is free for 24 hours. To keep it live after that, choose a plan from your dashboard (from ₹99 a month + GST).`] : []),
+          ...(trial ? [`It is free for 24 hours. To keep it live after that, choose a plan from your dashboard (from ₹300 a month + GST).`] : []),
           'Set a password to open your dashboard, where you can add your services, photos and links and set up your AI assistant. The link works for 7 days.',
           `You can also sign in any time with a WhatsApp code sent to ${user.phone}.`,
         ],

@@ -147,29 +147,13 @@
                 },
                 {
                   "@type": "Offer",
-                  "name": "Digital Card",
-                  "price": "99",
-                  "priceCurrency": "INR",
-                  "url": "https://aicardly.com/pricing",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": "99",
-                    "priceCurrency": "INR",
-                    "billingDuration": "P1M",
-                    "unitText": "month",
-                    "valueAddedTaxIncluded": false
-                  },
-                  "description": "1 card, 1 theme, 10 AI chats/month, QR code, lead form, analytics, email support. GST extra."
-                },
-                {
-                  "@type": "Offer",
                   "name": "Smart AI Card",
-                  "price": "199",
+                  "price": "300",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": "199",
+                    "price": "300",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitText": "month",
@@ -180,12 +164,12 @@
                 {
                   "@type": "Offer",
                   "name": "AI Agent Pro",
-                  "price": "1999",
+                  "price": "500",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": "1999",
+                    "price": "500",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitText": "month",
@@ -464,8 +448,8 @@
       "faqHeading": "Digital Business Card Features That Work While You Don't: FAQs"
     },
     "/pricing": {
-      "title": "Digital Business Card Price from ₹99/Month | Aicardly",
-      "description": "Aicardly plans start at ₹99/month + GST with AI chatbot, QR code and analytics. Compare Digital Card, Smart AI Card and AI Agent Pro. Free 24-hour trial.",
+      "title": "Digital Business Card Price from ₹300/Month | Aicardly",
+      "description": "Try Aicardly free for 24 hours, then pick Smart AI Card at ₹300/month or AI Agent Pro at ₹500/month + GST. AI chatbot, QR code and analytics included.",
       "jsonld": [
         {
           "@context": "https://schema.org",
@@ -534,8 +518,8 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/pricing#webpage",
               "url": "https://aicardly.com/pricing",
-              "name": "Digital Business Card Price from ₹99/Month | Aicardly",
-              "description": "Aicardly plans start at ₹99/month + GST with AI chatbot, QR code and analytics. Compare Digital Card, Smart AI Card and AI Agent Pro. Free 24-hour trial.",
+              "name": "Digital Business Card Price from ₹300/Month | Aicardly",
+              "description": "Try Aicardly free for 24 hours, then pick Smart AI Card at ₹300/month or AI Agent Pro at ₹500/month + GST. AI chatbot, QR code and analytics included.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -586,29 +570,13 @@
                 },
                 {
                   "@type": "Offer",
-                  "name": "Digital Card",
-                  "price": "99",
-                  "priceCurrency": "INR",
-                  "url": "https://aicardly.com/pricing",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": "99",
-                    "priceCurrency": "INR",
-                    "billingDuration": "P1M",
-                    "unitText": "month",
-                    "valueAddedTaxIncluded": false
-                  },
-                  "description": "1 card, 1 theme, 10 AI chats/month, QR code, lead form, analytics, email support. GST extra."
-                },
-                {
-                  "@type": "Offer",
                   "name": "Smart AI Card",
-                  "price": "199",
+                  "price": "300",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": "199",
+                    "price": "300",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitText": "month",
@@ -619,12 +587,12 @@
                 {
                   "@type": "Offer",
                   "name": "AI Agent Pro",
-                  "price": "1999",
+                  "price": "500",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": "1999",
+                    "price": "500",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitText": "month",
@@ -651,7 +619,7 @@
                   "name": "How much does Aicardly cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Plans start at ₹99 a month plus GST for the Digital Card plan. Smart AI Card is ₹199 a month and AI Agent Pro is ₹1,999 a month, both plus GST."
+                    "text": "There is a free 24-hour trial first. After that, Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
                   }
                 },
                 {
@@ -698,7 +666,7 @@
         },
         {
           "q": "How much does Aicardly cost?",
-          "a": "Plans start at ₹99 a month plus GST for the Digital Card plan. Smart AI Card is ₹199 a month and AI Agent Pro is ₹1,999 a month, both plus GST."
+          "a": "There is a free 24-hour trial first. After that, Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
         },
         {
           "q": "Is GST included in the price?",
@@ -1063,7 +1031,7 @@
         },
         {
           "q": "How much does Aicardly cost?",
-          "a": "Plans start at ₹99 a month plus GST for the Digital Card plan. Smart AI Card is ₹199 a month and AI Agent Pro is ₹1,999 a month, both plus GST."
+          "a": "There is a free 24-hour trial first. After that, Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
         },
         {
           "q": "Is GST included in the price?",
@@ -1251,7 +1219,7 @@
                   "name": "How much does Aicardly cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Plans start at ₹99 a month plus GST for the Digital Card plan. Smart AI Card is ₹199 a month and AI Agent Pro is ₹1,999 a month, both plus GST."
+                    "text": "There is a free 24-hour trial first. After that, Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
                   }
                 },
                 {
@@ -2399,35 +2367,39 @@
       "description": "How to delete your Aicardly account and digital business card, and what happens to your data when you do."
     },
     "/ai-digital-card": {
-      "title": "Create Your AI Digital Business Card Free | Aicardly",
-      "description": "Claim your own link like aicardly.com/your-name, design your AI digital business card online and get it live free for 24 hours. No sign-up, no payment.",
+      "title": "Free AI Digital Business Card: Design Yours Now | Aicardly",
+      "description": "Get a free AI digital business card live for 24 hours. Add your photo, bio and colours, then share your visiting card by link, QR code or NFC. No payment now.",
       "faqs": [
         {
-          "q": "Is the AI digital card really free?",
-          "a": "Yes. Type your name to claim your link, design your card and it goes live free for 24 hours. No payment and no card details are asked. To keep it live after that, pick a plan from ₹99 a month plus GST."
+          "q": "Is the AI digital business card really free?",
+          "a": "Yes, for the first 24 hours. You can create your card, publish it and share it without paying or entering any bank card details. After that, plans start at ₹300 a month plus GST."
         },
         {
-          "q": "What will my card link look like?",
-          "a": "Your link is aicardly.com/your-name, made from your name as you type it. You can change it before you create the card, and we tell you at once if it is free."
+          "q": "What happens to my card after 24 hours?",
+          "a": "Your card pauses until you choose a plan. Your link and design are kept, so the card comes back as you left it once you upgrade."
         },
         {
-          "q": "Do I need to sign up?",
-          "a": "No. When you create the card you give your name, email and WhatsApp number, and confirm the number with a 6-digit code we send on WhatsApp. We email you your card link and a link to set your password, and you can also sign in with a WhatsApp code."
+          "q": "Do I need design skills to make a card?",
+          "a": "No. You add a photo, write a short bio and choose your colours. If you can fill in a social media profile, you can make this card."
         },
         {
-          "q": "What happens after 24 hours?",
-          "a": "Your card pauses until you pick a plan. Your link and design are kept, so the card comes back as soon as you upgrade, with features like the AI assistant, AI voice call and lead capture."
+          "q": "Does the other person need an app to open my card?",
+          "a": "No. The card opens in a normal phone browser when someone taps your link, scans your QR code or taps your NFC card."
         },
         {
-          "q": "Can I change my card later?",
-          "a": "Yes. Open your dashboard to change any detail, add services, photos and links, and set up your AI assistant. Everyone with your link always sees the latest version."
+          "q": "Can I change my details after sharing the card?",
+          "a": "Yes. You can edit your details, services, photos and links from the dashboard at any time. The link stays the same and visitors always see the latest version."
         },
         {
-          "q": "How do I pay for a plan?",
-          "a": "Payments are handled by Cashfree, a licensed payment gateway. You can pay by UPI, debit or credit card, or net banking. Prices are plus 18% GST."
+          "q": "What does the AI assistant on the card do?",
+          "a": "It chats with people who visit your card and answers questions using the information you have added, even when you are not available. The number of AI chats you get each month depends on your plan."
+        },
+        {
+          "q": "Is a digital visiting card different from a digital business card?",
+          "a": "No, they are the same thing. Visiting card is the more common term in India, and some people also call it a name card. All three mean a card you share by link, QR code or NFC tap."
         }
       ],
-      "faqHeading": "AI Digital Card: FAQs",
+      "faqHeading": "Frequently asked questions",
       "jsonld": [
         {
           "@context": "https://schema.org",
@@ -2436,8 +2408,8 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/ai-digital-card#webpage",
               "url": "https://aicardly.com/ai-digital-card",
-              "name": "Create Your AI Digital Business Card Free | Aicardly",
-              "description": "Claim your own link like aicardly.com/your-name, design your AI digital business card online and get it live free for 24 hours. No sign-up, no payment.",
+              "name": "Free AI Digital Business Card: Design Yours Now | Aicardly",
+              "description": "Get a free AI digital business card live for 24 hours. Add your photo, bio and colours, then share your visiting card by link, QR code or NFC. No payment now.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -2470,50 +2442,58 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Is the AI digital card really free?",
+                  "name": "Is the AI digital business card really free?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Type your name to claim your link, design your card and it goes live free for 24 hours. No payment and no card details are asked. To keep it live after that, pick a plan from ₹99 a month plus GST."
+                    "text": "Yes, for the first 24 hours. You can create your card, publish it and share it without paying or entering any bank card details. After that, plans start at ₹300 a month plus GST."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "What will my card link look like?",
+                  "name": "What happens to my card after 24 hours?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Your link is aicardly.com/your-name, made from your name as you type it. You can change it before you create the card, and we tell you at once if it is free."
+                    "text": "Your card pauses until you choose a plan. Your link and design are kept, so the card comes back as you left it once you upgrade."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Do I need to sign up?",
+                  "name": "Do I need design skills to make a card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No. When you create the card you give your name, email and WhatsApp number, and confirm the number with a 6-digit code we send on WhatsApp. We email you your card link and a link to set your password, and you can also sign in with a WhatsApp code."
+                    "text": "No. You add a photo, write a short bio and choose your colours. If you can fill in a social media profile, you can make this card."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "What happens after 24 hours?",
+                  "name": "Does the other person need an app to open my card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Your card pauses until you pick a plan. Your link and design are kept, so the card comes back as soon as you upgrade, with features like the AI assistant, AI voice call and lead capture."
+                    "text": "No. The card opens in a normal phone browser when someone taps your link, scans your QR code or taps your NFC card."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I change my card later?",
+                  "name": "Can I change my details after sharing the card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Open your dashboard to change any detail, add services, photos and links, and set up your AI assistant. Everyone with your link always sees the latest version."
+                    "text": "Yes. You can edit your details, services, photos and links from the dashboard at any time. The link stays the same and visitors always see the latest version."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How do I pay for a plan?",
+                  "name": "What does the AI assistant on the card do?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Payments are handled by Cashfree, a licensed payment gateway. You can pay by UPI, debit or credit card, or net banking. Prices are plus 18% GST."
+                    "text": "It chats with people who visit your card and answers questions using the information you have added, even when you are not available. The number of AI chats you get each month depends on your plan."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is a digital visiting card different from a digital business card?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No, they are the same thing. Visiting card is the more common term in India, and some people also call it a name card. All three mean a card you share by link, QR code or NFC tap."
                   }
                 }
               ]
@@ -2548,7 +2528,7 @@
         },
         {
           "q": "Are the prices inclusive of GST?",
-          "a": "No. Plans start at ₹99 a month plus GST. You get a proper GST invoice with every payment."
+          "a": "No. Plans start at ₹300 a month plus GST. You get a proper GST invoice with every payment."
         },
         {
           "q": "Is my visitors' data safe?",
@@ -2640,33 +2620,14 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "Digital Card",
-                  "price": "99",
-                  "priceCurrency": "INR",
-                  "url": "https://aicardly.com/pricing",
-                  "availability": "https://schema.org/InStock",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": 99,
-                    "priceCurrency": "INR",
-                    "billingDuration": "P1M",
-                    "unitCode": "MON",
-                    "valueAddedTaxIncluded": false
-                  },
-                  "seller": {
-                    "@id": "https://aicardly.com/#organization"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "Smart AI Card",
-                  "price": "199",
+                  "price": "300",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 199,
+                    "price": "300",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -2679,13 +2640,13 @@
                 {
                   "@type": "Offer",
                   "name": "AI Agent Pro",
-                  "price": "1999",
+                  "price": "500",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 1999,
+                    "price": "500",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -2746,7 +2707,7 @@
                   "name": "Are the prices inclusive of GST?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No. Plans start at ₹99 a month plus GST. You get a proper GST invoice with every payment."
+                    "text": "No. Plans start at ₹300 a month plus GST. You get a proper GST invoice with every payment."
                   }
                 },
                 {
@@ -2765,7 +2726,7 @@
     },
     "/ai-smart-nfc-card": {
       "title": "Buy AI Smart NFC Card Online | Tap & Share | Aicardly",
-      "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹99/month.",
+      "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹300/month.",
       "faqs": [
         {
           "q": "Does the other person need an app to read my AI smart NFC card?",
@@ -2836,7 +2797,7 @@
               "@id": "https://aicardly.com/ai-smart-nfc-card#webpage",
               "url": "https://aicardly.com/ai-smart-nfc-card",
               "name": "Buy AI Smart NFC Card Online | Tap & Share | Aicardly",
-              "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹99/month.",
+              "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹300/month.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
@@ -2870,7 +2831,7 @@
               "@type": "Product",
               "@id": "https://aicardly.com/ai-smart-nfc-card#product",
               "name": "AI Smart NFC Card",
-              "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹99/month.",
+              "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹300/month.",
               "url": "https://aicardly.com/ai-smart-nfc-card",
               "image": "https://aicardly.com/logo.png",
               "brand": {
@@ -2881,33 +2842,14 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "Digital Card",
-                  "price": "99",
-                  "priceCurrency": "INR",
-                  "url": "https://aicardly.com/pricing",
-                  "availability": "https://schema.org/InStock",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": 99,
-                    "priceCurrency": "INR",
-                    "billingDuration": "P1M",
-                    "unitCode": "MON",
-                    "valueAddedTaxIncluded": false
-                  },
-                  "seller": {
-                    "@id": "https://aicardly.com/#organization"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "Smart AI Card",
-                  "price": "199",
+                  "price": "300",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 199,
+                    "price": "300",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -2920,13 +2862,13 @@
                 {
                   "@type": "Offer",
                   "name": "AI Agent Pro",
-                  "price": "1999",
+                  "price": "500",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 1999,
+                    "price": "500",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -3122,33 +3064,14 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "Digital Card",
-                  "price": "99",
-                  "priceCurrency": "INR",
-                  "url": "https://aicardly.com/pricing",
-                  "availability": "https://schema.org/InStock",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": 99,
-                    "priceCurrency": "INR",
-                    "billingDuration": "P1M",
-                    "unitCode": "MON",
-                    "valueAddedTaxIncluded": false
-                  },
-                  "seller": {
-                    "@id": "https://aicardly.com/#organization"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "Smart AI Card",
-                  "price": "199",
+                  "price": "300",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 199,
+                    "price": "300",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -3161,13 +3084,13 @@
                 {
                   "@type": "Offer",
                   "name": "AI Agent Pro",
-                  "price": "1999",
+                  "price": "500",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 1999,
+                    "price": "500",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -3247,7 +3170,7 @@
     },
     "/nfc-digital-contactless-card": {
       "title": "Buy NFC Digital Contactless Card Online | Aicardly",
-      "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹99/month.",
+      "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹300/month.",
       "faqs": [
         {
           "q": "Does an NFC digital contactless card need a battery or charging?",
@@ -3263,7 +3186,7 @@
         },
         {
           "q": "How much does the NFC digital contactless card cost?",
-          "a": "Plans start at ₹99 a month plus GST. The AI Agent Pro plan, at ₹1,999 a month plus GST, includes a premium metal NFC card shipped free in India."
+          "a": "Plans start at ₹300 a month plus GST, after a free 24-hour trial."
         },
         {
           "q": "Do you deliver outside India?",
@@ -3318,7 +3241,7 @@
               "@id": "https://aicardly.com/nfc-digital-contactless-card#webpage",
               "url": "https://aicardly.com/nfc-digital-contactless-card",
               "name": "Buy NFC Digital Contactless Card Online | Aicardly",
-              "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹99/month.",
+              "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹300/month.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
@@ -3352,7 +3275,7 @@
               "@type": "Product",
               "@id": "https://aicardly.com/nfc-digital-contactless-card#product",
               "name": "NFC Digital Contactless Card",
-              "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹99/month.",
+              "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹300/month.",
               "url": "https://aicardly.com/nfc-digital-contactless-card",
               "image": "https://aicardly.com/logo.png",
               "brand": {
@@ -3363,33 +3286,14 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "Digital Card",
-                  "price": "99",
-                  "priceCurrency": "INR",
-                  "url": "https://aicardly.com/pricing",
-                  "availability": "https://schema.org/InStock",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": 99,
-                    "priceCurrency": "INR",
-                    "billingDuration": "P1M",
-                    "unitCode": "MON",
-                    "valueAddedTaxIncluded": false
-                  },
-                  "seller": {
-                    "@id": "https://aicardly.com/#organization"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "Smart AI Card",
-                  "price": "199",
+                  "price": "300",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 199,
+                    "price": "300",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -3402,13 +3306,13 @@
                 {
                   "@type": "Offer",
                   "name": "AI Agent Pro",
-                  "price": "1999",
+                  "price": "500",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 1999,
+                    "price": "500",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -3453,7 +3357,7 @@
                   "name": "How much does the NFC digital contactless card cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Plans start at ₹99 a month plus GST. The AI Agent Pro plan, at ₹1,999 a month plus GST, includes a premium metal NFC card shipped free in India."
+                    "text": "Plans start at ₹300 a month plus GST, after a free 24-hour trial."
                   }
                 },
                 {
@@ -3503,8 +3407,8 @@
           "a": "Yes. It answers in English, Hindi and Hinglish, so your customers can type the way they usually do."
         },
         {
-          "q": "I run a small shop. Is the ₹99 plan enough?",
-          "a": "For most single shops, yes. It gives you 1 card, 10 AI chats a month, a QR code, lead form and analytics. You can upgrade any time from your dashboard."
+          "q": "I run a small shop. Which plan is enough?",
+          "a": "For most single shops, Smart AI Card at ₹300 a month plus GST is enough. It gives you 3 cards, 25 AI chats a month, a QR code, lead form and analytics. Start with the free 24-hour trial, and upgrade any time from your dashboard."
         },
         {
           "q": "Do my customers need to download an app?",
@@ -3597,7 +3501,7 @@
               "image": "https://aicardly.com/logo.png",
               "telephone": "+91-9868698698",
               "email": "supportaicardly@gmail.com",
-              "priceRange": "₹99 - ₹1,999 per month + GST",
+              "priceRange": "₹300 - ₹500 per month + GST",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
@@ -3677,33 +3581,14 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "Digital Card",
-                  "price": "99",
-                  "priceCurrency": "INR",
-                  "url": "https://aicardly.com/pricing",
-                  "availability": "https://schema.org/InStock",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": 99,
-                    "priceCurrency": "INR",
-                    "billingDuration": "P1M",
-                    "unitCode": "MON",
-                    "valueAddedTaxIncluded": false
-                  },
-                  "seller": {
-                    "@id": "https://aicardly.com/#organization"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "Smart AI Card",
-                  "price": "199",
+                  "price": "300",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 199,
+                    "price": "300",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -3716,13 +3601,13 @@
                 {
                   "@type": "Offer",
                   "name": "AI Agent Pro",
-                  "price": "1999",
+                  "price": "500",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 1999,
+                    "price": "500",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -3764,10 +3649,10 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "I run a small shop. Is the ₹99 plan enough?",
+                  "name": "I run a small shop. Which plan is enough?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "For most single shops, yes. It gives you 1 card, 10 AI chats a month, a QR code, lead form and analytics. You can upgrade any time from your dashboard."
+                    "text": "For most single shops, Smart AI Card at ₹300 a month plus GST is enough. It gives you 3 cards, 25 AI chats a month, a QR code, lead form and analytics. Start with the free 24-hour trial, and upgrade any time from your dashboard."
                   }
                 },
                 {
@@ -3911,7 +3796,7 @@
               "image": "https://aicardly.com/logo.png",
               "telephone": "+91-9868698698",
               "email": "supportaicardly@gmail.com",
-              "priceRange": "₹99 - ₹1,999 per month + GST",
+              "priceRange": "₹300 - ₹500 per month + GST",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden",
@@ -4047,33 +3932,14 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "Digital Card",
-                  "price": "99",
-                  "priceCurrency": "INR",
-                  "url": "https://aicardly.com/pricing",
-                  "availability": "https://schema.org/InStock",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": 99,
-                    "priceCurrency": "INR",
-                    "billingDuration": "P1M",
-                    "unitCode": "MON",
-                    "valueAddedTaxIncluded": false
-                  },
-                  "seller": {
-                    "@id": "https://aicardly.com/#organization"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "Smart AI Card",
-                  "price": "199",
+                  "price": "300",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 199,
+                    "price": "300",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",
@@ -4086,13 +3952,13 @@
                 {
                   "@type": "Offer",
                   "name": "AI Agent Pro",
-                  "price": "1999",
+                  "price": "500",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
                   "availability": "https://schema.org/InStock",
                   "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": 1999,
+                    "price": "500",
                     "priceCurrency": "INR",
                     "billingDuration": "P1M",
                     "unitCode": "MON",

@@ -147,7 +147,7 @@ export default function UpgradePage() {
 
           {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mx-auto mt-6 grid max-w-3xl gap-4 md:grid-cols-2">
             {info.plans.map((p) => {
               const price = p[billing];
               const meta = PLAN_INFO.find((x) => x.id === p.id);

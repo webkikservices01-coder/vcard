@@ -1,4 +1,4 @@
-import { Zap, Bot, Phone } from 'lucide-react';
+import { Bot, Phone } from 'lucide-react';
 
 // Single source of truth for plan pricing/features — shared by Plans.jsx (pricing page)
 // and AiPersona.jsx (locked-state feature preview) so the two never drift apart.
@@ -21,35 +21,25 @@ export const FREE_TRIAL = {
   summary: '24-hour free trial, no credit card: 1 card, 1 theme and 4 AI chatbot answers. After 24 hours your card pauses until you pick a plan.',
 };
 
+// The free tier: the 24-hour trial, shown as the first plan on the public pricing pages.
+export const FREE_PLAN = {
+  id: 'free-trial',
+  name: 'FREE',
+  tagline: 'Try your AI card free for 24 hours',
+  bestFor: 'For anyone who wants to see their card live first',
+  highlights: ['1 digital card', '1 card theme', 'AI chatbot: 4 answers', 'QR code & share link', 'Live for 24 hours', 'No payment or bank card'],
+};
+
+// Plans on sale (Digital Card is no longer sold). Keep in sync with BACKEND constants/plans.js CATALOG.
 export const plans = [
-  {
-    id: 'digital-id',
-    name: 'DIGITAL CARD',
-    tagline: '1 card with a starter AI chatbot',
-    bestFor: 'For freelancers and professionals replacing paper cards',
-    price: { monthly: 99, yearly: 999 },
-    // What sets each plan apart, shown on every pricing card (keep in sync with PLAN_LIMITS in
-    // BACKEND/constants/plans.js, which enforces the card and chat limits).
-    highlights: ['1 digital card', '1 card theme', 'AI chatbot: 10 chats a month', 'QR code, lead form & analytics', 'WhatsApp & call buttons', 'Email support'],
-    icon: <Zap className="w-5 h-5" />,
-    popular: false,
-    badge: null,
-    accent: '#111827',
-    features: {
-      vCards: 1, aiChats: '10 / month', themes: 1, qrCode: true, vcfDownload: true, linkTapTracking: true,
-      leadCaptureForm: true, whatsappButton: true, seoIndexing: true, darkLightMode: true, hideBranding: false,
-      aiChatWidget: true, aiVoiceCall: false, aiVideoCall: false, aiPersonaConfig: false, animatedAvatar: false, linkedinSync: false, aiLeadScoring: false,
-      aiVoiceAgent: false, whatsappBot: false, voiceNoteTranscription: false, imageRecognition: false,
-      whatsappFlowBuilder: false, outboundCalling: false, whiteLabelOption: false,
-      support: 'Email',
-    }
-  },
   {
     id: 'smart-ai-card',
     name: 'SMART AI CARD',
     tagline: '3 cards, AI chatbot + AI voice call',
     bestFor: 'For consultants, clinics and small businesses that get enquiries',
-    price: { monthly: 199, yearly: 1999 },
+    price: { monthly: 300, yearly: 2999 },
+    // What sets each plan apart, shown on every pricing card (keep in sync with PLAN_LIMITS in
+    // BACKEND/constants/plans.js, which enforces the card and chat limits).
     highlights: ['3 digital cards', '3 card themes', 'AI chatbot: 25 chats a month', 'Live AI voice call on your card', 'AI books meetings & sends WhatsApp details', 'Hide Aicardly branding', 'Priority support'],
     icon: <Bot className="w-5 h-5" />,
     popular: true,
@@ -71,7 +61,7 @@ export const plans = [
     bestFor: 'For growing teams that want AI to answer and book every lead',
     highlights: ['7 digital cards', 'All 10 card themes', 'Unlimited AI chats (renews monthly)', 'Live AI voice + AI video calls', 'AI books meetings & sends WhatsApp details', 'WhatsApp Business bot & AI lead scoring', '24/7 dedicated support'],
     // Keep in sync with BACKEND/constants/plans.js (the server charges from there).
-    price: { monthly: 1999, yearly: 9999 },
+    price: { monthly: 500, yearly: 5999 },
     icon: <Phone className="w-5 h-5" />,
     popular: false,
     badge: '🤖 AI Powered',

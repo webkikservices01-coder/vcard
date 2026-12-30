@@ -6,7 +6,7 @@ import MeshBackground from '../components/ui/MeshBackground';
 import PublicNav from '../components/PublicNav';
 import PageFaqs from '../components/PageFaqs';
 import PublicFooter from '../components/PublicFooter';
-import { plans, featureSections, withGst, inr, yearlySaving, FREE_TRIAL } from '../data/plans.jsx';
+import { plans, featureSections, withGst, inr, yearlySaving, FREE_PLAN } from '../data/plans.jsx';
 
 // Public /pricing page (the dashboard's Plans page is for signed-in owners). Prices come from
 // data/plans.jsx, the same list the dashboard and the server's catalog use.
@@ -41,15 +41,39 @@ export default function PricingPage() {
           </div>
         </motion.div>
 
-        <p
-          className="mx-auto mt-10 max-w-3xl rounded-2xl border px-5 py-3 text-center text-sm"
-          style={{ background: 'var(--surface-1)', borderColor: 'var(--surface-border)', color: 'var(--surface-text)' }}
-        >
-          <span className="font-bold">Free trial: </span>
-          {FREE_TRIAL.summary}
-        </p>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {/* Free: the 24-hour trial */}
+          <motion.article
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="relative flex flex-col rounded-3xl border p-7"
+            style={{ background: 'var(--surface-1)', borderColor: 'var(--surface-border)' }}
+          >
+            <h2 className="text-lg font-black tracking-wide" style={{ color: 'var(--surface-text)' }}>{FREE_PLAN.name}</h2>
+            <p className="text-sm" style={{ color: 'var(--surface-text-2)' }}>{FREE_PLAN.tagline}</p>
+            <p className="mt-1 text-xs font-semibold text-[#E70C65]">{FREE_PLAN.bestFor}</p>
+            <p className="mt-5 text-4xl font-black" style={{ color: 'var(--surface-text)' }}>
+              ₹0<span className="text-sm font-medium" style={{ color: 'var(--surface-text-2)' }}> / 24 hours</span>
+            </p>
+            <p className="mt-1 text-xs" style={{ color: 'var(--surface-text-2)' }}>Then your card pauses until you pick a plan. It is not deleted.</p>
+            <ul className="mt-6 space-y-2 text-sm flex-1" style={{ color: 'var(--surface-text)' }}>
+              {FREE_PLAN.highlights.map((h) => (
+                <li key={h} className="flex items-start gap-2">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E70C65]" aria-hidden="true" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/ai-digital-card"
+              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5"
+              style={{ borderColor: 'var(--surface-border)', color: 'var(--surface-text)' }}
+            >
+              Start free <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <p className="mt-3 text-center text-[11px]" style={{ color: 'var(--surface-text-2)' }}>No payment and no bank card details.</p>
+          </motion.article>
           {plans.map((p, i) => {
             const price = billing === 'yearly' ? p.price.yearly : p.price.monthly;
             return (
@@ -57,7 +81,7 @@ export default function PricingPage() {
                 key={p.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 * i }}
+                transition={{ duration: 0.4, delay: 0.08 * (i + 1) }}
                 className={`relative flex flex-col rounded-3xl border p-7 ${p.popular ? 'ring-2 ring-[#E70C65]' : ''}`}
                 style={{ background: 'var(--surface-1)', borderColor: 'var(--surface-border)' }}
               >
@@ -74,7 +98,7 @@ export default function PricingPage() {
                   <span className="text-sm font-medium" style={{ color: 'var(--surface-text-2)' }}> / {billing === 'yearly' ? 'year' : 'month'} + GST</span>
                 </p>
                 <p className="mt-1 text-xs" style={{ color: 'var(--surface-text-2)' }}>{inr(withGst(price))} incl. 18% GST</p>
-                {billing === 'yearly' && yearlySaving(p).amount > 0 && (
+                {billing === 'yearly' && yearlySaving(p).pct >= 1 && (
                   <p className="mt-1 text-xs font-semibold text-green-600">
                     ₹{yearlySaving(p).perMonth.toLocaleString('en-IN')}/month · save {yearlySaving(p).pct}% vs monthly
                   </p>

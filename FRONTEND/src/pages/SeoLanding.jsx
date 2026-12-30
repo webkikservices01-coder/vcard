@@ -5,7 +5,10 @@ import MeshBackground from '../components/ui/MeshBackground';
 import PublicNav from '../components/PublicNav';
 import PageFaqs from '../components/PageFaqs';
 import PublicFooter, { COMPANY } from '../components/PublicFooter';
-import { plans, inr } from '../data/plans';
+import { plans as paidPlans, FREE_PLAN, inr } from '../data/plans';
+
+// Free (the 24-hour trial) first, then the paid plans.
+const plans = [{ ...FREE_PLAN, price: { monthly: 0 }, free: true }, ...paidPlans];
 import PAGES from '../data/landingPages.json';
 
 // Keyword landing pages (/ai-digital-business-card, /ai-smart-nfc-card, /smart-digital-contactless-card,
@@ -134,7 +137,7 @@ export default function SeoLanding() {
             <h1 className="mt-4 text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl" style={text}>{p.h1}</h1>
             <p className="mt-4 text-lg" style={text2}>{p.sub}</p>
             <div className="mt-7"><CtaButtons /></div>
-            <p className="mt-4 text-xs font-medium" style={text2}>Free for 24 hours · no app needed · plans from ₹99/month + GST</p>
+            <p className="mt-4 text-xs font-medium" style={text2}>Free for 24 hours · no app needed · plans from ₹300/month + GST</p>
           </div>
           <HeroVisual eyebrow={p.eyebrow} />
         </section>
@@ -208,7 +211,7 @@ export default function SeoLanding() {
             {plans.map((pl) => (
               <div key={pl.id} className={`rounded-2xl border-2 p-5 ${pl.popular ? 'border-[#E70C65] shadow-xl shadow-[#E70C65]/15' : ''}`} style={{ background: 'var(--surface-1)', borderColor: pl.popular ? undefined : 'var(--surface-border)' }}>
                 <p className="text-sm font-bold" style={text}>{pl.name}</p>
-                <p className="mt-2 text-3xl font-bold" style={text}>{inr(pl.price.monthly)}<span className="text-sm font-medium" style={text2}>/month</span></p>
+                <p className="mt-2 text-3xl font-bold" style={text}>{inr(pl.price.monthly)}<span className="text-sm font-medium" style={text2}>{pl.free ? ' for 24 hours' : '/month'}</span></p>
                 <ul className="mt-3 space-y-1.5">
                   {pl.highlights.slice(0, 4).map((h) => (
                     <li key={h} className="flex gap-2 text-xs" style={text2}><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" /> {h}</li>
