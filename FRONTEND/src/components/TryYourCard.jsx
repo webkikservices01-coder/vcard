@@ -76,6 +76,9 @@ export default function TryYourCard() {
           <p className={`mt-3 text-sm sm:text-base ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
             Type your details and add a photo. Your card appears on the right as you type. Nothing is uploaded until you sign up.
           </p>
+          <p className={`mt-3 text-sm sm:text-base ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            It is a quick way to test a name card design AI users can share: check how your name, role and brand look before you create an account.
+          </p>
           <form className="mt-8 grid gap-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
             <div>
               <label className={label} htmlFor="try-name">Full name</label>

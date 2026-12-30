@@ -43,6 +43,7 @@ import HOME_SCHEMA from "../data/homeSchema.json";
 import HomeExplainer from "../components/HomeExplainer";
 import TryYourCard from "../components/TryYourCard";
 import CustomerStories from "../components/CustomerStories";
+import { DesignFreeSection, PaperVsDigital, WhichPlan, DesignTips, TeamSection, FinalCta } from "../components/HomeMoreContent";
 import { PRICING_ENABLED } from "../utils/plan";
 import { useTheme } from "../context/ThemeContext";
 import { onFirstInteraction } from "../utils/firstInteraction";
@@ -1123,6 +1124,9 @@ export function LandingPage() {
               <TypewriterText 
                 text="Create a stunning AI digital business card and share it instantly with a QR code, an NFC tap, or one custom link. Your AI assistant greets visitors, answers questions, and handles follow-ups 24/7. Built for professionals who care about first impressions." 
               />
+              <p className={`mt-3 text-base leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+                Ai Cardly, written as Aicardly, lets you start free, with no time limit.
+              </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
@@ -1286,6 +1290,9 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* ── 4b. Design a free card (3 cards) ── */}
+      <DesignFreeSection />
+
       {/* ── 5. Features Section ─────────────────────────────── */}
       <section 
         id="features" 
@@ -1340,6 +1347,9 @@ export function LandingPage() {
         </div>
       </section>
 
+
+      {/* ── 5b. Paper card vs digital card ── */}
+      <PaperVsDigital />
 
       {/* ── 6. Pricing Section ──────────────────────────────── */}
       {PRICING_ENABLED && (
@@ -1466,6 +1476,7 @@ export function LandingPage() {
         <p className={`relative z-10 mx-auto mt-10 max-w-3xl text-center text-sm ${isDark ? "text-slate-300" : "text-slate-600"}`}>
           <span className="font-bold">Free plan: </span>{FREE_TRIAL.summary}
         </p>
+        <WhichPlan />
       </section>
       )}
 
@@ -1546,6 +1557,10 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* ── 8b. Design tips + team pages ── */}
+      <DesignTips />
+      <TeamSection />
+
       {/* ── 9. FAQ Section (same Q&A as the FAQPage schema: src/data/homeSchema.json) ── */}
       <section id="faq" className="cv-auto relative mx-auto max-w-3xl px-6 pb-24 lg:px-10">
         <SectionHeading eyebrow="FAQ" title="Questions, Answered." subtitle="Everything people ask before making their first Aicardly." />
@@ -1569,6 +1584,9 @@ export function LandingPage() {
           More questions? See all <Link to="/faqs" className={`font-semibold hover:underline ${isDark ? "text-[#ff6b9d]" : "text-[#C00A55]"}`}>FAQs</Link>.
         </p>
       </section>
+
+      {/* ── 10. Final call to action ── */}
+      <FinalCta />
       </main>
 
       <PublicFooter />

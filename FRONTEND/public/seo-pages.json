@@ -3,8 +3,8 @@
   "site": "https://aicardly.com",
   "pages": {
     "/": {
-      "title": "Buy Smart NFC Digital Contactless & Smart Business Card | Aicardly",
-      "description": "Upgrade your networking with an NFC Smart Business Digital Contactless Card. Share your professional contact details instantly with a tap. Explore smart digital networking with Aicardly.",
+      "title": "Aicardly: AI Digital Business Card & Visiting Card Maker",
+      "description": "Design an AI digital business card with QR, NFC and link sharing. Start free on Aicardly with no time limit. AI plans from ₹300/month + GST.",
       "faqs": [
         {
           "q": "What is an AI digital business card?",
@@ -29,6 +29,10 @@
         {
           "q": "Can I get a custom link like aicardly.com/yourname?",
           "a": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
+        },
+        {
+          "q": "Can I design a free AI digital business card on Cardly AI?",
+          "a": "If by Cardly AI you mean Aicardly, yes. You can preview your card without signing up, then create it and use it free with no time limit. The Free plan does not include the AI chatbot; for the chatbot and AI calls, choose a paid plan starting at ₹300 per month plus GST."
         }
       ],
       "faqHeading": "Questions, answered",
@@ -100,8 +104,8 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/#webpage",
               "url": "https://aicardly.com/",
-              "name": "Buy Smart NFC Digital Contactless & Smart Business Card | Aicardly",
-              "description": "Upgrade your networking with an NFC Smart Business Digital Contactless Card. Share your professional contact details instantly with a tap. Explore smart digital networking with Aicardly.",
+              "name": "Aicardly: AI Digital Business Card & Visiting Card Maker",
+              "description": "Design an AI digital business card with QR, NFC and link sharing. Start free on Aicardly with no time limit. AI plans from ₹300/month + GST.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -238,6 +242,14 @@
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I design a free AI digital business card on Cardly AI?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "If by Cardly AI you mean Aicardly, yes. You can preview your card without signing up, then create it and use it free with no time limit. The Free plan does not include the AI chatbot; for the chatbot and AI calls, choose a paid plan starting at ₹300 per month plus GST."
                   }
                 }
               ]
