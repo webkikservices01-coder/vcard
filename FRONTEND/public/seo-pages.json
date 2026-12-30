@@ -19,8 +19,8 @@
           "a": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
         },
         {
-          "q": "Is there a free trial?",
-          "a": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+          "q": "Is there a free plan?",
+          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
           "q": "How does the AI chat widget work?",
@@ -139,11 +139,11 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "Free trial (24 hours)",
+                  "name": "Free plan",
                   "price": "0",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
-                  "description": "1 card, 1 theme, 4 AI chatbot answers. No credit card."
+                  "description": "1 card, 1 theme, QR code and link. No AI chatbot. No credit card."
                 },
                 {
                   "@type": "Offer",
@@ -159,7 +159,7 @@
                     "unitText": "month",
                     "valueAddedTaxIncluded": false
                   },
-                  "description": "3 cards, 3 themes, 25 AI chats/month, live AI voice calls, hidden Aicardly branding, priority support. GST extra."
+                  "description": "1 card, 3 themes, AI chatbot with 25 chats/month, hidden Aicardly branding, priority support. GST extra."
                 },
                 {
                   "@type": "Offer",
@@ -175,7 +175,7 @@
                     "unitText": "month",
                     "valueAddedTaxIncluded": false
                   },
-                  "description": "7 cards, all 10 themes, unlimited AI chats, voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 support. GST extra."
+                  "description": "1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 support. GST extra."
                 }
               ],
               "featureList": [
@@ -218,10 +218,10 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is there a free trial?",
+                  "name": "Is there a free plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
                   }
                 },
                 {
@@ -248,7 +248,7 @@
     },
     "/features": {
       "title": "Digital Business Card Features: AI, QR & NFC | Aicardly",
-      "description": "AI chat assistant, smart QR codes, NFC tap, WhatsApp connect, custom link and visit analytics in one digital business card. Try it free for 24 hours.",
+      "description": "AI chat assistant, smart QR codes, NFC tap, WhatsApp connect, custom link and visit analytics in one digital business card. Start free, no time limit.",
       "jsonld": [
         {
           "@context": "https://schema.org",
@@ -318,7 +318,7 @@
               "@id": "https://aicardly.com/features#webpage",
               "url": "https://aicardly.com/features",
               "name": "Digital Business Card Features: AI, QR & NFC | Aicardly",
-              "description": "AI chat assistant, smart QR codes, NFC tap, WhatsApp connect, custom link and visit analytics in one digital business card. Try it free for 24 hours.",
+              "description": "AI chat assistant, smart QR codes, NFC tap, WhatsApp connect, custom link and visit analytics in one digital business card. Start free, no time limit.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -379,7 +379,7 @@
                   "name": "Can the AI call visitors back?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Smart AI Card includes live AI voice calls, and AI Agent Pro adds video calls and a WhatsApp Business bot."
+                    "text": "Smart AI Card includes the AI chatbot, and AI Agent Pro adds live AI voice and video calls and a WhatsApp Business bot."
                   }
                 },
                 {
@@ -426,7 +426,7 @@
         },
         {
           "q": "Can the AI call visitors back?",
-          "a": "Smart AI Card includes live AI voice calls, and AI Agent Pro adds video calls and a WhatsApp Business bot."
+          "a": "Smart AI Card includes the AI chatbot, and AI Agent Pro adds live AI voice and video calls and a WhatsApp Business bot."
         },
         {
           "q": "Do visitors need to install an app?",
@@ -449,7 +449,7 @@
     },
     "/pricing": {
       "title": "Digital Business Card Price from ₹300/Month | Aicardly",
-      "description": "Try Aicardly free for 24 hours, then pick Smart AI Card at ₹300/month or AI Agent Pro at ₹500/month + GST. AI chatbot, QR code and analytics included.",
+      "description": "Start Aicardly free with no time limit, or pick Smart AI Card at ₹300/month or AI Agent Pro at ₹500/month + GST for the AI chatbot and AI calls.",
       "jsonld": [
         {
           "@context": "https://schema.org",
@@ -519,7 +519,7 @@
               "@id": "https://aicardly.com/pricing#webpage",
               "url": "https://aicardly.com/pricing",
               "name": "Digital Business Card Price from ₹300/Month | Aicardly",
-              "description": "Try Aicardly free for 24 hours, then pick Smart AI Card at ₹300/month or AI Agent Pro at ₹500/month + GST. AI chatbot, QR code and analytics included.",
+              "description": "Start Aicardly free with no time limit, or pick Smart AI Card at ₹300/month or AI Agent Pro at ₹500/month + GST for the AI chatbot and AI calls.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -562,11 +562,11 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "Free trial (24 hours)",
+                  "name": "Free plan",
                   "price": "0",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
-                  "description": "1 card, 1 theme, 4 AI chatbot answers. No credit card."
+                  "description": "1 card, 1 theme, QR code and link. No AI chatbot. No credit card."
                 },
                 {
                   "@type": "Offer",
@@ -582,7 +582,7 @@
                     "unitText": "month",
                     "valueAddedTaxIncluded": false
                   },
-                  "description": "3 cards, 3 themes, 25 AI chats/month, live AI voice calls, hidden Aicardly branding, priority support. GST extra."
+                  "description": "1 card, 3 themes, AI chatbot with 25 chats/month, hidden Aicardly branding, priority support. GST extra."
                 },
                 {
                   "@type": "Offer",
@@ -598,7 +598,7 @@
                     "unitText": "month",
                     "valueAddedTaxIncluded": false
                   },
-                  "description": "7 cards, all 10 themes, unlimited AI chats, voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 support. GST extra."
+                  "description": "1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 support. GST extra."
                 }
               ]
             },
@@ -608,10 +608,10 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Is there a free trial?",
+                  "name": "Is there a free plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
                   }
                 },
                 {
@@ -619,7 +619,7 @@
                   "name": "How much does Aicardly cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "There is a free 24-hour trial first. After that, Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
+                    "text": "There is a Free plan with no time limit. Paid plans: Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
                   }
                 },
                 {
@@ -632,10 +632,10 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What happens when the free trial ends?",
+                  "name": "Does the Free plan ever end?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Your card pauses after 24 hours. Choose any plan to bring it back live with all your details."
+                    "text": "No. The Free plan has no time limit, so your card stays live. Choose a plan when you want the AI chatbot, more themes or AI calls."
                   }
                 },
                 {
@@ -661,20 +661,20 @@
       ],
       "faqs": [
         {
-          "q": "Is there a free trial?",
-          "a": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+          "q": "Is there a free plan?",
+          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
           "q": "How much does Aicardly cost?",
-          "a": "There is a free 24-hour trial first. After that, Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
+          "a": "There is a Free plan with no time limit. Paid plans: Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
         },
         {
           "q": "Is GST included in the price?",
           "a": "No. All plan prices are plus GST."
         },
         {
-          "q": "What happens when the free trial ends?",
-          "a": "Your card pauses after 24 hours. Choose any plan to bring it back live with all your details."
+          "q": "Does the Free plan ever end?",
+          "a": "No. The Free plan has no time limit, so your card stays live. Choose a plan when you want the AI chatbot, more themes or AI calls."
         },
         {
           "q": "Can I change my plan later?",
@@ -1003,7 +1003,7 @@
     },
     "/faqs": {
       "title": "Digital Business Card FAQs: NFC, Pricing & AI | Aicardly",
-      "description": "Answers on how NFC cards work, the free trial, pricing, custom links and the AI chat widget. Everything to know before creating your Aicardly card.",
+      "description": "Answers on how NFC cards work, the Free plan, pricing, custom links and the AI chat widget. Everything to know before creating your Aicardly card.",
       "faqs": [
         {
           "q": "What is an AI digital business card?",
@@ -1026,12 +1026,12 @@
           "a": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
         },
         {
-          "q": "Is there a free trial?",
-          "a": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+          "q": "Is there a free plan?",
+          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
           "q": "How much does Aicardly cost?",
-          "a": "There is a free 24-hour trial first. After that, Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
+          "a": "There is a Free plan with no time limit. Paid plans: Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
         },
         {
           "q": "Is GST included in the price?",
@@ -1132,7 +1132,7 @@
               "@id": "https://aicardly.com/faqs#webpage",
               "url": "https://aicardly.com/faqs",
               "name": "Digital Business Card FAQs: NFC, Pricing & AI | Aicardly",
-              "description": "Answers on how NFC cards work, the free trial, pricing, custom links and the AI chat widget. Everything to know before creating your Aicardly card.",
+              "description": "Answers on how NFC cards work, the Free plan, pricing, custom links and the AI chat widget. Everything to know before creating your Aicardly card.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -1208,10 +1208,10 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is there a free trial?",
+                  "name": "Is there a free plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The free trial runs for 24 hours with no credit card. It includes 1 card, 1 theme and 4 AI chatbot answers. After 24 hours the card pauses until you choose a plan."
+                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
                   }
                 },
                 {
@@ -1219,7 +1219,7 @@
                   "name": "How much does Aicardly cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "There is a free 24-hour trial first. After that, Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
+                    "text": "There is a Free plan with no time limit. Paid plans: Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
                   }
                 },
                 {
@@ -2368,15 +2368,15 @@
     },
     "/ai-digital-card": {
       "title": "Free AI Digital Business Card: Design Yours Now | Aicardly",
-      "description": "Get a free AI digital business card live for 24 hours. Add your photo, bio and colours, then share your visiting card by link, QR code or NFC. No payment now.",
+      "description": "Get a free AI digital business card with no time limit. Add your photo, bio and colours, then share your visiting card by link, QR code or NFC. No payment.",
       "faqs": [
         {
           "q": "Is the AI digital business card really free?",
-          "a": "Yes, for the first 24 hours. You can create your card, publish it and share it without paying or entering any bank card details. After that, plans start at ₹300 a month plus GST."
+          "a": "Yes. You can create your card, publish it and share it without paying or entering any bank card details, and the Free plan has no time limit. Paid plans for more features start at ₹300 a month plus GST."
         },
         {
-          "q": "What happens to my card after 24 hours?",
-          "a": "Your card pauses until you choose a plan. Your link and design are kept, so the card comes back as you left it once you upgrade."
+          "q": "Will my free card stop working after some time?",
+          "a": "No. The Free plan has no time limit, so your card stays live. When you upgrade, your link and design stay the same and the new features switch on at once."
         },
         {
           "q": "Do I need design skills to make a card?",
@@ -2409,7 +2409,7 @@
               "@id": "https://aicardly.com/ai-digital-card#webpage",
               "url": "https://aicardly.com/ai-digital-card",
               "name": "Free AI Digital Business Card: Design Yours Now | Aicardly",
-              "description": "Get a free AI digital business card live for 24 hours. Add your photo, bio and colours, then share your visiting card by link, QR code or NFC. No payment now.",
+              "description": "Get a free AI digital business card with no time limit. Add your photo, bio and colours, then share your visiting card by link, QR code or NFC. No payment.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -2445,15 +2445,15 @@
                   "name": "Is the AI digital business card really free?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes, for the first 24 hours. You can create your card, publish it and share it without paying or entering any bank card details. After that, plans start at ₹300 a month plus GST."
+                    "text": "Yes. You can create your card, publish it and share it without paying or entering any bank card details, and the Free plan has no time limit. Paid plans for more features start at ₹300 a month plus GST."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "What happens to my card after 24 hours?",
+                  "name": "Will my free card stop working after some time?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Your card pauses until you choose a plan. Your link and design are kept, so the card comes back as you left it once you upgrade."
+                    "text": "No. The Free plan has no time limit, so your card stays live. When you upgrade, your link and design stay the same and the new features switch on at once."
                   }
                 },
                 {
@@ -2504,7 +2504,7 @@
     },
     "/ai-digital-business-card": {
       "title": "Buy AI Digital Business Card Online | Aicardly",
-      "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Try free for 24 hours.",
+      "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Start free today.",
       "faqs": [
         {
           "q": "Can I buy an AI digital business card online without any app?",
@@ -2523,8 +2523,8 @@
           "a": "Yes, as many times as you like. Edit anything from your dashboard and the change shows up instantly for everyone who has your link or QR code."
         },
         {
-          "q": "Is there a free trial before I pay?",
-          "a": "Yes. You get 24 hours free with 1 card, 1 theme and 4 AI chatbot answers. No credit card needed. After that, the card pauses until you choose a plan."
+          "q": "Is there a free plan before I pay?",
+          "a": "Yes. The Free plan gives you 1 card and 1 theme, with no time limit and no credit card. Upgrade any time for the AI chatbot and AI calls."
         },
         {
           "q": "Are the prices inclusive of GST?",
@@ -2575,7 +2575,7 @@
               "@id": "https://aicardly.com/ai-digital-business-card#webpage",
               "url": "https://aicardly.com/ai-digital-business-card",
               "name": "Buy AI Digital Business Card Online | Aicardly",
-              "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Try free for 24 hours.",
+              "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Start free today.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
@@ -2609,7 +2609,7 @@
               "@type": "Product",
               "@id": "https://aicardly.com/ai-digital-business-card#product",
               "name": "AI Digital Business Card",
-              "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Try free for 24 hours.",
+              "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Start free today.",
               "url": "https://aicardly.com/ai-digital-business-card",
               "image": "https://aicardly.com/logo.png",
               "brand": {
@@ -2696,10 +2696,10 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is there a free trial before I pay?",
+                  "name": "Is there a free plan before I pay?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. You get 24 hours free with 1 card, 1 theme and 4 AI chatbot answers. No credit card needed. After that, the card pauses until you choose a plan."
+                    "text": "Yes. The Free plan gives you 1 card and 1 theme, with no time limit and no credit card. Upgrade any time for the AI chatbot and AI calls."
                   }
                 },
                 {
@@ -2754,7 +2754,7 @@
         },
         {
           "q": "Can I try it before buying?",
-          "a": "Yes. You get a free 24-hour trial with 1 card, 1 theme and 4 AI answers, and you don't need a credit card."
+          "a": "Yes. The Free plan gives you 1 card and 1 theme with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans."
         }
       ],
       "faqHeading": "AI Smart NFC Card Online: FAQs",
@@ -2937,7 +2937,7 @@
                   "name": "Can I try it before buying?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. You get a free 24-hour trial with 1 card, 1 theme and 4 AI answers, and you don't need a credit card."
+                    "text": "Yes. The Free plan gives you 1 card and 1 theme with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans."
                   }
                 }
               ]
@@ -2948,7 +2948,7 @@
     },
     "/smart-digital-contactless-card": {
       "title": "Buy Smart Digital Contactless Card Online | Aicardly",
-      "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free 24-hour trial.",
+      "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free plan available.",
       "faqs": [
         {
           "q": "What is a smart digital contactless card?",
@@ -2960,7 +2960,7 @@
         },
         {
           "q": "Can my whole team get cards?",
-          "a": "Yes. Smart AI Card gives you 3 cards and AI Agent Pro gives you 7, all under one account."
+          "a": "Yes. Every plan has 1 card per account, so each team member makes their own account and card, on the Free plan or any paid plan."
         },
         {
           "q": "How do I know if people opened my card?",
@@ -3019,7 +3019,7 @@
               "@id": "https://aicardly.com/smart-digital-contactless-card#webpage",
               "url": "https://aicardly.com/smart-digital-contactless-card",
               "name": "Buy Smart Digital Contactless Card Online | Aicardly",
-              "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free 24-hour trial.",
+              "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free plan available.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
@@ -3053,7 +3053,7 @@
               "@type": "Product",
               "@id": "https://aicardly.com/smart-digital-contactless-card#product",
               "name": "Smart Digital Contactless Card",
-              "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free 24-hour trial.",
+              "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free plan available.",
               "url": "https://aicardly.com/smart-digital-contactless-card",
               "image": "https://aicardly.com/logo.png",
               "brand": {
@@ -3127,7 +3127,7 @@
                   "name": "Can my whole team get cards?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Smart AI Card gives you 3 cards and AI Agent Pro gives you 7, all under one account."
+                    "text": "Yes. Every plan has 1 card per account, so each team member makes their own account and card, on the Free plan or any paid plan."
                   }
                 },
                 {
@@ -3186,7 +3186,7 @@
         },
         {
           "q": "How much does the NFC digital contactless card cost?",
-          "a": "Plans start at ₹300 a month plus GST, after a free 24-hour trial."
+          "a": "There is a Free plan, and paid plans start at ₹300 a month plus GST."
         },
         {
           "q": "Do you deliver outside India?",
@@ -3357,7 +3357,7 @@
                   "name": "How much does the NFC digital contactless card cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Plans start at ₹300 a month plus GST, after a free 24-hour trial."
+                    "text": "There is a Free plan, and paid plans start at ₹300 a month plus GST."
                   }
                 },
                 {
@@ -3408,7 +3408,7 @@
         },
         {
           "q": "I run a small shop. Which plan is enough?",
-          "a": "For most single shops, Smart AI Card at ₹300 a month plus GST is enough. It gives you 3 cards, 25 AI chats a month, a QR code, lead form and analytics. Start with the free 24-hour trial, and upgrade any time from your dashboard."
+          "a": "For most single shops, Smart AI Card at ₹300 a month plus GST is enough. It gives you your card with an AI chatbot (25 chats a month), a QR code, lead form and analytics. Start on the Free plan, and upgrade any time from your dashboard."
         },
         {
           "q": "Do my customers need to download an app?",
@@ -3416,7 +3416,7 @@
         },
         {
           "q": "Can I give cards to my staff too?",
-          "a": "Yes. Smart AI Card covers 3 cards and AI Agent Pro covers 7 under one account."
+          "a": "Yes. Every plan has 1 card per account, so each staff member makes their own account and card."
         },
         {
           "q": "Can I print the QR code on my shop board and bills?",
@@ -3652,7 +3652,7 @@
                   "name": "I run a small shop. Which plan is enough?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "For most single shops, Smart AI Card at ₹300 a month plus GST is enough. It gives you 3 cards, 25 AI chats a month, a QR code, lead form and analytics. Start with the free 24-hour trial, and upgrade any time from your dashboard."
+                    "text": "For most single shops, Smart AI Card at ₹300 a month plus GST is enough. It gives you your card with an AI chatbot (25 chats a month), a QR code, lead form and analytics. Start on the Free plan, and upgrade any time from your dashboard."
                   }
                 },
                 {
@@ -3668,7 +3668,7 @@
                   "name": "Can I give cards to my staff too?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Smart AI Card covers 3 cards and AI Agent Pro covers 7 under one account."
+                    "text": "Yes. Every plan has 1 card per account, so each staff member makes their own account and card."
                   }
                 },
                 {
@@ -3687,7 +3687,7 @@
     },
     "/digital-business-card-west-delhi": {
       "title": "Buy NFC Contactless & AI Business Card in West Delhi",
-      "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free 24-hour trial.",
+      "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free plan available.",
       "faqs": [
         {
           "q": "Which areas in West Delhi do you serve?",
@@ -3710,8 +3710,8 @@
           "a": "Yes. Add products and services with prices, or upload brochures and PDFs to your card."
         },
         {
-          "q": "What happens after the free trial ends?",
-          "a": "Your card pauses after 24 hours until you choose a plan. Nothing is charged automatically because no card details are needed for the trial."
+          "q": "Does the Free plan ever end?",
+          "a": "No. The Free plan has no time limit, and nothing is ever charged automatically because no card details are needed."
         },
         {
           "q": "Can I hide the Aicardly branding on my card?",
@@ -3758,7 +3758,7 @@
               "@id": "https://aicardly.com/digital-business-card-west-delhi#webpage",
               "url": "https://aicardly.com/digital-business-card-west-delhi",
               "name": "Buy NFC Contactless & AI Business Card in West Delhi",
-              "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free 24-hour trial.",
+              "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free plan available.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
               },
@@ -3875,7 +3875,7 @@
               "@id": "https://aicardly.com/digital-business-card-west-delhi#service",
               "name": "Digital Business Card in West Delhi",
               "serviceType": "NFC and AI Digital Business Card",
-              "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free 24-hour trial.",
+              "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free plan available.",
               "provider": {
                 "@id": "https://aicardly.com/#localbusiness"
               },
@@ -4016,10 +4016,10 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What happens after the free trial ends?",
+                  "name": "Does the Free plan ever end?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Your card pauses after 24 hours until you choose a plan. Nothing is charged automatically because no card details are needed for the trial."
+                    "text": "No. The Free plan has no time limit, and nothing is ever charged automatically because no card details are needed."
                   }
                 },
                 {

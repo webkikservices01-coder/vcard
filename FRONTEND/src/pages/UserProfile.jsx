@@ -7,6 +7,7 @@ import GlassCard from '../components/ui/GlassCard';
 import GradientButton from '../components/ui/GradientButton';
 import MeshBackground from '../components/ui/MeshBackground';
 import { fadeUp } from '../utils/motion';
+import { planLabel } from '../utils/plan';
 import PasswordEye from '../components/PasswordEye';
 
 const token = () => localStorage.getItem('token');
@@ -107,7 +108,7 @@ const UserProfile = () => {
         <div>
           <h3 className="text-base font-bold" style={{ color: 'var(--surface-text)' }}>{`${profile.firstName} ${profile.lastName}`.trim() || 'User'}</h3>
           <div className="flex items-center space-x-2 mt-1.5 flex-wrap gap-1.5">
-            <span className="inline-block border-2 border-brand-500 text-brand-500 text-xs font-bold px-3 py-1 rounded-full">{profile.plan}</span>
+            <span className="inline-block border-2 border-brand-500 text-brand-500 text-xs font-bold px-3 py-1 rounded-full">{planLabel(profile.plan)}</span>
             <span
               className={`inline-block text-xs font-semibold px-3 py-1 rounded-full ${profile.status === 'active' ? 'bg-gradient-to-r from-brand-600 to-brand-700 text-white' : ''}`}
               style={profile.status !== 'active' ? { background: 'var(--surface-2)', color: 'var(--surface-text-2)' } : undefined}

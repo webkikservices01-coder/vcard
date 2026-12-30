@@ -1,3 +1,8 @@
+// FREE PLAN (default, FREE_FOREVER unset or 'true'): a free account's card never pauses. Its limits
+// (1 card, 1 theme, 4 AI answers) still apply. Only an admin "end trial now" (upgrade.trialEndsAt)
+// or a TRIAL_END_EMAILS test account still pauses, using the rules below.
+// Set FREE_FOREVER=false to bring back the 24-hour free trial for everyone.
+//
 // The 24-hour free trial. A free account's card works for 24 hours after its first card is made.
 // Then the card pauses (its public page says so) and the owner gets an upgrade link:
 //   - by email: /upgrade/<token>, a no-login page to pick any plan and pay (Cashfree checkout)
@@ -31,6 +36,8 @@ const testResend = (user) => !!(RESEND_SINCE && END_NOW.has(String(user?.email |
 const hashToken = (t) => crypto.createHash('sha256').update(String(t)).digest('hex');
 const firstName = (u) => String(u?.name || '').trim().split(/\s+/)[0] || 'there';
 
+const FREE_FOREVER = process.env.FREE_FOREVER !== 'false';
+
 // Paid, lifetime and admin accounts (or pricing switched off) never pause.
 const exempt = (user) => !PRICING_ENABLED || !user || user.isAdmin || isPaid(user);
 
@@ -57,6 +64,8 @@ function windowFor(firstAt, endsAt) {
 // Everything the dashboard and the public card need to know.
 async function trialState(user, firstAt) {
   if (exempt(user)) return { active: false };
+  // Free plan: no time limit, unless an admin ended this account's free time (or it is a test account).
+  if (FREE_FOREVER && !user.upgrade?.trialEndsAt && !END_NOW.has(String(user.email || '').toLowerCase())) return { active: false, free: true };
   const at = firstAt === undefined ? await firstCardAt(user._id) : firstAt;
   const w = windowFor(at, user.upgrade?.trialEndsAt || (END_NOW.has(String(user.email || '').toLowerCase()) ? new Date(0) : null));
   if (!w) return { active: true, started: false, hours: TRIAL_HOURS };
@@ -217,4 +226,4 @@ async function endTrialNow(user) {
   return { state, sent };
 }
 
-module.exports = { endTrialNow, TRIAL_HOURS, TRIAL_FLOOR, SMS_PLAN, exempt, firstCardAt, trialState, isCardPaused, sendUpgradeLink, userForToken, newUpgradeToken, sweep, nudge };
+module.exports = { FREE_FOREVER, endTrialNow, TRIAL_HOURS, TRIAL_FLOOR, SMS_PLAN, exempt, firstCardAt, trialState, isCardPaused, sendUpgradeLink, userForToken, newUpgradeToken, sweep, nudge };

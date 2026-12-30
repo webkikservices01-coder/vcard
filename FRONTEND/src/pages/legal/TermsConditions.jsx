@@ -39,8 +39,8 @@ const TermsConditions = () => (
     </p>
     <ul>
       <li>
-        <strong>Free trial:</strong> new accounts get a 24-hour free trial with no credit card. After 24 hours
-        the card pauses until you choose a paid plan. There is no free plan.
+        <strong>Free plan:</strong> new accounts start on the Free plan with no credit card and no time limit:
+        1 card and 1 theme, without the AI chatbot. Paid plans add the AI chatbot and AI calls.
       </li>
       <li>
         <strong>Billing period:</strong> monthly plans run for one month and yearly plans for one year from the

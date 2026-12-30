@@ -19,7 +19,7 @@ import signupRules from '../data/signupRules.json';
 //      (editable, checked against GET /api/buy/username/:u).
 //   2. They design the card with a live preview next to the form.
 //   3. "Create my free card" asks for email + WhatsApp, then POST /api/buy/free makes the account
-//      and card on the 24-hour free trial and signs them in (BACKEND/routes/buy.js).
+//      and card on the Free plan and signs them in (BACKEND/routes/buy.js).
 //   4. The success screen pushes the plans: "keep my card live" buys one with Cashfree
 //      (POST /api/buy/start). Cashfree brings the buyer back here (?t=…&order_id=…).
 // Buying straight away (skipping the trial) stays possible lower on the page.
@@ -137,7 +137,7 @@ const planName = (p) => p.name.replace(/\b\w+/g, (w) => w[0] + w.slice(1).toLowe
 const STEPS = [
   { icon: Link2, title: 'Claim your link', text: 'Type your name: aicardly.com/you' },
   { icon: PenLine, title: 'Design it', text: 'Photo, bio and colours' },
-  { icon: Clock, title: 'Live free for 24h', text: 'Then keep it with a plan' },
+  { icon: Clock, title: 'Live free', text: 'Upgrade any time for more' },
 ];
 
 // What a plan adds to the card: shown locked while they design and after the free card is made,
@@ -145,10 +145,10 @@ const STEPS = [
 const PREMIUM = [
   { icon: Bot, title: 'AI assistant on your card', text: 'Answers your visitors 24/7 and collects their details', plan: 'Smart AI Card' },
   { icon: BarChart3, title: 'Leads & analytics', text: 'See who viewed your card and tapped your links', plan: 'Smart AI Card' },
-  { icon: PhoneCall, title: 'Live AI voice call', text: 'Visitors talk to your AI, it books meetings', plan: 'Smart AI Card' },
+  { icon: PhoneCall, title: 'Live AI voice call', text: 'Visitors talk to your AI, it books meetings', plan: 'AI Agent Pro' },
   { icon: EyeOff, title: 'Hide Aicardly branding', text: 'Your card, only your name on it', plan: 'Smart AI Card' },
   { icon: Video, title: 'AI video call', text: 'A face-to-face AI that represents you', plan: 'AI Agent Pro' },
-  { icon: LayoutTemplate, title: 'All 10 premium designs', text: 'Up to 7 cards for your team or brands', plan: 'AI Agent Pro' },
+  { icon: LayoutTemplate, title: 'All 10 premium designs', text: 'Every card theme, for any look', plan: 'AI Agent Pro' },
 ];
 
 function StepBar({ at }) {
@@ -243,7 +243,7 @@ function ClaimStep({ d, slug, check, setField, setSlug, ready, onClaim }) {
           <Shine />
           Claim my link <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
         </motion.button>
-        <p className="mt-3 text-center text-xs" style={{ color: 'var(--surface-text-2)' }}>Free for 24 hours · no sign-up · no payment</p>
+        <p className="mt-3 text-center text-xs" style={{ color: 'var(--surface-text-2)' }}>Free · no sign-up · no payment</p>
       </form>
     </motion.section>
   );
@@ -519,7 +519,7 @@ function DetailsDialog({ mode, d, look, slug, setField, setPhone, plan, billing,
         </button>
         <h2 id="buy-title" className="text-xl font-bold" style={{ color: 'var(--surface-text)' }}>{free ? 'Make my card live' : 'Almost there'}</h2>
         <p className="mt-1 text-sm" style={{ color: 'var(--surface-text-2)' }}>
-          {free ? 'Free for 24 hours. No payment, no password. Just verify your WhatsApp number.' : 'Where should we send your card and invoice? No sign-up needed.'}
+          {free ? 'Free, with no time limit. No payment, no password. Just verify your WhatsApp number.' : 'Where should we send your card and invoice? No sign-up needed.'}
         </p>
         {slug && (
           <p className="mt-4 rounded-xl px-3 py-2 text-center font-mono text-sm font-semibold text-[#E70C65]" style={{ background: 'var(--surface-1)' }}>
@@ -675,7 +675,6 @@ function PlanGrid({ billing, planId, setPlanId, onBuy, busyId }) {
   );
 }
 
-const hoursLeft = (until) => Math.max(0, Math.ceil((until - Date.now()) / 3600000));
 
 // After /free: the card is live on the trial. Celebrate, sign in, and push the plans.
 function FreeLive({ done, d, look, onRestart }) {
@@ -736,8 +735,8 @@ function FreeLive({ done, d, look, onRestart }) {
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? 'Copied!' : 'Copy link'}
           </motion.button>
         </div>
-        <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-4 py-1.5 text-sm font-semibold text-amber-700">
-          <Clock className="h-4 w-4" /> Free for {hoursLeft(done.until)} more hours, then it pauses
+        <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-4 py-1.5 text-sm font-semibold text-emerald-700">
+          <CheckCircle2 className="h-4 w-4" /> Free plan · no time limit
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a href={`https://wa.me/?text=${encodeURIComponent(`My digital business card: ${link}`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-bold" style={{ borderColor: 'var(--surface-border)', color: 'var(--surface-text)' }}>
@@ -755,13 +754,13 @@ function FreeLive({ done, d, look, onRestart }) {
       <motion.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.5 }} className="mt-14 rounded-[2rem] border p-6 shadow-2xl sm:p-10" style={{ borderColor: 'var(--surface-border)', background: 'var(--surface-1)' }} aria-labelledby="keep-h">
         <div className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#E70C65]/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#E70C65]">
-            <Crown className="h-3.5 w-3.5" /> Keep your link
+            <Crown className="h-3.5 w-3.5" /> Upgrade your card
           </span>
           <h2 id="keep-h" className="mt-3 text-2xl font-bold sm:text-3xl" style={{ color: 'var(--surface-text)' }}>
-            Don't lose aicardly.com/{done.username}
+            Do more with aicardly.com/{done.username}
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm" style={{ color: 'var(--surface-text-2)' }}>
-            Pick a plan now and your card stays live with no break, plus the AI assistant that answers your visitors 24/7, lead capture and analytics.
+            Your card stays free. Pick a plan when you want the AI chatbot that answers your visitors, more themes, or live AI voice and video calls.
           </p>
         </div>
         <h3 className="mt-8 text-center text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--surface-text-2)' }}>Unlock on your card</h3>
@@ -943,15 +942,15 @@ export default function AiDigitalCard() {
       <main className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#E70C65]/20 bg-[#E70C65]/10 px-3.5 py-1.5 text-xs font-semibold text-[#E70C65]">
-            <Sparkles className="h-3.5 w-3.5" /> 24 hours free · no sign-up · no payment
+            <Sparkles className="h-3.5 w-3.5" /> Free · no sign-up · no payment
           </span>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl" style={{ color: 'var(--surface-text)' }}>
             {designing ? <>Design your <span className="bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] bg-clip-text text-transparent">AI digital card</span></> : <>Design Your Free <span className="bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] bg-clip-text text-transparent">AI Digital Business Card</span></>}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl" style={{ color: 'var(--surface-text-2)' }}>
             {designing
-              ? 'Add your photo and details and watch your card come alive. It goes live free for 24 hours.'
-              : 'Start with your own link like aicardly.com/your-name. Then design your card and it goes live free for 24 hours. Share it by QR, NFC tap or link.'}
+              ? 'Add your photo and details and watch your card come alive. It goes live free.'
+              : 'Start with your own link like aicardly.com/your-name. Then design your card and it goes live free. Share it by QR, NFC tap or link.'}
           </p>
         </motion.div>
 
@@ -1012,7 +1011,7 @@ export default function AiDigitalCard() {
 
             <div className="mt-6 border-t pt-5" style={{ borderColor: 'var(--surface-border)' }}>
               <h3 className="mb-1 flex items-center gap-2 text-sm font-bold" style={{ color: 'var(--surface-text)' }}><Crown className="h-4 w-4 text-amber-500" /> Premium features</h3>
-              <p className="mb-3 text-xs" style={{ color: 'var(--surface-text-2)' }}>Add these to your card with a plan, now or after your free 24 hours.</p>
+              <p className="mb-3 text-xs" style={{ color: 'var(--surface-text-2)' }}>Add these to your card with a plan, now or later.</p>
               <PremiumFeatures compact onUnlock={toPlans} />
             </div>
 
@@ -1032,7 +1031,7 @@ export default function AiDigitalCard() {
                 <Sparkles className="h-5 w-5" /> Create my free card <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </motion.button>
               <p className="text-center text-xs" style={{ color: 'var(--surface-text-2)' }}>
-                {ready ? <>Goes live at <b className="text-[#E70C65]">aicardly.com/{cleanSlug(slug)}</b> · free for 24 hours · no payment</> : 'Add your name above to continue'}
+                {ready ? <>Goes live at <b className="text-[#E70C65]">aicardly.com/{cleanSlug(slug)}</b> · free · no payment</> : 'Add your name above to continue'}
               </p>
             </div>
           </motion.section>
@@ -1043,11 +1042,11 @@ export default function AiDigitalCard() {
           </div>
         </div>
 
-        {/* Skip the trial: buy a plan now */}
+        {/* Or buy a plan now */}
         <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }} className="mt-20" aria-labelledby="plan-h">
           <div className="text-center">
-            <h2 id="plan-h" className="scroll-mt-24 text-2xl font-bold sm:text-3xl" style={{ color: 'var(--surface-text)' }}>Want it for good? Pick a plan</h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm" style={{ color: 'var(--surface-text-2)' }}>Skip the trial and keep your card live from day one, with the AI assistant, lead capture and analytics.</p>
+            <h2 id="plan-h" className="scroll-mt-24 text-2xl font-bold sm:text-3xl" style={{ color: 'var(--surface-text)' }}>Want more? Pick a plan</h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm" style={{ color: 'var(--surface-text-2)' }}>Start with more from day one: the AI chatbot, more themes, and on AI Agent Pro live AI voice and video calls.</p>
             <div className="mt-5"><BillingToggle billing={billing} setBilling={setBilling} /></div>
           </div>
           <PlanGrid billing={billing} planId={planId} setPlanId={setPlanId} />

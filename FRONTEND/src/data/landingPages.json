@@ -42,7 +42,7 @@
           "When you set up your card, you fill in an AI persona. That's just a plain description of who you are, what you sell, who you sell to and how you like to talk. You can add your services, your past work and the questions clients ask you most often.",
           "After that, the assistant uses only that information to answer. If someone asks about a service you don't offer, it won't make one up. There's also a consulting mode that suggests the service that fits a visitor best, which is handy if you offer five packages and people always get confused between them.",
           "For doctors, lawyers, CAs and other regulated professions, Aicardly adds guardrails so the assistant stays on safe ground and doesn't hand out advice it shouldn't. Visitors also have to give consent before they chat or send an enquiry, and the platform is built around India's DPDP Act. We don't sell user data.",
-          "On the higher plans, the assistant can do more than chat. It can take a live AI voice call on your card, book meetings and send the details on WhatsApp. On AI Agent Pro you also get AI video calls, AI lead scoring and a WhatsApp Business bot."
+          "On the paid plans the assistant can book meetings and send the details on WhatsApp. On AI Agent Pro it can also take live AI voice and video calls on your card, and you get AI lead scoring and a WhatsApp Business bot."
         ]
       },
       {
@@ -60,7 +60,7 @@
               "**Event professionals** who meet hundreds of people in a weekend"
             ]
           },
-          "If you run a team, you can make several cards under one account. The Smart AI Card plan gives you 3 cards and the AI Agent Pro plan gives you 7."
+          "If you run a team, each person makes their own account: every plan has 1 card per account."
         ]
       },
       {
@@ -81,13 +81,13 @@
       {
         "h": "AI Digital Business Card Price and Plans",
         "body": [
-          "Every new account starts with a free 24-hour trial. You get 1 card, 1 theme and 4 AI chatbot answers, and you don't need a credit card. After 24 hours the card pauses until you pick a plan.",
+          "Every new account starts on the Free plan. You get 1 card and 1 theme with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans.",
           "Prices below are monthly and exclude GST:",
           {
             "ul": [
-              "**Free, ₹0 for 24 hours:** 1 card, 1 theme, 4 AI chatbot answers, QR code and share link. The card pauses after 24 hours until you pick a plan",
-              "**Smart AI Card, ₹300/month or ₹2,999/year:** 3 cards, 3 themes, 25 AI chats a month, live AI voice call, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
-              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 7 cards, all 10 themes, unlimited AI chats, AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
+              "**Free, ₹0 with no time limit:** 1 card, 1 theme, QR code and share link (no AI chatbot)",
+              "**Smart AI Card, ₹300/month or ₹2,999/year:** 1 card, 3 themes, AI chatbot with 25 chats a month, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
+              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
             ]
           },
           "Yearly billing is also available: ₹2,999 a year for Smart AI Card and ₹5,999 a year for AI Agent Pro, before GST. You can pay by UPI, card or net banking and you get a GST invoice. See the [pricing](/pricing) page for the full comparison."
@@ -113,7 +113,7 @@
         ]
       }
     ],
-    "cta": "Ready to swap your paper cards for one that talks back? Start your free 24-hour trial and buy your AI digital business card online with Aicardly today.",
+    "cta": "Ready to swap your paper cards for one that talks back? Make your free card and buy your AI digital business card online with Aicardly today.",
     "related": [
       "/ai-smart-nfc-card",
       "/smart-digital-contactless-card",
@@ -182,12 +182,12 @@
       {
         "h": "AI Smart NFC Card Price",
         "body": [
-          "You can try Aicardly free for 24 hours with 1 card, 1 theme and 4 AI answers. No credit card needed. After that, pick a plan (prices exclude GST):",
+          "You can use Aicardly free with 1 card and 1 theme, with no time limit and no credit card. For the AI chatbot and AI calls, pick a plan (prices exclude GST):",
           {
             "ul": [
-              "**Free, ₹0 for 24 hours:** 1 card, 1 theme, 4 AI chatbot answers, QR code and share link. The card pauses after 24 hours until you pick a plan",
-              "**Smart AI Card, ₹300/month or ₹2,999/year:** 3 cards, 3 themes, 25 AI chats a month, live AI voice call, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
-              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 7 cards, all 10 themes, unlimited AI chats, AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
+              "**Free, ₹0 with no time limit:** 1 card, 1 theme, QR code and share link (no AI chatbot)",
+              "**Smart AI Card, ₹300/month or ₹2,999/year:** 1 card, 3 themes, AI chatbot with 25 chats a month, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
+              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
             ]
           },
           "Yearly billing is also available. Check the [pricing](/pricing) page for the full breakdown. Payments go through UPI, card or net banking and you get a GST invoice."
@@ -230,7 +230,7 @@
         ]
       }
     ],
-    "cta": "One tap, one profile, an AI that never misses a question. Buy your AI smart NFC card online with Aicardly and start with a free 24-hour trial.",
+    "cta": "One tap, one profile, an AI that never misses a question. Buy your AI smart NFC card online with Aicardly and start free.",
     "related": [
       "/ai-digital-business-card",
       "/nfc-digital-contactless-card",
@@ -276,7 +276,7 @@
         "h": "Where a Smart Digital Contactless Card Really Helps",
         "body": [
           "**Trade shows and expos.** You might meet 200 people in two days. Put your QR code on your stall and keep your NFC card in your pocket for the serious conversations. Later, your dashboard tells you how many people actually opened your card.",
-          "**Sales teams.** Every rep gets their own card with the same branding. The Smart AI Card plan covers 3 cards and AI Agent Pro covers 7. You can even run test groups to see which campaign or event performs better.",
+          "**Sales teams.** Every rep gets their own card with the same branding, one account and card each. You can even run test groups to see which campaign or event performs better.",
           "**Clinics and service businesses.** Patients and customers ask the same five questions every day. Timings, fees, location, whether you handle a certain case. The AI assistant answers those from the information you give it, and for doctors, lawyers and CAs, guardrails keep it from straying into advice it shouldn't give.",
           "**Real estate.** Buyers often want details before they commit to a site visit. They can ask your card's AI about a project, browse your listings and photos, and drop an enquiry. You get an email alert.",
           "**Shops and showrooms.** Stick a QR code or an NFC tag at the billing counter so customers can save your number and catalogue before they leave."
@@ -299,7 +299,7 @@
               "10 templates with 5 colour palettes each, plus light and dark mode"
             ]
           },
-          "On the Smart AI Card plan and above, visitors can also take a live AI voice call right on your card, and the AI can book meetings and send the details on WhatsApp. AI Agent Pro adds AI video calls, AI lead scoring and a WhatsApp Business bot. See everything on the [features](/features) page."
+          "On the Smart AI Card plan the AI chatbot can book meetings and send the details on WhatsApp. AI Agent Pro adds live AI voice and video calls, AI lead scoring and a WhatsApp Business bot. See everything on the [features](/features) page."
         ]
       },
       {
@@ -322,12 +322,12 @@
       {
         "h": "Price of a Smart Digital Contactless Card",
         "body": [
-          "Start with a free 24-hour trial: 1 card, 1 theme and 4 AI answers, no credit card needed. After that, the plans are (prices exclude GST):",
+          "Start on the Free plan: 1 card and 1 theme, no time limit and no credit card. The plans are (prices exclude GST):",
           {
             "ul": [
-              "**Free, ₹0 for 24 hours:** 1 card, 1 theme, 4 AI chatbot answers, QR code and share link. The card pauses after 24 hours until you pick a plan",
-              "**Smart AI Card, ₹300/month or ₹2,999/year:** 3 cards, 3 themes, 25 AI chats a month, live AI voice call, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
-              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 7 cards, all 10 themes, unlimited AI chats, AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
+              "**Free, ₹0 with no time limit:** 1 card, 1 theme, QR code and share link (no AI chatbot)",
+              "**Smart AI Card, ₹300/month or ₹2,999/year:** 1 card, 3 themes, AI chatbot with 25 chats a month, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
+              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
             ]
           },
           "Full plan details are on the [pricing](/pricing) page. You pay by UPI, card or net banking through Cashfree and get a GST invoice."
@@ -361,7 +361,7 @@
         ]
       }
     ],
-    "cta": "Make every introduction count. Buy your smart digital contactless card online with Aicardly and try it free for 24 hours, no credit card needed.",
+    "cta": "Make every introduction count. Buy your smart digital contactless card online with Aicardly and start free, no credit card needed.",
     "related": [
       "/nfc-digital-contactless-card",
       "/ai-digital-business-card",
@@ -428,7 +428,7 @@
       {
         "h": "The Cost Side: One Card Instead of Hundreds",
         "body": [
-          "Let's be practical. If you print a few hundred visiting cards a couple of times a year, and add design charges every time something changes, the spend adds up quietly. With an NFC digital contactless card, you carry one card. The profile it opens costs from ₹300 a month plus GST on the Smart AI Card plan, and that includes the AI chatbot, AI voice call, QR code, lead form and analytics.",
+          "Let's be practical. If you print a few hundred visiting cards a couple of times a year, and add design charges every time something changes, the spend adds up quietly. With an NFC digital contactless card, you carry one card. The profile it opens is free, or ₹300 a month plus GST on the Smart AI Card plan with the AI chatbot, QR code, lead form and analytics.",
           "There's also the cost you don't see on a bill: the leads you lose when someone misplaces your paper card. A tap puts your details straight into their phone with one-tap Save Contact."
         ]
       },
@@ -485,12 +485,12 @@
       {
         "h": "NFC Digital Contactless Card Price and Plans",
         "body": [
-          "Start with a free 24-hour trial: 1 card, 1 theme, 4 AI chatbot answers, no credit card. Then pick a plan (prices exclude GST):",
+          "Start on the Free plan: 1 card and 1 theme, no time limit and no credit card. For the AI chatbot and AI calls, pick a plan (prices exclude GST):",
           {
             "ul": [
-              "**Free, ₹0 for 24 hours:** 1 card, 1 theme, 4 AI chatbot answers, QR code and share link. The card pauses after 24 hours until you pick a plan",
-              "**Smart AI Card, ₹300/month or ₹2,999/year:** 3 cards, 3 themes, 25 AI chats a month, live AI voice call, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
-              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 7 cards, all 10 themes, unlimited AI chats, AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
+              "**Free, ₹0 with no time limit:** 1 card, 1 theme, QR code and share link (no AI chatbot)",
+              "**Smart AI Card, ₹300/month or ₹2,999/year:** 1 card, 3 themes, AI chatbot with 25 chats a month, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
+              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
             ]
           },
           "Yearly plans save money. See all the numbers on the [pricing](/pricing) page."
@@ -518,7 +518,7 @@
         ]
       }
     ],
-    "cta": "Stop reprinting and start tapping. Buy your NFC digital contactless card online with Aicardly and try your profile free for 24 hours.",
+    "cta": "Stop reprinting and start tapping. Buy your NFC digital contactless card online with Aicardly and make your profile free.",
     "related": [
       "/smart-digital-contactless-card",
       "/ai-smart-nfc-card",
@@ -604,12 +604,12 @@
       {
         "h": "Buy NFC Digital Contactless Card in Tagore Garden: Price",
         "body": [
-          "Here's what it costs to buy an NFC digital contactless card in Tagore Garden with Aicardly. Start free for 24 hours with 1 card, 1 theme and 4 AI answers, no credit card needed. After that (prices exclude GST):",
+          "Here's what it costs to buy an NFC digital contactless card in Tagore Garden with Aicardly. Start free with 1 card and 1 theme, no time limit and no credit card. For the AI chatbot and AI calls (prices exclude GST):",
           {
             "ul": [
-              "**Free, ₹0 for 24 hours:** 1 card, 1 theme, 4 AI chatbot answers, QR code and share link. The card pauses after 24 hours until you pick a plan",
-              "**Smart AI Card, ₹300/month or ₹2,999/year:** 3 cards, 3 themes, 25 AI chats a month, live AI voice call, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
-              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 7 cards, all 10 themes, unlimited AI chats, AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
+              "**Free, ₹0 with no time limit:** 1 card, 1 theme, QR code and share link (no AI chatbot)",
+              "**Smart AI Card, ₹300/month or ₹2,999/year:** 1 card, 3 themes, AI chatbot with 25 chats a month, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
+              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
             ]
           },
           "Yearly plans cost less. The full comparison is on our [pricing](/pricing) page. You can pay by UPI, card or net banking and you'll get a GST invoice."
@@ -645,7 +645,7 @@
         ]
       }
     ],
-    "cta": "Tagore Garden's businesses deserve a card as smart as their owners. Buy your NFC digital business card in Tagore Garden with Aicardly and start your free 24-hour trial today.",
+    "cta": "Tagore Garden's businesses deserve a card as smart as their owners. Buy your NFC digital business card in Tagore Garden with Aicardly and make your free card today.",
     "related": [
       "/digital-business-card-west-delhi",
       "/ai-digital-business-card",
@@ -723,7 +723,7 @@
               "**Send** your link on WhatsApp with a clean preview showing your name and photo"
             ]
           },
-          "The smart part shows up in your dashboard. You see card views and link taps, and you can compare campaigns with test groups. On the Smart AI Card plan and above, visitors can take a live AI voice call right on your card, and the AI can book meetings and send the details on WhatsApp. Read more on our [smart digital contactless card](/smart-digital-contactless-card) page."
+          "The smart part shows up in your dashboard. You see card views and link taps, and you can compare campaigns with test groups. On the Smart AI Card plan the AI chatbot can book meetings and send the details on WhatsApp, and on AI Agent Pro visitors can take a live AI voice or video call right on your card. Read more on our [smart digital contactless card](/smart-digital-contactless-card) page."
         ]
       },
       {
@@ -742,7 +742,7 @@
               "**Sales teams** who need every rep to look the same"
             ]
           },
-          "If you have staff, Smart AI Card covers 3 cards and AI Agent Pro covers 7 under one account."
+          "If you have staff, each person makes their own account and card: every plan has 1 card per account."
         ]
       },
       {
@@ -756,12 +756,12 @@
       {
         "h": "Price of an NFC Digital Contactless Card in West Delhi",
         "body": [
-          "Every account starts with a free 24-hour trial: 1 card, 1 theme and 4 AI answers, no credit card. After that, plans are (prices exclude GST):",
+          "Every account starts on the Free plan: 1 card and 1 theme, no time limit and no credit card. Paid plans are (prices exclude GST):",
           {
             "ul": [
-              "**Free, ₹0 for 24 hours:** 1 card, 1 theme, 4 AI chatbot answers, QR code and share link. The card pauses after 24 hours until you pick a plan",
-              "**Smart AI Card, ₹300/month or ₹2,999/year:** 3 cards, 3 themes, 25 AI chats a month, live AI voice call, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
-              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 7 cards, all 10 themes, unlimited AI chats, AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
+              "**Free, ₹0 with no time limit:** 1 card, 1 theme, QR code and share link (no AI chatbot)",
+              "**Smart AI Card, ₹300/month or ₹2,999/year:** 1 card, 3 themes, AI chatbot with 25 chats a month, AI meeting booking with WhatsApp details, Aicardly branding hidden, priority support",
+              "**AI Agent Pro, ₹500/month or ₹5,999/year:** 1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring, 24/7 dedicated support"
             ]
           },
           "Yearly billing saves money. See the [pricing](/pricing) page for the full table. Pay by UPI, card or net banking and get a GST invoice."
@@ -787,7 +787,7 @@
         ]
       }
     ],
-    "cta": "Your next customer in West Delhi is one tap away. Buy your NFC digital contactless card in West Delhi with Aicardly and start free for 24 hours.",
+    "cta": "Your next customer in West Delhi is one tap away. Buy your NFC digital contactless card in West Delhi with Aicardly and start free.",
     "related": [
       "/digital-business-card-tagore-garden",
       "/nfc-digital-contactless-card",

@@ -1,7 +1,7 @@
 // /api/buy: aicardly.com/ai-digital-card, make a card without the sign-up form. The visitor types
 // their name (their card address aicardly.com/<username> appears at once), designs the card, and
 // gives email and WhatsApp number. Then either:
-//   POST /free   → the card goes live on the 24-hour free trial and they are signed in
+//   POST /free   → the card goes live on the Free plan and they are signed in
 //                  ({ authToken, username }); they pick a plan from the dashboard / upgrade emails
 //   POST /start  → the same, plus a Cashfree order to buy a plan now ({ token, orderId,
 //                  paymentSessionId, username }); the plan starts when the payment comes in
@@ -251,7 +251,7 @@ const fail = (req, res, err, email) => {
   res.status(500).json({ msg: 'Could not make your card. Please try again.' });
 };
 
-// Free: the card goes live now on the 24-hour trial; they are signed in and get a welcome email
+// Free: the card goes live now on the Free plan; they are signed in and get a welcome email
 // with their card link and a set-password link.
 router.post('/free', async (req, res) => {
   try {

@@ -23,7 +23,7 @@ export default function PricingPage() {
             Digital Business Card Pricing: Simple Plans That Grow With You
           </h1>
           <p className="mx-auto mt-3 max-w-2xl" style={{ color: 'var(--surface-text-2)' }}>
-            Start free for 24 hours. No credit card. Prices are per month, GST extra.
+            Start on the Free plan. No credit card. Paid plan prices are plus GST.
           </p>
           <div className="mt-8 inline-flex rounded-full p-1" style={{ background: 'var(--surface-2)' }}>
             {['monthly', 'yearly'].map((b) => (
@@ -42,7 +42,7 @@ export default function PricingPage() {
         </motion.div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {/* Free: the 24-hour trial */}
+          {/* Free plan */}
           <motion.article
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -54,9 +54,9 @@ export default function PricingPage() {
             <p className="text-sm" style={{ color: 'var(--surface-text-2)' }}>{FREE_PLAN.tagline}</p>
             <p className="mt-1 text-xs font-semibold text-[#E70C65]">{FREE_PLAN.bestFor}</p>
             <p className="mt-5 text-4xl font-black" style={{ color: 'var(--surface-text)' }}>
-              ₹0<span className="text-sm font-medium" style={{ color: 'var(--surface-text-2)' }}> / 24 hours</span>
+              ₹0<span className="text-sm font-medium" style={{ color: 'var(--surface-text-2)' }}> / forever</span>
             </p>
-            <p className="mt-1 text-xs" style={{ color: 'var(--surface-text-2)' }}>Then your card pauses until you pick a plan. It is not deleted.</p>
+            <p className="mt-1 text-xs" style={{ color: 'var(--surface-text-2)' }}>No time limit. Upgrade any time for more.</p>
             <ul className="mt-6 space-y-2 text-sm flex-1" style={{ color: 'var(--surface-text)' }}>
               {FREE_PLAN.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2">
@@ -121,7 +121,7 @@ export default function PricingPage() {
                   Get started <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <p className="mt-3 text-center text-[11px]" style={{ color: 'var(--surface-text-2)' }}>
-                  24-hour free trial first. Pay by UPI, card or net banking (Cashfree) · GST invoice ·{' '}
+                  Start free, upgrade any time. Pay by UPI, card or net banking (Cashfree) · GST invoice ·{' '}
                   <Link to="/refund-policy" className="underline">refund policy</Link>
                 </p>
               </motion.article>

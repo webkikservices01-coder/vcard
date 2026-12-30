@@ -8,9 +8,9 @@ const pro = plans.find((p) => p.id === 'ai-agent-pro');
 const rs = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
 const ROWS = [
-  { name: 'Free', price: '₹0 for 24 hours', gets: '1 card, 1 theme, 4 AI answers' },
-  { name: 'Smart AI Card', price: `${rs(smart.price.monthly)} a month or ${rs(smart.price.yearly)} a year`, gets: '3 cards, 3 themes, 25 AI chats a month, live AI voice call' },
-  { name: 'AI Agent Pro', price: `${rs(pro.price.monthly)} a month or ${rs(pro.price.yearly)} a year`, gets: '7 cards, all 10 themes, unlimited AI chats, AI voice and video calls' },
+  { name: 'Free', price: '₹0, no time limit', gets: '1 card, 1 theme, QR code and link (no AI chatbot)' },
+  { name: 'Smart AI Card', price: `${rs(smart.price.monthly)} a month or ${rs(smart.price.yearly)} a year`, gets: '1 card, 3 themes, AI chatbot (25 chats a month)' },
+  { name: 'AI Agent Pro', price: `${rs(pro.price.monthly)} a month or ${rs(pro.price.yearly)} a year`, gets: '1 card, all 10 themes, AI chatbot (unlimited chats), AI voice call and AI video call' },
 ];
 
 const text = { color: 'var(--surface-text)' };
@@ -32,7 +32,7 @@ export default function AiCardGuide({ onStart }) {
         it and the card can also answer basic questions about your work while you are busy with something else.
       </P>
       <P>
-        You can get a free AI digital business card here and try it live for 24 hours before you pay anything. This page explains how it
+        You can get a free AI digital business card here and keep it live without paying anything. This page explains how it
         works, what is free, what is not, and how to make a card that people will actually use.
       </P>
 
@@ -64,7 +64,7 @@ export default function AiCardGuide({ onStart }) {
       </P>
       <H3>3. Go live and share</H3>
       <P>
-        Your card goes live free for 24 hours. Send the link to a few people, open it on a different phone, scan the QR code and see how it
+        Your card goes live free. Send the link to a few people, open it on a different phone, scan the QR code and see how it
         feels. No payment or bank card details are asked for at this stage.
       </P>
 
@@ -74,8 +74,8 @@ export default function AiCardGuide({ onStart }) {
         it is upfront.
       </P>
       <P>
-        The free period lasts 24 hours. It includes one card, one theme and four answers from the AI chatbot. When
-        the time is up, your card pauses. It is not deleted. Your link and your design are kept, and the card comes back when you choose a plan.
+        The Free plan has no time limit. It includes one card and one theme, with your QR code and link. The AI chatbot comes with
+        the paid plans. Your link and your design stay the same, and the new features switch on at once.
       </P>
       <div className="mt-6 overflow-x-auto rounded-2xl border" style={{ borderColor: 'var(--surface-border)', background: 'var(--surface-1)' }}>
         <table className="w-full min-w-[520px] text-left text-sm">
@@ -99,8 +99,8 @@ export default function AiCardGuide({ onStart }) {
         </table>
       </div>
       <P>
-        If you want a clean card with your details, a QR code and an AI assistant that takes voice calls, the {rs(smart.price.monthly)} Smart
-        AI Card will probably do. If you want AI video calls, more cards for your team or all 10 themes, look at AI Agent Pro. Yearly
+        If you want your card plus an AI chatbot that answers visitors, the {rs(smart.price.monthly)} Smart AI Card will probably do. If
+        clients often call you with the same questions, look at AI Agent Pro: it adds live AI voice and video calls and all 10 themes. Yearly
         billing is also available.
       </P>
 
@@ -189,8 +189,8 @@ export default function AiCardGuide({ onStart }) {
         choose a colour and see it live.
       </P>
       <P>
-        A free AI digital visiting card gives you a full day to test it with real people. Send it to a client, a friend and someone in your
-        family. If they find it useful, keep it with a plan. If not, you have spent nothing.
+        A free AI digital visiting card lets you test it with real people. Send it to a client, a friend and someone in your family. If
+        you want the AI chatbot or AI calls, pick a plan. If not, you have spent nothing.
       </P>
       <P>Claim your link on Aicardly and have your card ready before your next meeting.</P>
       <div className="mt-6">

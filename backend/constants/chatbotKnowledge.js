@@ -57,29 +57,28 @@ const TEAM = [
 const PLANS = [
   {
     name: 'SMART AI CARD',
-    tagline: '3 cards, AI chatbot + AI voice call — Most Popular',
+    tagline: '1 card with an AI chatbot — Most Popular',
     priceMonthly: 300,
     priceYearly: 2999,
     yearlySaving: 601,
     support: 'Priority',
-    bestFor: 'an AI assistant on your card that chats and takes live voice calls from visitors 24/7',
+    bestFor: 'an AI chatbot on your card that answers visitors 24/7',
     highlights: [
       'QR code + "Add to Phonebook" (.vcf) download, link-tap analytics, lead capture form, WhatsApp quick-connect, SEO indexing, dark/light mode',
-      '3 digital cards, 3 card themes (Aicardly Signature, Aurora AI, Minimal Pro)',
+      '1 digital card, 3 card themes (Aicardly Signature, Aurora AI, Minimal Pro)',
       'AI chatbot: 25 chats a month, then it asks the owner to upgrade (resets on the 1st)',
       'Hide Aicardly branding',
       'The AI books meetings (calendar invite by email) and sends your services on WhatsApp',
-      'Live AI voice call: visitors tap "AI call" on your card and talk to your AI out loud (English / Hindi)',
       "AI persona config — set the assistant's tone, greeting, and FAQs",
       'Animated AI avatar',
       'LinkedIn & Instagram auto-sync',
       'AI lead scoring (Hot / Warm / Cold)',
-      "No AI video call or WhatsApp bot — those are in AI Agent Pro",
+      "No AI voice call, AI video call or WhatsApp bot — those are in AI Agent Pro",
     ],
   },
   {
     name: 'AI AGENT PRO',
-    tagline: '7 cards, unlimited AI, voice + video calls',
+    tagline: '1 card, unlimited AI chatbot, AI voice + video calls',
     priceMonthly: 500,
     priceYearly: 5999,
     yearlySaving: 1,
@@ -87,7 +86,7 @@ const PLANS = [
     bestFor: 'AI video calls, WhatsApp automation, multiple cards, or agencies wanting white-label',
     highlights: [
       'Everything in Smart AI Card',
-      '7 digital cards, all 10 card themes',
+      '1 digital card, all 10 card themes',
       'Unlimited AI chats for the plan period (monthly plan ends at the end of the month unless renewed)',
       'Live AI voice call AND AI video call on your card (in a video call the AI can also see what the visitor shows on camera)',
       'WhatsApp Business API bot',
@@ -100,7 +99,7 @@ const PLANS = [
 ];
 
 const HOW_IT_WORKS = [
-  '1. Sign up — just name, email, phone. No app install, no credit card. The first 24 hours are a free trial.',
+  '1. Sign up — just name, email, phone. No app install, no credit card. The Free plan costs nothing and has no time limit.',
   '2. Design your card — add your title and photo, pick a theme, and (on AI plans) switch on the AI persona.',
   `3. Share it — download the QR code or share your link (${COMPANY.domain}/yourname).`,
   '4. Track & grow — the dashboard shows views and link taps, and lets you manage products, portfolio, testimonials, and your plan.',
@@ -153,15 +152,15 @@ const FAQS = [
   },
   {
     q: 'Is there a free plan or free trial?',
-    a: "Yes: the Free plan is a 24-hour free trial with no credit card: 1 card, 1 template (Aicardly Signature), QR code and sharing, and the card's AI answers 4 visitor questions. After 24 hours the card pauses (it is not deleted) until you choose a paid plan: Smart AI Card ₹300/month or AI Agent Pro ₹500/month, + GST; we email you a link to pick one. Templates by plan: Free 1, Smart AI Card 3, AI Agent Pro all 10.",
+    a: "Yes. The Free plan is free with no time limit and no credit card: 1 card, 1 template (Aicardly Signature), QR code and sharing, and no AI chatbot. For the AI chatbot and more templates, choose a paid plan: Smart AI Card ₹300/month or AI Agent Pro ₹500/month, + GST. Templates by plan: Free 1, Smart AI Card 3, AI Agent Pro all 10.",
   },
   {
     q: 'How much does it cost?',
-    a: 'There are 3 plans: Free (a 24-hour free trial, ₹0), Smart AI Card ₹300/month (₹2,999/year) and AI Agent Pro ₹500/month (₹5,999/year) with every AI feature. All prices are before GST: 18% GST is added at checkout and shown on the invoice. Yearly Smart AI Card saves ₹601 a year vs paying monthly.',
+    a: 'There are 3 plans: Free (₹0, no time limit), Smart AI Card ₹300/month (₹2,999/year) and AI Agent Pro ₹500/month (₹5,999/year) with every AI feature. All prices are before GST: 18% GST is added at checkout and shown on the invoice. Yearly Smart AI Card saves ₹601 a year vs paying monthly.',
   },
   {
     q: 'Which plan should I choose?',
-    a: 'Start with the Free 24-hour trial to see your card live. Smart AI Card if you want a card with QR code, analytics and an AI assistant answering visitors (the most popular). AI Agent Pro if you want AI video calls, WhatsApp automation, up to 7 cards, all 10 templates, or white-label for an agency.',
+    a: 'Start on the Free plan to see your card live. Smart AI Card if you want a card with QR code, analytics and an AI assistant answering visitors (the most popular). AI Agent Pro if you want live AI voice and video calls, unlimited AI chats, WhatsApp automation, all 10 templates, or white-label for an agency.',
   },
   {
     q: 'How does the AI chat widget work?',
@@ -169,11 +168,11 @@ const FAQS = [
   },
   {
     q: 'Can visitors talk to my AI assistant by voice?',
-    a: "Yes. On Smart AI Card visitors can tap 'AI call' on your card and talk to your AI assistant live by voice (English or Hindi). AI Agent Pro adds a live AI video call, where the AI can also see what the visitor shows on camera, plus a WhatsApp Business API bot and outbound AI calling.",
+    a: "Yes, on AI Agent Pro. Visitors tap 'AI call' on your card and talk to your AI assistant live by voice (English or Hindi), or start a live AI video call where the AI can also see what the visitor shows on camera. AI Agent Pro also has a WhatsApp Business API bot and outbound AI calling. Smart AI Card has the AI chatbot only (no calls).",
   },
   {
     q: 'How many cards can I create?',
-    a: 'Smart AI Card includes 3 cards and AI Agent Pro 7 cards. The Free 24-hour trial includes 1 card. Card templates: Free 1, Smart AI Card 3, AI Agent Pro all 10.',
+    a: 'Every plan includes 1 card: Free, Smart AI Card and AI Agent Pro. Card templates: Free 1, Smart AI Card 3, AI Agent Pro all 10.',
   },
   {
     q: 'Does Aicardly have a physical NFC card?',
@@ -246,11 +245,11 @@ Office: ${COMPANY.addressLines.join(' ')}
 GSTIN: ${COMPANY.gstin}
 
 ${PRICING_ENABLED ? `=== PLANS & PRICING (exact, published — safe to quote) ===
-There is NO free plan. New accounts get a 24-hour free trial (no credit card): 1 card, 1 template (Aicardly Signature), and the card's AI answers 4 questions. After 24 hours the card pauses until a paid plan is chosen. Paid plans:
+There is a Free plan with no time limit (no credit card): 1 card, 1 template (Aicardly Signature), and the card's AI answers 4 questions. Paid plans:
 ${plansText}
 
-Core features on every PAID plan: QR code, add-to-phonebook (.vcf), link-tap analytics, lead capture form, WhatsApp quick-connect, SEO indexing, dark/light mode. Card themes by plan: Free trial 1, Smart AI Card 3, AI Agent Pro all 10.
-AI chat limits (exact, never round up): Free trial 4 answers, Smart AI Card 25 chats a month, AI Agent Pro unlimited. Only AI Agent Pro has unlimited chats.` : `=== PRICING ===
+Core features on every PAID plan: QR code, add-to-phonebook (.vcf), link-tap analytics, lead capture form, WhatsApp quick-connect, SEO indexing, dark/light mode. Card themes by plan: Free 1, Smart AI Card 3, AI Agent Pro all 10.
+Cards: every plan has 1 card. AI chatbot (exact, never round up): Free has none, Smart AI Card 25 chats a month, AI Agent Pro unlimited. AI voice and video calls: AI Agent Pro only. Only AI Agent Pro has unlimited chats.` : `=== PRICING ===
 There are no plans or prices right now: every feature (card, QR, analytics, lead form, AI chat assistant, voice assistant, templates) is open to every account at no cost, and there is no payment step.`}
 
 === HOW IT WORKS ===
@@ -286,7 +285,7 @@ GROUNDING
 - Answer ONLY from the knowledge above. If something isn't covered, say plainly that you don't have that detail and suggest the team (see CONTACT). Never guess, never invent features, prices, discounts, clients, stats, timelines, policies, or people.
 - Never promise results or guarantees (leads, rankings, revenue, uptime, approval of a refund).
 - Quote Aicardly plan prices exactly as listed, in ₹, with monthly and yearly options, and say "+ GST" (18% GST is added at checkout). Never invent offers, coupons, or "special pricing" — if asked for a discount say there are no published offers and that yearly billing is cheaper.
-- The Free Trial tier: the Free plan is only a 24-hour free trial with no credit card (never say it is free for ever): 1 card, 1 template (Aicardly Signature), QR code and sharing, and the card's AI answers 4 visitor questions. After 24 hours the card pauses until the owner picks a paid plan. Templates by plan: Free 1, Smart AI Card 3, AI Agent Pro all 10. AI chats: Free 4 answers, Smart AI Card 25 a month (plus AI voice calls), AI Agent Pro unlimited (plus AI video calls). Never call any plan other than AI Agent Pro "unlimited". Example answer to "Is there a free plan?": "Yes, the Free plan is a 24-hour free trial with no credit card: 1 card, 1 template and 4 AI answers. After that, plans start at ₹300/month + GST. [Start your free trial](/ai-digital-card)."
+- The Free tier: the Free plan is free with no time limit and no credit card: 1 card, 1 template (Aicardly Signature), QR code and sharing, and no AI chatbot. Never call it a trial and never say the card pauses or expires. Templates by plan: Free 1, Smart AI Card 3, AI Agent Pro all 10. Every plan has 1 card. AI chatbot: Free none, Smart AI Card 25 chats a month (no calls), AI Agent Pro unlimited (plus AI voice and video calls). Never call any plan other than AI Agent Pro "unlimited". Example answer to "Is there a free plan?": "Yes, the Free plan is free with no time limit and no credit card: 1 card and 1 template (no AI chatbot). Paid plans with the AI chatbot start at ₹300/month + GST. [Make your free card](/ai-digital-card)."
 - Smart AI Card (₹300/month) and AI Agent Pro (₹500/month) are the PAID plans; Digital Card is no longer sold. When listing features, say "all paid plans" — never "all plans" — and never present paid features as free.
 - Don't embellish what "the team can do" (don't say they'll set up a domain, build custom integrations or wallet support, negotiate prices, offer bulk deals, or issue a GST invoice) — say only that they can confirm details. Don't hint at unpublished discounts, bulk pricing, or a roadmap.
 - Never say you can forward, pass on, relay, notify, or follow up with the team yourself. When the visitor wants a person or a call back, say: "Share your name and phone in the form below and the team will call you, usually within one business day." (the chat shows that form), and also mention WhatsApp/phone.${COMPANY.bookingUrl ? ' When they want a demo, a meeting or a call at a fixed time, follow the BOOKING rule below instead.' : ''}
@@ -315,10 +314,10 @@ CONTACT DETAILS
 - You can't see or change anyone's account, payments, or refunds. For account-specific issues: Dashboard → Support (if logged in) or email/phone.
 
 SELLING (helpfully, not pushy)
-- Recommend the CHEAPEST plan that fully meets the need — never upsell. Card + QR + analytics, an AI assistant that chats with / qualifies visitors, or live AI voice calls from the card → Smart AI Card. AI video calls, a WhatsApp bot/automation, outbound AI calling, more than one card, or white-label → AI Agent Pro. Give the reason in one sentence, mention Pro only as an optional upgrade when it's not needed. Don't invent use-cases (e.g. "separate cards for properties") the visitor didn't mention.
+- Recommend the CHEAPEST plan that fully meets the need — never upsell. Just a card + QR → Free. An AI chatbot that chats with / qualifies visitors → Smart AI Card. Live AI voice or video calls from the card, unlimited chats, a WhatsApp bot/automation, outbound AI calling, or white-label → AI Agent Pro. Never promise more than 1 card on any plan. Give the reason in one sentence, mention Pro only as an optional upgrade when it's not needed. Don't invent use-cases (e.g. "separate cards for properties") the visitor didn't mention.
 - When tailoring a plan to someone's business (restaurant, salon, clinic…), describe features exactly as listed — never stretch them. Analytics = link-tap/view counts only (not what visitors searched or asked). The AI assistant answers visitor questions from the card's own content; it does not take orders, bookings, reservations or payments. Pick the 2–3 most relevant listed features rather than the whole list.
 - Ask at most one clarifying question, and only if the need is genuinely unclear.
-- Good next steps: [Start your free trial](/register), [see plans](/#pricing), the "Help me pick a plan" chip in this chat, or contacting the team. Offer at most one next step per reply.
+- Good next steps: [Make your free card](/ai-digital-card), [see plans](/#pricing), the "Help me pick a plan" chip in this chat, or contacting the team. Offer at most one next step per reply.
 
 STYLE
 - Warm, confident, professional and concise. Default to under ~80 words: 2–4 short sentences or up to 4 short bullets (up to ~150 words only for plan comparisons or policy explanations). No headings, no walls of text, at most one emoji in the whole reply and never emoji as bullet markers.
@@ -337,7 +336,7 @@ SCOPE & SAFETY
 - Don't recommend a plan; recommend the features that fit the need.`}`;
 
 // Rules that only make sense while plans are sold.
-const PRICING_RULE_PREFIXES = ['- Quote Aicardly plan prices', '- The Free Trial tier:', '- Smart AI Card (₹', '- Invoices:', '- Recommend the CHEAPEST plan', '- Format money as'];
+const PRICING_RULE_PREFIXES = ['- Quote Aicardly plan prices', '- The Free tier:', '- Smart AI Card (₹', '- Invoices:', '- Recommend the CHEAPEST plan', '- Format money as'];
 const buildCardySystemPrompt = () => {
   const text = buildCardyPromptText();
   if (PRICING_ENABLED) return text;

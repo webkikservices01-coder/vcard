@@ -3,12 +3,12 @@
 > Aicardly is an AI digital business card made in India by Webkik Services. Create a card in about 60 seconds and share it by QR code, NFC tap or a custom link (aicardly.com/yourname). A built-in AI assistant answers visitors 24/7 and captures leads. No app is needed to view a card.
 
 ## Pricing (3 plans, GST extra)
-- Free: ₹0 for 24 hours – 1 card, 1 theme, 4 AI answers, QR code (a free trial; the card pauses after 24 hours until a plan is chosen)
-- Smart AI Card: ₹300/month or ₹2,999/year – 3 cards, 3 themes, 25 AI chats/month, live AI voice calls, hidden branding
-- AI Agent Pro: ₹500/month or ₹5,999/year – 7 cards, all 10 themes, unlimited AI chats, voice and video calls, WhatsApp Business bot, AI lead scoring
+- Free: ₹0, no time limit – 1 card, 1 theme, QR code (no AI chatbot)
+- Smart AI Card: ₹300/month or ₹2,999/year – 1 card, 3 themes, AI chatbot with 25 chats/month, hidden branding
+- AI Agent Pro: ₹500/month or ₹5,999/year – 1 card, all 10 themes, AI chatbot with unlimited chats, live AI voice and video calls, WhatsApp Business bot, AI lead scoring
 
 ## Make a card free
-- [AI Digital Card](https://aicardly.com/ai-digital-card): type your name to claim aicardly.com/your-name, design the card with a live preview, and it goes live free for 24 hours with no sign-up or payment
+- [AI Digital Card](https://aicardly.com/ai-digital-card): type your name to claim aicardly.com/your-name, design the card with a live preview, and it goes live free with no sign-up or payment
 
 ## Pages
 - [Features](https://aicardly.com/features)

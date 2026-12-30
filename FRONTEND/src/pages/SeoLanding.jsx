@@ -7,7 +7,7 @@ import PageFaqs from '../components/PageFaqs';
 import PublicFooter, { COMPANY } from '../components/PublicFooter';
 import { plans as paidPlans, FREE_PLAN, inr } from '../data/plans';
 
-// Free (the 24-hour trial) first, then the paid plans.
+// Free first, then the paid plans.
 const plans = [{ ...FREE_PLAN, price: { monthly: 0 }, free: true }, ...paidPlans];
 import PAGES from '../data/landingPages.json';
 
@@ -21,7 +21,7 @@ import PAGES from '../data/landingPages.json';
 const STEPS = [
   { icon: Link2, title: 'Claim your link', text: 'Type your name and get aicardly.com/your-name.' },
   { icon: PenLine, title: 'Design your card', text: 'Add your photo, details, services and colours.' },
-  { icon: Clock, title: 'Live free for 24 hours', text: 'Share it by tap, QR or link. Then pick a plan.' },
+  { icon: Clock, title: 'Live free', text: 'Share it by tap, QR or link. Upgrade any time.' },
 ];
 
 const fadeUp = { initial: { opacity: 0, y: 16 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.45 } };
@@ -137,7 +137,7 @@ export default function SeoLanding() {
             <h1 className="mt-4 text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl" style={text}>{p.h1}</h1>
             <p className="mt-4 text-lg" style={text2}>{p.sub}</p>
             <div className="mt-7"><CtaButtons /></div>
-            <p className="mt-4 text-xs font-medium" style={text2}>Free for 24 hours · no app needed · plans from ₹300/month + GST</p>
+            <p className="mt-4 text-xs font-medium" style={text2}>Free plan · no app needed · paid plans from ₹300/month + GST</p>
           </div>
           <HeroVisual eyebrow={p.eyebrow} />
         </section>
@@ -206,12 +206,12 @@ export default function SeoLanding() {
         {/* Plans teaser */}
         <section className="mx-auto max-w-5xl px-6 py-12" aria-labelledby="plans-h">
           <h2 id="plans-h" className="text-center text-2xl font-bold sm:text-3xl" style={text}>Plans</h2>
-          <p className="mt-2 text-center text-sm" style={text2}>Try free for 24 hours. Prices per month, GST extra.</p>
+          <p className="mt-2 text-center text-sm" style={text2}>Start free. Paid plan prices per month, GST extra.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {plans.map((pl) => (
               <div key={pl.id} className={`rounded-2xl border-2 p-5 ${pl.popular ? 'border-[#E70C65] shadow-xl shadow-[#E70C65]/15' : ''}`} style={{ background: 'var(--surface-1)', borderColor: pl.popular ? undefined : 'var(--surface-border)' }}>
                 <p className="text-sm font-bold" style={text}>{pl.name}</p>
-                <p className="mt-2 text-3xl font-bold" style={text}>{inr(pl.price.monthly)}<span className="text-sm font-medium" style={text2}>{pl.free ? ' for 24 hours' : '/month'}</span></p>
+                <p className="mt-2 text-3xl font-bold" style={text}>{inr(pl.price.monthly)}<span className="text-sm font-medium" style={text2}>{pl.free ? ' forever' : '/month'}</span></p>
                 <ul className="mt-3 space-y-1.5">
                   {pl.highlights.slice(0, 4).map((h) => (
                     <li key={h} className="flex gap-2 text-xs" style={text2}><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" /> {h}</li>
@@ -234,7 +234,7 @@ export default function SeoLanding() {
               to="/ai-digital-card"
               className="group mt-6 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#9F1C44] shadow-xl transition hover:-translate-y-0.5"
             >
-              <Sparkles className="h-4 w-4" /> Start your free 24-hour trial <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <Sparkles className="h-4 w-4" /> Make your free card <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </section>

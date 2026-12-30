@@ -11,7 +11,7 @@ import ThemeToggle from './ui/ThemeToggle';
 import MeshBackground from './ui/MeshBackground';
 import IconButton from './ui/IconButton';
 import axios from 'axios';
-import { hasDashboardAi, PRICING_ENABLED } from '../utils/plan';
+import { hasDashboardAi, PRICING_ENABLED, planLabel } from '../utils/plan';
 import { warmThemeStudio } from '../utils/themeStudioCache';
 import { getImpersonating, setImpersonating, exitImpersonation } from '../utils/impersonation';
 import { clearThemeCache } from '../utils/themeStudioCache';
@@ -240,7 +240,7 @@ const DashboardLayout = () => {
                 </div>
                 <div className="hidden sm:block text-left">
                   <p className="text-xs font-semibold leading-tight" style={{ color: 'var(--surface-text)' }}>{user.name}</p>
-                  {PRICING_ENABLED && <p className="text-[10px]" style={{ color: 'var(--surface-text-2)' }}>{user.plan}</p>}
+                  {PRICING_ENABLED && <p className="text-[10px]" style={{ color: 'var(--surface-text-2)' }}>{planLabel(user.plan)}</p>}
                 </div>
                 <motion.span animate={{ rotate: dropdownOpen ? 180 : 0 }} transition={{ duration: 0.2 }} className="hidden sm:block">
                   <ChevronDown className="w-3.5 h-3.5" style={{ color: 'var(--surface-text-2)' }} />

@@ -27,13 +27,13 @@ async function welcome(userId, { trial = false } = {}) {
   try {
     await sendMail({
       to: user.email,
-      subject: trial ? 'Your Aicardly card is live: 24 hours free' : 'Your Aicardly card is live',
-      text: `Hi ${first},\n\n${trial ? 'Your AI digital business card is live and free for 24 hours' : 'Thanks for your payment. Your AI digital business card is live'}:\n${cardUrl}\n\n${trial ? `Keep it live after 24 hours by choosing a plan: ${SITE}/dashboard/plans\n\n` : ''}Set a password for your dashboard (link valid for 7 days):\n${link}\n\nYou can also sign in at ${SITE}/login with a WhatsApp code sent to ${user.phone}.\n\n– Team Aicardly`,
+      subject: trial ? 'Your free Aicardly card is live' : 'Your Aicardly card is live',
+      text: `Hi ${first},\n\n${trial ? 'Your free AI digital business card is live' : 'Thanks for your payment. Your AI digital business card is live'}:\n${cardUrl}\n\n${trial ? `It is on the Free plan, with no time limit. For more cards, themes and AI chats, see the plans: ${SITE}/dashboard/plans\n\n` : ''}Set a password for your dashboard (link valid for 7 days):\n${link}\n\nYou can also sign in at ${SITE}/login with a WhatsApp code sent to ${user.phone}.\n\n– Team Aicardly`,
       html: emailHtml({
-        heading: trial ? 'Your card is live: 24 hours free' : 'Your card is live',
+        heading: trial ? 'Your free card is live' : 'Your card is live',
         paragraphs: [
           `Hi ${first}, ${trial ? 'your' : 'thanks for your payment. Your'} AI digital business card is live at <a href="${cardUrl}">${cardUrl.replace(/^https?:\/\//, '')}</a>.`,
-          ...(trial ? [`It is free for 24 hours. To keep it live after that, choose a plan from your dashboard (from ₹300 a month + GST).`] : []),
+          ...(trial ? [`It is on the Free plan, with no time limit. For more cards, themes and AI chats, pick a plan from your dashboard (from ₹300 a month + GST).`] : []),
           'Set a password to open your dashboard, where you can add your services, photos and links and set up your AI assistant. The link works for 7 days.',
           `You can also sign in any time with a WhatsApp code sent to ${user.phone}.`,
         ],

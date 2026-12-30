@@ -10,7 +10,7 @@ import {
 import axios from 'axios';
 import LiveCardPreview from '../components/LiveCardPreview';
 import { useTheme } from '../context/ThemeContext';
-import { PRICING_ENABLED } from '../utils/plan';
+import { PRICING_ENABLED, planLabel } from '../utils/plan';
 import FreePlanNotice from '../components/FreePlanNotice';
 
 const PLAN_COLORS = {
@@ -329,7 +329,7 @@ const Dashboard = () => {
                 <Zap className="w-3.5 h-3.5" />
               </div>
               <div>
-                <p className={`text-xs font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>{plan}</p>
+                <p className={`text-xs font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>{planLabel(plan)}</p>
                 <p className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500 font-medium'}`}>{lifetime ? 'Lifetime · never expires' : daysLeft != null ? `${daysLeft} days active` : 'Standard tier'}</p>
               </div>
             </div>

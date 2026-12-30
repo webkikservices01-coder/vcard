@@ -52,14 +52,23 @@ export default function FreePlanNotice({ show = ['ai'], className = '' }) {
   const t = s.aiTrial;
   if (show.includes('ai') && t && !t.paid) {
     const over = t.left <= 0;
-    notes.push({
+    // The Free plan has no AI chatbot (limit 0): a plain upgrade note instead of a used-up warning.
+    if (!t.limit) notes.push({
+      key: 'ai',
+      icon: Bot,
+      tone: 'amber',
+      title: 'Add an AI chatbot to your card',
+      text: 'The Free plan has no AI chatbot. Smart AI Card adds one that answers your visitors (25 chats a month); AI Agent Pro adds unlimited chats plus live AI voice and video calls.',
+      cta: 'Upgrade for chatbot',
+    });
+    else notes.push({
       key: 'ai',
       icon: Bot,
       tone: over ? 'red' : 'amber',
       title: over ? 'Your card’s AI chatbot is paused' : `Free AI chatbot: ${t.left} of ${t.limit} chats left`,
       text: over
-        ? `Visitors used your ${t.limit} free AI chats, so the chatbot is hidden on your card. Pick a plan to switch it back on: Smart AI Card gives 25 chats a month plus AI voice calls.`
-        : `On the free trial your card’s AI answers ${t.limit} questions. Pick a plan for more: Smart AI Card 25 chats a month plus AI voice calls, AI Agent Pro unlimited.`,
+        ? `Visitors used your ${t.limit} free AI chats, so the chatbot is hidden on your card. Pick a plan to switch it back on: Smart AI Card gives 25 chats a month.`
+        : `On the free trial your card’s AI answers ${t.limit} questions. Pick a plan for more: Smart AI Card 25 chats a month, AI Agent Pro unlimited plus AI voice and video calls.`,
       cta: 'Upgrade for chatbot',
     });
   }
@@ -67,7 +76,7 @@ export default function FreePlanNotice({ show = ['ai'], className = '' }) {
   const q = s.aiQuota;
   if (show.includes('ai') && q && q.limit && q.used >= Math.ceil(q.limit * 0.6)) {
     const over = q.left <= 0;
-    const next = q.plan === 'DIGITAL CARD' ? 'Smart AI Card (25 chats a month + AI voice call)' : 'AI Agent Pro (unlimited chats + AI video call)';
+    const next = q.plan === 'DIGITAL CARD' ? 'Smart AI Card (25 chats a month)' : 'AI Agent Pro (unlimited chats + AI voice and video calls)';
     notes.push({
       key: 'quota',
       icon: Bot,

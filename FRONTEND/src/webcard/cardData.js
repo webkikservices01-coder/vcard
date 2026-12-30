@@ -364,7 +364,7 @@ export function buildCard(payload = {}, { origin = window.location.origin, aiPer
       chips: aiPersona?.chips || [],
       offer: aiPersona?.offer?.title ? aiPersona.offer : null,
       nps: aiPersona?.npsEnabled !== false,
-      // Live AI calls the owner's plan includes: Smart AI Card = voice, AI Agent Pro = voice + video.
+      // Live AI calls the owner's plan includes: AI Agent Pro = voice + video (Smart AI Card has none).
       calls: { voice: !!aiPersona?.calls?.voice, video: !!aiPersona?.calls?.video },
     },
     videoRoomUrl,

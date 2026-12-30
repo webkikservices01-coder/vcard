@@ -37,7 +37,7 @@ import ThemeToggle from "../components/ui/ThemeToggle";
 import LogoMark from "../components/ui/LogoMark";
 import { plans as paidPlans, FREE_PLAN, FREE_TRIAL } from "../data/plans";
 
-// Free (the 24-hour trial) first, then the paid plans.
+// Free first, then the paid plans.
 const realPlans = [{ ...FREE_PLAN, price: { monthly: 0 }, free: true }, ...paidPlans];
 import HOME_SCHEMA from "../data/homeSchema.json";
 import HomeExplainer from "../components/HomeExplainer";
@@ -249,7 +249,7 @@ const audience = [
 ];
 
 const steps = [
-  { icon: Sparkles, title: "Sign Up In Seconds", desc: "Create your account with your name, email and phone — no app to install, no credit card. The first 24 hours are free." },
+  { icon: Sparkles, title: "Sign Up In Seconds", desc: "Create your account with your name, email and phone — no app to install, no credit card. The Free plan has no time limit." },
   { icon: Smartphone, title: "Design Your Card", desc: "Set your title, add a photo, pick a theme, and switch on your AI persona to greet visitors." },
   { icon: QrCode, title: "Share It Anywhere", desc: "Download your QR code or share your aicardly.com/yourname link — your card opens instantly on any device." },
   { icon: BarChart3, title: "Track & Grow", desc: "See card views, manage products & testimonials, and keep an eye on your plan from one dashboard." },
@@ -304,7 +304,7 @@ function SignupMock() {
           <span>Continue</span> <ArrowRight className="h-3.5 w-3.5" />
         </button>
         <p className={`mt-2 text-center text-[10px] ${isDark ? "text-slate-400" : "text-slate-500 font-medium"}`}>
-          No credit card required. 24-hour free trial.
+          No credit card required. Free plan, no time limit.
         </p>
       </div>
     </div>
@@ -1104,7 +1104,7 @@ export function LandingPage() {
                   ? "border-white/10 bg-white/[0.05] text-[#ff6b9d]" 
                   : "border-[#E70C65]/20 bg-pink-50 text-[#9F1C44]"
               }`}>
-                <Sparkles className="h-3.5 w-3.5 text-[#E70C65]" /> AI digital business card · 24 hours free
+                <Sparkles className="h-3.5 w-3.5 text-[#E70C65]" /> AI digital business card · free plan
               </span>
               <h1 className={`mt-5 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl ${
                 isDark ? "text-white" : "text-slate-900"
@@ -1144,7 +1144,7 @@ export function LandingPage() {
                 </Link>
               </div>
               <div className="mt-8 flex items-center gap-4">
-                <p className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-600 font-medium'}`}>Made in India · No app needed · 24-hour free trial</p>
+                <p className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-600 font-medium'}`}>Made in India · No app needed · Free plan</p>
               </div>
               <p className={`mt-6 text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                 A product by{' '}
@@ -1346,7 +1346,7 @@ export function LandingPage() {
       <section id="pricing" className="cv-auto scroll-mt-20 relative mx-auto max-w-7xl px-6 py-24 lg:px-10 overflow-hidden">
         <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-3/4 max-w-4xl rounded-full bg-gradient-to-r from-[#E70C65]/20 via-[#6366f1]/15 to-[#9F1C44]/20 blur-[140px] opacity-80" />
 
-        <SectionHeading eyebrow="Pricing" title="Simple Plans That Grow With You." subtitle="Try it free for 24 hours, then pick the plan that fits." />
+        <SectionHeading eyebrow="Pricing" title="Simple Plans That Grow With You." subtitle="Start free, then pick the plan that fits." />
 
         <div 
           ref={pricingGridRef} 
@@ -1431,7 +1431,7 @@ export function LandingPage() {
 
                     <div className="mt-8 flex items-end gap-1.5">
                       <span className={`text-5xl font-black tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>₹{p.price.monthly}</span>
-                      <span className={`pb-1.5 text-sm font-medium ${isDark ? "text-slate-400" : "text-slate-500"}`}>{p.free ? "/ 24 hours" : "/ Month + GST"}</span>
+                      <span className={`pb-1.5 text-sm font-medium ${isDark ? "text-slate-400" : "text-slate-500"}`}>{p.free ? "/ forever" : "/ Month + GST"}</span>
                     </div>
                     <p className={`mt-2 text-sm ${isDark ? "text-slate-300" : "text-slate-600"}`}>{p.tagline}</p>
 
@@ -1464,7 +1464,7 @@ export function LandingPage() {
           })}
         </div>
         <p className={`relative z-10 mx-auto mt-10 max-w-3xl text-center text-sm ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-          <span className="font-bold">Free trial: </span>{FREE_TRIAL.summary}
+          <span className="font-bold">Free plan: </span>{FREE_TRIAL.summary}
         </p>
       </section>
       )}

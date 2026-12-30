@@ -227,7 +227,7 @@ export const Register = () => {
             <motion.p variants={slideFromBottom} className={`mt-1 text-xs sm:text-sm transition-colors ${
               isDark ? 'text-slate-300' : 'text-slate-600'
             }`}>
-              24-hour free trial · no credit card · live in about 60 seconds
+              Free plan · no credit card · live in about 60 seconds
             </motion.p>
 
             {/* Form Fields */}

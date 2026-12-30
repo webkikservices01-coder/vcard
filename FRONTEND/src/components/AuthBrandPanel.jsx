@@ -6,7 +6,7 @@ import Logo from './ui/Logo';
 const stats = [
   ['10', 'Card themes'],
   ['24/7', 'AI assistant'],
-  ['24h', 'Free trial'],
+  ['₹0', 'Free plan'],
 ];
 
 const AuthBrandPanel = () => (

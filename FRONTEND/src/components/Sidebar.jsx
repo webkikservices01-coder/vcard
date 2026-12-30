@@ -5,7 +5,7 @@ import {
   Home, UserCircle, LifeBuoy, CreditCard, Receipt, LogOut,
   ChevronDown, Bot, X, Send, PartyPopper, PanelLeftClose, PanelLeftOpen
 } from 'lucide-react';
-import { hasCardAi, PRICING_ENABLED } from '../utils/plan';
+import { hasCardAi, PRICING_ENABLED, planLabel } from '../utils/plan';
 import Logo from './ui/Logo';
 import IconButton from './ui/IconButton';
 import { setImpersonating } from '../utils/impersonation';
@@ -239,7 +239,7 @@ const Sidebar = ({ isOpen, onClose, userPlan }) => {
             <div className={`px-4 py-3 mb-2 rounded-xl flex items-center justify-between ${hideLg}`} style={{ background: 'var(--surface-2)', border: '1px solid var(--surface-border)' }}>
               <div>
                 <p className="text-[10px] uppercase tracking-wider font-semibold opacity-70" style={{ color: 'var(--surface-text-2)' }}>Current Plan</p>
-                <p className="text-xs font-black tracking-wide mt-0.5 truncate" style={{ color: 'var(--surface-text)' }}>{userPlan}</p>
+                <p className="text-xs font-black tracking-wide mt-0.5 truncate" style={{ color: 'var(--surface-text)' }}>{planLabel(userPlan)}</p>
               </div>
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             </div>

@@ -11,7 +11,7 @@ import SEO from '../../../public/seo-pages.json';
 const ALL = SEO.pages['/faqs'].faqs;
 const GROUPS = [
   ['Getting started', ['What is an AI digital business card?', 'How does an NFC business card work?', 'Do visitors need to install an app?', 'How long does it take to create a card?', 'Can I edit my card after sharing it?', 'Can I get a custom link like aicardly.com/yourname?', 'Can I see who viewed my card?']],
-  ['Pricing & plans', ['Is there a free trial?', 'How much does Aicardly cost?', 'Is GST included in the price?']],
+  ['Pricing & plans', ['Is there a free plan?', 'How much does Aicardly cost?', 'Is GST included in the price?']],
   ['AI assistant', ['How does the AI chat widget work?']],
   ['About Aicardly', ['Who uses Aicardly?', 'Is Aicardly made in India?']],
   ['Privacy & data', ['How is my data used by the AI?']],
