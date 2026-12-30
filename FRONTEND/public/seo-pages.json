@@ -20,7 +20,7 @@
         },
         {
           "q": "Is there a free plan?",
-          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
+          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
           "q": "How does the AI chat widget work?",
@@ -143,7 +143,7 @@
                   "price": "0",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
-                  "description": "1 card, 1 theme, QR code and link. No AI chatbot. No credit card."
+                  "description": "1 card, all 10 themes, QR code and link. No AI chatbot. No credit card."
                 },
                 {
                   "@type": "Offer",
@@ -159,7 +159,7 @@
                     "unitText": "month",
                     "valueAddedTaxIncluded": false
                   },
-                  "description": "1 card, 3 themes, AI chatbot with 25 chats/month, hidden Aicardly branding, priority support. GST extra."
+                  "description": "1 card, all 10 themes, AI chatbot with 25 chats/month, hidden Aicardly branding, priority support. GST extra."
                 },
                 {
                   "@type": "Offer",
@@ -221,7 +221,7 @@
                   "name": "Is there a free plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
+                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
                   }
                 },
                 {
@@ -566,7 +566,7 @@
                   "price": "0",
                   "priceCurrency": "INR",
                   "url": "https://aicardly.com/pricing",
-                  "description": "1 card, 1 theme, QR code and link. No AI chatbot. No credit card."
+                  "description": "1 card, all 10 themes, QR code and link. No AI chatbot. No credit card."
                 },
                 {
                   "@type": "Offer",
@@ -582,7 +582,7 @@
                     "unitText": "month",
                     "valueAddedTaxIncluded": false
                   },
-                  "description": "1 card, 3 themes, AI chatbot with 25 chats/month, hidden Aicardly branding, priority support. GST extra."
+                  "description": "1 card, all 10 themes, AI chatbot with 25 chats/month, hidden Aicardly branding, priority support. GST extra."
                 },
                 {
                   "@type": "Offer",
@@ -611,7 +611,7 @@
                   "name": "Is there a free plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
+                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
                   }
                 },
                 {
@@ -635,7 +635,7 @@
                   "name": "Does the Free plan ever end?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No. The Free plan has no time limit, so your card stays live. Choose a plan when you want the AI chatbot, more themes or AI calls."
+                    "text": "No. The Free plan has no time limit, so your card stays live. Choose a plan when you want the AI chatbot or AI calls."
                   }
                 },
                 {
@@ -662,7 +662,7 @@
       "faqs": [
         {
           "q": "Is there a free plan?",
-          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
+          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
           "q": "How much does Aicardly cost?",
@@ -674,7 +674,7 @@
         },
         {
           "q": "Does the Free plan ever end?",
-          "a": "No. The Free plan has no time limit, so your card stays live. Choose a plan when you want the AI chatbot, more themes or AI calls."
+          "a": "No. The Free plan has no time limit, so your card stays live. Choose a plan when you want the AI chatbot or AI calls."
         },
         {
           "q": "Can I change my plan later?",
@@ -1027,7 +1027,7 @@
         },
         {
           "q": "Is there a free plan?",
-          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
+          "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
           "q": "How much does Aicardly cost?",
@@ -1211,7 +1211,7 @@
                   "name": "Is there a free plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
+                    "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
                   }
                 },
                 {
@@ -2524,7 +2524,7 @@
         },
         {
           "q": "Is there a free plan before I pay?",
-          "a": "Yes. The Free plan gives you 1 card and 1 theme, with no time limit and no credit card. Upgrade any time for the AI chatbot and AI calls."
+          "a": "Yes. The Free plan gives you 1 card and all 10 themes, with no time limit and no credit card. Upgrade any time for the AI chatbot and AI calls."
         },
         {
           "q": "Are the prices inclusive of GST?",
@@ -2699,7 +2699,7 @@
                   "name": "Is there a free plan before I pay?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The Free plan gives you 1 card and 1 theme, with no time limit and no credit card. Upgrade any time for the AI chatbot and AI calls."
+                    "text": "Yes. The Free plan gives you 1 card and all 10 themes, with no time limit and no credit card. Upgrade any time for the AI chatbot and AI calls."
                   }
                 },
                 {
@@ -2754,7 +2754,7 @@
         },
         {
           "q": "Can I try it before buying?",
-          "a": "Yes. The Free plan gives you 1 card and 1 theme with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans."
+          "a": "Yes. The Free plan gives you 1 card and all 10 themes with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans."
         }
       ],
       "faqHeading": "AI Smart NFC Card Online: FAQs",
@@ -2937,7 +2937,7 @@
                   "name": "Can I try it before buying?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The Free plan gives you 1 card and 1 theme with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans."
+                    "text": "Yes. The Free plan gives you 1 card and all 10 themes with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans."
                   }
                 }
               ]

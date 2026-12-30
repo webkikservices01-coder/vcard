@@ -40,7 +40,7 @@ const TermsConditions = () => (
     <ul>
       <li>
         <strong>Free plan:</strong> new accounts start on the Free plan with no credit card and no time limit:
-        1 card and 1 theme, without the AI chatbot. Paid plans add the AI chatbot and AI calls.
+        1 card and all 10 themes, without the AI chatbot. Paid plans add the AI chatbot and AI calls.
       </li>
       <li>
         <strong>Billing period:</strong> monthly plans run for one month and yearly plans for one year from the

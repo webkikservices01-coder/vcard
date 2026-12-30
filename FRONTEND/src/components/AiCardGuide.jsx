@@ -8,8 +8,8 @@ const pro = plans.find((p) => p.id === 'ai-agent-pro');
 const rs = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
 const ROWS = [
-  { name: 'Free', price: '₹0, no time limit', gets: '1 card, 1 theme, QR code and link (no AI chatbot)' },
-  { name: 'Smart AI Card', price: `${rs(smart.price.monthly)} a month or ${rs(smart.price.yearly)} a year`, gets: '1 card, 3 themes, AI chatbot (25 chats a month)' },
+  { name: 'Free', price: '₹0, no time limit', gets: '1 card, all 10 themes, QR code and link (no AI chatbot)' },
+  { name: 'Smart AI Card', price: `${rs(smart.price.monthly)} a month or ${rs(smart.price.yearly)} a year`, gets: '1 card, all 10 themes, AI chatbot (25 chats a month)' },
   { name: 'AI Agent Pro', price: `${rs(pro.price.monthly)} a month or ${rs(pro.price.yearly)} a year`, gets: '1 card, all 10 themes, AI chatbot (unlimited chats), AI voice call and AI video call' },
 ];
 
@@ -74,7 +74,7 @@ export default function AiCardGuide({ onStart }) {
         it is upfront.
       </P>
       <P>
-        The Free plan has no time limit. It includes one card and one theme, with your QR code and link. The AI chatbot comes with
+        The Free plan has no time limit. It includes one card and all 10 themes, with your QR code and link. The AI chatbot comes with
         the paid plans. Your link and your design stay the same, and the new features switch on at once.
       </P>
       <div className="mt-6 overflow-x-auto rounded-2xl border" style={{ borderColor: 'var(--surface-border)', background: 'var(--surface-1)' }}>
@@ -100,7 +100,7 @@ export default function AiCardGuide({ onStart }) {
       </div>
       <P>
         If you want your card plus an AI chatbot that answers visitors, the {rs(smart.price.monthly)} Smart AI Card will probably do. If
-        clients often call you with the same questions, look at AI Agent Pro: it adds live AI voice and video calls and all 10 themes. Yearly
+        clients often call you with the same questions, look at AI Agent Pro: it adds live AI voice and video calls. Yearly
         billing is also available.
       </P>
 

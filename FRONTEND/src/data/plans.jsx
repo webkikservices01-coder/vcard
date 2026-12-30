@@ -18,7 +18,7 @@ export const yearlySaving = (plan) => {
 // no time limit, the card never pauses.
 export const FREE_TRIAL = {
   hours: 24,
-  summary: 'Free plan, no time limit and no credit card: 1 card and 1 theme (no AI chatbot). Upgrade any time for the AI chatbot and AI calls.',
+  summary: 'Free plan, no time limit and no credit card: 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls.',
 };
 
 // The Free plan, shown first on the public pricing pages.
@@ -27,7 +27,7 @@ export const FREE_PLAN = {
   name: 'FREE',
   tagline: 'Your digital card, free with no time limit',
   bestFor: 'For anyone who wants to see their card live first',
-  highlights: ['1 digital card', '1 card theme', 'QR code & share link', 'No AI chatbot', 'No time limit', 'No payment or bank card'],
+  highlights: ['1 digital card', 'All 10 card themes', 'QR code & share link', 'No AI chatbot', 'No time limit', 'No payment or bank card'],
 };
 
 // Plans on sale (Digital Card is no longer sold). Keep in sync with BACKEND constants/plans.js CATALOG.
@@ -40,13 +40,13 @@ export const plans = [
     price: { monthly: 300, yearly: 2999 },
     // What sets each plan apart, shown on every pricing card (keep in sync with PLAN_LIMITS in
     // BACKEND/constants/plans.js, which enforces the card and chat limits).
-    highlights: ['1 digital card', '3 card themes', 'AI chatbot: 25 chats a month', 'AI books meetings & sends WhatsApp details', 'Hide Aicardly branding', 'Priority support'],
+    highlights: ['1 digital card', 'All 10 card themes', 'AI chatbot: 25 chats a month', 'AI books meetings & sends WhatsApp details', 'Hide Aicardly branding', 'Priority support'],
     icon: <Bot className="w-5 h-5" />,
     popular: true,
     badge: '★ Most Popular',
     accent: '#6366f1',
     features: {
-      vCards: 1, aiChats: '25 / month', themes: 3, qrCode: true, vcfDownload: true, linkTapTracking: true,
+      vCards: 1, aiChats: '25 / month', themes: 10, qrCode: true, vcfDownload: true, linkTapTracking: true,
       leadCaptureForm: true, whatsappButton: true, seoIndexing: true, darkLightMode: true, hideBranding: true,
       aiChatWidget: true, aiVoiceCall: false, aiVideoCall: false, aiPersonaConfig: true, animatedAvatar: true, linkedinSync: true, aiLeadScoring: true,
       aiVoiceAgent: false, whatsappBot: false, voiceNoteTranscription: false, imageRecognition: false,

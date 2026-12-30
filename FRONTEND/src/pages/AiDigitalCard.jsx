@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowLeft, ArrowRight, BarChart3, Bot, Check, CheckCircle2, Clock, Copy, Crown, EyeOff, ImagePlus, LayoutTemplate, Link2,
+  ArrowLeft, ArrowRight, BarChart3, Bot, Check, CheckCircle2, Clock, Copy, Crown, EyeOff, ImagePlus, Link2,
   Loader2, Lock, MessageCircle, Palette, PenLine, PhoneCall, ShieldCheck, Sparkles, Video, X, XCircle,
 } from 'lucide-react';
 import MeshBackground from '../components/ui/MeshBackground';
@@ -148,7 +148,6 @@ const PREMIUM = [
   { icon: PhoneCall, title: 'Live AI voice call', text: 'Visitors talk to your AI, it books meetings', plan: 'AI Agent Pro' },
   { icon: EyeOff, title: 'Hide Aicardly branding', text: 'Your card, only your name on it', plan: 'Smart AI Card' },
   { icon: Video, title: 'AI video call', text: 'A face-to-face AI that represents you', plan: 'AI Agent Pro' },
-  { icon: LayoutTemplate, title: 'All 10 premium designs', text: 'Every card theme, for any look', plan: 'AI Agent Pro' },
 ];
 
 function StepBar({ at }) {
@@ -760,7 +759,7 @@ function FreeLive({ done, d, look, onRestart }) {
             Do more with aicardly.com/{done.username}
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm" style={{ color: 'var(--surface-text-2)' }}>
-            Your card stays free. Pick a plan when you want the AI chatbot that answers your visitors, more themes, or live AI voice and video calls.
+            Your card stays free. Pick a plan when you want the AI chatbot that answers your visitors, or live AI voice and video calls.
           </p>
         </div>
         <h3 className="mt-8 text-center text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--surface-text-2)' }}>Unlock on your card</h3>
@@ -1046,7 +1045,7 @@ export default function AiDigitalCard() {
         <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }} className="mt-20" aria-labelledby="plan-h">
           <div className="text-center">
             <h2 id="plan-h" className="scroll-mt-24 text-2xl font-bold sm:text-3xl" style={{ color: 'var(--surface-text)' }}>Want more? Pick a plan</h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm" style={{ color: 'var(--surface-text-2)' }}>Start with more from day one: the AI chatbot, more themes, and on AI Agent Pro live AI voice and video calls.</p>
+            <p className="mx-auto mt-2 max-w-xl text-sm" style={{ color: 'var(--surface-text-2)' }}>Start with more from day one: the AI chatbot, and on AI Agent Pro live AI voice and video calls.</p>
             <div className="mt-5"><BillingToggle billing={billing} setBilling={setBilling} /></div>
           </div>
           <PlanGrid billing={billing} planId={planId} setPlanId={setPlanId} />

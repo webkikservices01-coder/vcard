@@ -99,8 +99,9 @@ const hasPaidAi = (u) => isLifetime(u) || CHAT_FILL_PLANS.includes(planOf(u));
 // Keep in sync with FRONTEND/src/data/plans.jsx.
 const PLAN_LIMITS = {
 // Every plan has 1 card (an admin can raise one account's limit: users.cardLimit).
-  [PLANS.DIGITAL]: { cards: 1, chats: 10, themes: 1, nfcCard: false },
-  [PLANS.SMART_AI]: { cards: 1, chats: 25, themes: 3, nfcCard: false },
+// Every plan (Free too) can use all 10 card themes.
+  [PLANS.DIGITAL]: { cards: 1, chats: 10, themes: 10, nfcCard: false },
+  [PLANS.SMART_AI]: { cards: 1, chats: 25, themes: 10, nfcCard: false },
   [PLANS.AI_AGENT_PRO]: { cards: 1, chats: Infinity, themes: 10, nfcCard: false },
 };
 
@@ -118,10 +119,10 @@ const THEME_ORDER = [
   'dev-terminal',
   'editorial-architect',
 ];
-// Templates this user may use right now (free trial: only the free one; lifetime: all).
+// Templates this user may use right now: all 10 on every plan, the Free plan too.
 const allowedThemes = (u) => {
   if (isLifetime(u)) return [...THEME_ORDER];
-  const n = PLAN_LIMITS[planOf(u)]?.themes || 1;
+  const n = PLAN_LIMITS[planOf(u)]?.themes || THEME_ORDER.length;
   return THEME_ORDER.slice(0, n);
 };
 // Limits for this user's plan right now, or null on the free trial (FREE_AI_CHATS applies).
