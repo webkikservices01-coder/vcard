@@ -460,7 +460,7 @@
       "faqHeading": "Digital Business Card Features That Work While You Don't: FAQs"
     },
     "/pricing": {
-      "title": "Digital Business Card Price from ₹300/Month | Aicardly",
+      "title": "Digital Business Card Price From ₹300/Month | Aicardly",
       "description": "Start Aicardly free with no time limit, or pick Smart AI Card at ₹300/month or AI Agent Pro at ₹500/month + GST for the AI chatbot and AI calls.",
       "jsonld": [
         {
@@ -530,7 +530,7 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/pricing#webpage",
               "url": "https://aicardly.com/pricing",
-              "name": "Digital Business Card Price from ₹300/Month | Aicardly",
+              "name": "Digital Business Card Price From ₹300/Month | Aicardly",
               "description": "Start Aicardly free with no time limit, or pick Smart AI Card at ₹300/month or AI Agent Pro at ₹500/month + GST for the AI chatbot and AI calls.",
               "inLanguage": "en-IN",
               "isPartOf": {
@@ -2150,7 +2150,7 @@
       "noindex": true
     },
     "/reset-password": {
-      "title": "Choose a New Password | Aicardly",
+      "title": "Choose A New Password | Aicardly",
       "description": "Set a new password for your Aicardly account.",
       "noindex": true
     },
@@ -2160,7 +2160,7 @@
       "noindex": true
     },
     "/wedding": {
-      "title": "Free Digital Wedding Invitation – Beautiful Designs with RSVP | Aicardly",
+      "title": "Free Digital Wedding Invitation – Beautiful Designs With RSVP | Aicardly",
       "description": "Create a free online wedding invitation: your names, functions, venue map, photos and music. Guests RSVP and send blessings. Share one link on WhatsApp.",
       "jsonld": [
         {
@@ -3403,7 +3403,7 @@
       ]
     },
     "/digital-business-card-tagore-garden": {
-      "title": "Buy NFC & AI Digital Business Card in Tagore Garden",
+      "title": "Buy NFC & AI Digital Business Card In Tagore Garden",
       "description": "Buy NFC, AI and smart contactless digital business cards in Tagore Garden from Aicardly. Local Delhi team, tap-to-share, AI lead replies. Try free 24 hrs.",
       "faqs": [
         {
@@ -3474,7 +3474,7 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/digital-business-card-tagore-garden#webpage",
               "url": "https://aicardly.com/digital-business-card-tagore-garden",
-              "name": "Buy NFC & AI Digital Business Card in Tagore Garden",
+              "name": "Buy NFC & AI Digital Business Card In Tagore Garden",
               "description": "Buy NFC, AI and smart contactless digital business cards in Tagore Garden from Aicardly. Local Delhi team, tap-to-share, AI lead replies. Try free 24 hrs.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -3698,7 +3698,7 @@
       ]
     },
     "/digital-business-card-west-delhi": {
-      "title": "Buy NFC Contactless & AI Business Card in West Delhi",
+      "title": "Buy NFC Contactless & AI Business Card In West Delhi",
       "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free plan available.",
       "faqs": [
         {
@@ -3769,7 +3769,7 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/digital-business-card-west-delhi#webpage",
               "url": "https://aicardly.com/digital-business-card-west-delhi",
-              "name": "Buy NFC Contactless & AI Business Card in West Delhi",
+              "name": "Buy NFC Contactless & AI Business Card In West Delhi",
               "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free plan available.",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"

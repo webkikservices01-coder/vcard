@@ -68,6 +68,10 @@ export const markNotFound = () => {
   setCanonical(null);
 };
 
+// The homepage's first load keeps the title and meta tags from the HTML (index.html / og.php),
+// so crawlers see one set of tags, not an HTML set plus a different JavaScript-rendered set.
+let firstLoad = true;
+
 export default function Seo() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -97,7 +101,9 @@ export default function Seo() {
       document.head.appendChild(el);
     });
 
-    if (page) {
+    const keepHtmlTags = firstLoad && path === '/';
+    firstLoad = false;
+    if (page && !keepHtmlTags) {
       document.title = page.title;
       setMeta('name', 'description', page.description);
       setMeta('property', 'og:title', page.title);
