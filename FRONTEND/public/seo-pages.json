@@ -3,8 +3,8 @@
   "site": "https://aicardly.com",
   "pages": {
     "/": {
-      "title": "Free AI Digital Business Card: Design Your Visiting Card Now! Aicardly | Ai Cardly",
-      "description": "Get a free AI digital business visiting card with no time limit. Add your photo, bio and colours to name card, then share your visiting card by link, QR code or NFC. No payment.",
+      "title": "Free Aicardly Digital Business Card – Design Your Card | AI Cardly",
+      "description": "Get a free AI Cardly digital business card with Aicardly. Add your photo and bio, then share via link, QR code or NFC. No time limit or payment required.",
       "faqs": [
         {
           "q": "What is an AI digital business card?",
@@ -104,8 +104,8 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/#webpage",
               "url": "https://aicardly.com/",
-              "name": "Free AI Digital Business Card: Design Your Visiting Card Now! Aicardly | Ai Cardly",
-              "description": "Get a free AI digital business visiting card with no time limit. Add your photo, bio and colours to name card, then share your visiting card by link, QR code or NFC. No payment.",
+              "name": "Free Aicardly Digital Business Card – Design Your Card | AI Cardly",
+              "description": "Get a free AI Cardly digital business card with Aicardly. Add your photo and bio, then share via link, QR code or NFC. No time limit or payment required.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -2379,8 +2379,8 @@
       "description": "How to delete your Aicardly account and digital business card, and what happens to your data when you do."
     },
     "/ai-digital-card": {
-      "title": "Free AI Digital Business Card: Design Your Visiting Card Now! Aicardly | Ai Cardly",
-      "description": "Get a free AI digital business visiting card with no time limit. Add your photo, bio and colours to name card, then share your visiting card by link, QR code or NFC. No payment.",
+      "title": "Free Aicardly Digital Business Card – Design Your Card | AI Cardly",
+      "description": "Get a free AI Cardly digital business card with Aicardly. Add your photo and bio, then share via link, QR code or NFC. No time limit or payment required.",
       "faqs": [
         {
           "q": "Is the AI digital business card really free?",
@@ -2420,8 +2420,8 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/ai-digital-card#webpage",
               "url": "https://aicardly.com/ai-digital-card",
-              "name": "Free AI Digital Business Card: Design Your Visiting Card Now! Aicardly | Ai Cardly",
-              "description": "Get a free AI digital business visiting card with no time limit. Add your photo, bio and colours to name card, then share your visiting card by link, QR code or NFC. No payment.",
+              "name": "Free Aicardly Digital Business Card – Design Your Card | AI Cardly",
+              "description": "Get a free AI Cardly digital business card with Aicardly. Add your photo and bio, then share via link, QR code or NFC. No time limit or payment required.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
