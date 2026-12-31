@@ -117,7 +117,7 @@ const TermsConditions = () => (
       handled is explained in <a href="/ai-data-privacy">How our AI uses data</a>.
     </p>
 
-    <H2>6A. Leads and Visitor Data</H2>
+    <H2>6A. Leads And Visitor Data</H2>
     <p>
       Enquiries, chats and contact details that visitors share on your card are stored so you can see
       them in your dashboard. You may use them only to reply to that visitor about their enquiry, and
@@ -140,7 +140,7 @@ const TermsConditions = () => (
       deleted as described in the Privacy Policy.
     </p>
 
-    <H2>8. Limitation of Liability</H2>
+    <H2>8. Limitation Of Liability</H2>
     <p>
       The Service is provided "as is". To the maximum extent permitted by law, {COMPANY.name} shall not
       be liable for any indirect, incidental, or consequential damages arising from your use of the
@@ -148,7 +148,7 @@ const TermsConditions = () => (
       before the claim.
     </p>
 
-    <H2>9. Changes to These Terms</H2>
+    <H2>9. Changes To These Terms</H2>
     <p>
       We may update these Terms from time to time. For important changes we will tell you by email or
       in the dashboard before they take effect. Continued use of the Service after changes are posted

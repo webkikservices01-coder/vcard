@@ -12,7 +12,7 @@ import { COMPANY } from '../../components/PublicFooter';
 // Product facts only (no unproven usage numbers or ratings).
 const stats = [
   { value: '10', label: 'Card themes' },
-  { value: '24/7', label: 'AI assistant on your card' },
+  { value: '24/7', label: 'AI Assistant On Your Card' },
   { value: '2015', label: 'Webkik team building since' },
 ];
 
@@ -24,10 +24,10 @@ const TEAM = [
 ];
 
 const values = [
-  { icon: Sparkles, title: 'Craft over clutter', desc: 'Every theme, animation, and interaction is designed to feel premium — never generic.' },
-  { icon: Target, title: 'Built for real use', desc: 'From freelancers to agencies, we design for people who actually hand out their card every day.' },
-  { icon: Rocket, title: 'AI that helps, not gimmicks', desc: 'Our AI chat and voice features exist to save you real time answering the same questions.' },
-  { icon: Users, title: 'Support that responds', desc: 'A small, hands-on team behind the product — not a ticket queue that goes nowhere.' },
+  { icon: Sparkles, title: 'Craft Over Clutter', desc: 'Every theme, animation, and interaction is designed to feel premium — never generic.' },
+  { icon: Target, title: 'Built For Real Use', desc: 'From freelancers to agencies, we design for people who actually hand out their card every day.' },
+  { icon: Rocket, title: 'AI That Helps, Not Gimmicks', desc: 'Our AI chat and voice features exist to save you real time answering the same questions.' },
+  { icon: Users, title: 'Support That Responds', desc: 'A small, hands-on team behind the product — not a ticket queue that goes nowhere.' },
 ];
 
 const AboutUs = () => (
@@ -46,7 +46,7 @@ const AboutUs = () => (
         style={{ color: 'var(--surface-text)' }}
       >
         About Aicardly: <br />
-        <span className="text-gradient-crimson-animated">Built in India for Modern Professionals</span>
+        <span className="text-gradient-crimson-animated">Built In India For Modern Professionals</span>
       </motion.h1>
       <motion.p
         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.16 }}
@@ -69,7 +69,7 @@ const AboutUs = () => (
     <section className="relative z-10 mx-auto max-w-5xl px-6 pb-24">
       <FadeIn>
         <GlassCard premium className="p-8 sm:p-12">
-          <h2 className="text-2xl font-bold mb-4" style={{ color: 'var(--surface-text)' }}>Our story</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: 'var(--surface-text)' }}>Our Story</h2>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--surface-text-2)' }}>
             Paper business cards get lost, forgotten, and thrown away — but the exchange that matters,
             the actual introduction, still happens face to face every day. We built Aicardly to keep
@@ -86,7 +86,7 @@ const AboutUs = () => (
     </section>
 
     <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24">
-      <SectionHeading eyebrow="What we care about" title="How we build" subtitle="A handful of principles that shape every feature we ship." />
+      <SectionHeading eyebrow="What we care about" title="How We Build" subtitle="A handful of principles that shape every feature we ship." />
       <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-6">
         {values.map((v, i) => (
           <FadeIn key={v.title} delay={i * 0.08}>
@@ -103,7 +103,7 @@ const AboutUs = () => (
     </section>
 
     <section className="relative z-10 mx-auto max-w-5xl px-6 pb-24" aria-labelledby="team">
-      <SectionHeading eyebrow="The team" title="The people behind Aicardly" subtitle="A small team in Delhi that builds, supports and improves the product." />
+      <SectionHeading eyebrow="The team" title="The People Behind Aicardly" subtitle="A small team in Delhi that builds, supports and improves the product." />
       <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3">
         {TEAM.map((m, i) => (
           <FadeIn key={m.name} delay={i * 0.08}>

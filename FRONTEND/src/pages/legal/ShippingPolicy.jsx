@@ -17,7 +17,7 @@ const ShippingPolicy = () => (
     <H2>1. Where We Ship</H2>
     <p>We ship to addresses anywhere in India. We do not ship outside India at the moment.</p>
 
-    <H2>2. Production and Delivery Time</H2>
+    <H2>2. Production And Delivery Time</H2>
     <ul>
       <li>Your card is engraved after you approve the design (name, logo, finish).</li>
       <li>Delivery usually takes <strong>5–7 working days</strong> from design approval.</li>
@@ -35,14 +35,14 @@ const ShippingPolicy = () => (
       Once your card is dispatched we send the courier name and tracking number by WhatsApp or email.
     </p>
 
-    <H2>5. Wrong Address or Failed Delivery</H2>
+    <H2>5. Wrong Address Or Failed Delivery</H2>
     <p>
       Please check your delivery address and phone number. If a parcel comes back because the address
       was wrong or nobody was available after repeated attempts, we can re-send it; the extra courier
       charge is payable by you.
     </p>
 
-    <H2>6. Damaged, Defective or Wrong Cards</H2>
+    <H2>6. Damaged, Defective Or Wrong Cards</H2>
     <ul>
       <li>
         <strong>Damaged in transit:</strong> tell us within 48 hours of delivery, with photos of the card and

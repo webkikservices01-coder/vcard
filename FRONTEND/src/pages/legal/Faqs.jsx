@@ -10,11 +10,11 @@ import SEO from '../../../public/seo-pages.json';
 // FAQPage schema. Here they are grouped by topic (each question appears once).
 const ALL = SEO.pages['/faqs'].faqs;
 const GROUPS = [
-  ['Getting started', ['What is an AI digital business card?', 'How does an NFC business card work?', 'Do visitors need to install an app?', 'How long does it take to create a card?', 'Can I edit my card after sharing it?', 'Can I get a custom link like aicardly.com/yourname?', 'Can I see who viewed my card?']],
-  ['Pricing & plans', ['Is there a free plan?', 'How much does Aicardly cost?', 'Is GST included in the price?']],
-  ['AI assistant', ['How does the AI chat widget work?']],
-  ['About Aicardly', ['Who uses Aicardly?', 'Is Aicardly made in India?']],
-  ['Privacy & data', ['How is my data used by the AI?']],
+  ['Getting Started', ['What Is An AI Digital Business Card?', 'How Does An NFC Business Card Work?', 'Do Visitors Need To Install An App?', 'How Long Does It Take To Create A Card?', 'Can I Edit My Card After Sharing It?', 'Can I Get A Custom Link Like aicardly.com/yourname?', 'Can I See Who Viewed My Card?']],
+  ['Pricing & Plans', ['Is There A Free Plan?', 'How Much Does Aicardly Cost?', 'Is GST Included In The Price?']],
+  ['AI Assistant', ['How Does The AI Chat Widget Work?']],
+  ['About Aicardly', ['Who Uses Aicardly?', 'Is Aicardly Made In India?']],
+  ['Privacy & Data', ['How Is My Data Used By The AI?']],
 ].map(([title, qs]) => [title, ALL.filter((f) => qs.includes(f.q))]);
 // A question added to seo-pages.json but not to a group above still shows, at the end.
 const grouped = new Set(GROUPS.flatMap(([, items]) => items.map((f) => f.q)));

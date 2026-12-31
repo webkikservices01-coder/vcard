@@ -10,37 +10,37 @@ import PublicFooter from '../components/PublicFooter';
 const GROUPS = [
   {
     icon: Share2,
-    title: 'Share in one tap',
+    title: 'Share In One Tap',
     points: ['Your own link: aicardly.com/yourname', 'QR code to print or show on your phone', 'WhatsApp quick connect', 'One-tap Save Contact with photo and all your links'],
   },
   {
     icon: Bot,
-    title: 'AI assistant on your card',
+    title: 'AI Assistant On Your Card',
     points: ['Answers visitors 24/7 in English, Hindi and Hinglish', 'Knows your services, work and FAQs', 'Consulting mode that recommends your best-fit service', 'Guardrails for doctors, lawyers, CAs and more'],
   },
   {
     icon: Palette,
-    title: 'Designs that look premium',
+    title: 'Designs That Look Premium',
     points: ['10 templates, 5 colour palettes each', 'Light and dark mode', 'Live visitor counter', 'Your own favicon and card background'],
   },
   {
     icon: FileText,
-    title: 'Show your work',
+    title: 'Show Your Work',
     points: ['Services and products with prices', 'Portfolio with automatic website previews', 'Instagram, Facebook and YouTube reels', 'Brochures, PDFs and documents'],
   },
   {
     icon: BarChart3,
-    title: 'Leads and insights',
+    title: 'Leads And Insights',
     points: ['Enquiry form with email alerts', 'Card views and link taps', 'AI chat funnel and NPS ratings', 'Test groups to compare campaigns'],
   },
   {
     icon: QrCode,
-    title: 'Found on Google',
+    title: 'Found On Google',
     points: ['Your card can appear in search results', 'Rich link previews on WhatsApp, LinkedIn and X', 'Turn indexing off anytime'],
   },
   {
     icon: ShieldCheck,
-    title: 'Private and secure',
+    title: 'Private And Secure',
     points: ['Built for India’s DPDP Act', 'Visitor consent before AI chat and enquiries', 'We never sell your data'],
     link: { to: '/privacy-policy', label: 'Privacy Policy' },
   },
@@ -94,7 +94,7 @@ export default function FeaturesPage() {
         </div>
 
         <div className="mt-16 rounded-3xl bg-gradient-to-br from-[#E70C65] to-[#9F1C44] p-8 sm:p-10 text-center text-white shadow-2xl">
-          <h2 className="text-2xl sm:text-3xl font-bold">Make your card in 60 seconds</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold">Make Your Card In 60 Seconds</h2>
           <p className="mt-2 text-white/85">Free to start. No app needed for you or the people you meet.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/register" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#9F1C44]">

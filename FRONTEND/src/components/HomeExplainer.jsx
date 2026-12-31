@@ -7,28 +7,28 @@ const BLOCKS = [
   {
     icon: Sparkles,
     tag: 'What it is',
-    title: 'Your business card, as a smart web page',
+    title: 'Your Business Card, As A Smart Web Page',
     text: 'Aicardly turns your visiting card into a digital card that lives at your own link, aicardly.com/yourname. It holds your photo, contact details, services, work and social links, plus an AI assistant that talks to visitors for you.',
     points: ['Your own link and QR code', 'Share by QR, link or NFC tap', 'No app needed for anyone'],
   },
   {
     icon: Workflow,
     tag: 'How it works',
-    title: 'Create once, share in one tap',
+    title: 'Create Once, Share In One Tap',
     text: 'Sign up free, add your details and pick a design. Then share your card by QR code, an NFC tap on the phone, WhatsApp or a simple link. Update it anytime; everyone always sees your latest details.',
     points: ['Ready in about 60 seconds', 'Tap, scan or send a link', 'Edit anytime, no reprinting'],
   },
   {
     icon: MapPin,
     tag: 'Where it is used',
-    title: 'Everywhere you meet people',
+    title: 'Everywhere You Meet People',
     text: 'At meetings, events and trade shows, in your email signature and WhatsApp, on Instagram and LinkedIn bios, on shop counters and clinic desks, and on printed flyers with a QR code.',
     points: ['Events, meetings and expos', 'Email, WhatsApp and social bios', 'Shops, clinics and offices'],
   },
   {
     icon: TrendingUp,
     tag: 'How it helps you',
-    title: 'More contacts saved, more leads',
+    title: 'More Contacts Saved, More Leads',
     text: 'People save your full contact in one tap, your AI assistant answers their questions 24/7 and captures enquiries, and you can see who viewed your card. You look professional and never run out of cards.',
     points: ['One-tap Save Contact', 'AI replies and lead capture 24/7', 'Views and enquiry insights'],
   },
@@ -42,7 +42,7 @@ export default function HomeExplainer() {
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff6b9d]">Aicardly in 1 minute</p>
         <h2 id="explainer-heading" className={`mt-3 text-3xl font-semibold tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-slate-900'}`}>
-          What is an AI digital business card?
+          What Is An AI Digital Business Card?
         </h2>
       </div>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

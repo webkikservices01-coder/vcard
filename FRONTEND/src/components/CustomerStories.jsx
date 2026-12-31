@@ -26,7 +26,7 @@ export default function CustomerStories() {
       <div className="text-center">
         {/* Small pink text needs a slightly deeper pink on the light page to be readable (contrast 4.5:1). */}
         <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${isDark ? 'text-[#ff6b9d]' : 'text-[#D60A5E]'}`}>Real cards</p>
-        <h2 id="real-cards" className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl ${ink}`}>See Aicardly cards people use today.</h2>
+        <h2 id="real-cards" className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl ${ink}`}>See Aicardly Cards People Use Today.</h2>
         <p className={`mx-auto mt-3 max-w-xl text-sm ${soft}`}>Open a live card: save the contact, tap WhatsApp, or ask its AI assistant a question.</p>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -16,11 +16,11 @@ const DESIGNS = [...TEMPLATES].sort((a, b) => Number(!!b.isNew) - Number(!!a.isN
 const occ = (t) => t.occasion || 'wedding';
 const COUNT = Object.fromEntries(OCCASION_ORDER.map((id) => [id, DESIGNS.filter((t) => occ(t) === id).length]));
 const PERKS = [
-  { icon: CalendarHeart, t: 'Live countdown & your programme', d: 'Haldi to Reception, cake cutting, Lakshmi Puja — each with its date, time and place.' },
-  { icon: MessageCircleHeart, t: 'RSVP, wishes & an AI host', d: 'Guests confirm in one tap and ask the AI host anything; you see who is coming in your dashboard.' },
-  { icon: MapPin, t: 'Venue on Google Maps', d: 'One tap opens directions, plus a "Call the host" button.' },
-  { icon: Music, t: 'Your photos, video & music', d: 'Your photo, a gallery of moments and your favourite song.' },
-  { icon: Share2, t: 'One link for WhatsApp', d: 'aicardly.com/invite/your-link with a beautiful preview when shared.' },
+  { icon: CalendarHeart, t: 'Live Countdown & Your Programme', d: 'Haldi to Reception, cake cutting, Lakshmi Puja — each with its date, time and place.' },
+  { icon: MessageCircleHeart, t: 'RSVP, Wishes & An AI Host', d: 'Guests confirm in one tap and ask the AI host anything; you see who is coming in your dashboard.' },
+  { icon: MapPin, t: 'Venue On Google Maps', d: 'One tap opens directions, plus a "Call the host" button.' },
+  { icon: Music, t: 'Your Photos, Video & Music', d: 'Your photo, a gallery of moments and your favourite song.' },
+  { icon: Share2, t: 'One Link For WhatsApp', d: 'aicardly.com/invite/your-link with a beautiful preview when shared.' },
   { icon: Heart, t: 'Free', d: 'Make and share your invite or festival greeting at no cost.' },
 ];
 
@@ -60,7 +60,7 @@ export default function WeddingShowcase() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff6b9d]">Digital Invites</p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl" style={{ color: 'var(--surface-text)' }}>
-            Digital Invitation Cards for Weddings, Birthdays & Festivals
+            Digital Invitation Cards For Weddings, Birthdays & Festivals
           </h1>
           <p className="mx-auto mt-3 max-w-2xl" style={{ color: 'var(--surface-text-2)' }}>
             Weddings, engagements, birthdays, Diwali parties, Griha Pravesh, baby showers and festival wishes. Pick a design, add your details and share one link on WhatsApp — guests RSVP, send wishes and chat with your AI host. Free.
@@ -131,7 +131,7 @@ export default function WeddingShowcase() {
         </section>
 
         <section className="mt-16 rounded-3xl border p-8 text-center" style={{ background: 'var(--surface-1)', borderColor: 'var(--surface-border)' }}>
-          <h2 className="text-2xl font-bold" style={{ color: 'var(--surface-text)' }}>Ready in 5 minutes</h2>
+          <h2 className="text-2xl font-bold" style={{ color: 'var(--surface-text)' }}>Ready In 5 Minutes</h2>
           <ul className="mx-auto mt-4 grid max-w-3xl gap-2 text-left text-sm sm:grid-cols-3" style={{ color: 'var(--surface-text-2)' }}>
             {[`1. Choose one of the ${DESIGNS.length} designs`, '2. Add names, date, programme & photos', '3. Share your link on WhatsApp'].map((s) => (
               <li key={s} className="flex items-start gap-2">

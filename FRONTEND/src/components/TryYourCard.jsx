@@ -71,7 +71,7 @@ export default function TryYourCard() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff6b9d]">Try it free · no sign-up</p>
           <h2 id="try-heading" className={`mt-3 text-3xl font-semibold tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-slate-900'}`}>
-            See your own card in seconds
+            See Your Own Card In Seconds
           </h2>
           <p className={`mt-3 text-sm sm:text-base ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
             Type your details and add a photo. Your card appears on the right as you type. Nothing is uploaded until you sign up.

@@ -995,7 +995,7 @@ export function AuroraAI(props) {
           {CARD.showQr ? (
             <div style={{ padding: '20px 16px 0' }}>
               <h2 style={{ margin: '0 0 12px', fontFamily: "'Space Grotesk',sans-serif", fontSize: '20px', fontWeight: '600' }}>
-                {'QR code'}
+                {'QR Code'}
               </h2>
               <div
                 style={{
@@ -2148,7 +2148,7 @@ export function MinimalPro(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h2 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'QR code'}</h2>
+              <h2 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '600' }}>{'QR Code'}</h2>
               <div
                 style={{
                   display: 'flex',
@@ -3482,7 +3482,7 @@ export function NeoBrutal(props) {
                   textTransform: 'uppercase',
                 }}
               >
-                {'QR code'}
+                {'QR Code'}
               </h2>
               <div
                 style={{

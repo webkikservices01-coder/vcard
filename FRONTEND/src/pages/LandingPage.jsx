@@ -1113,7 +1113,7 @@ export function LandingPage() {
                 <span className="bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] bg-clip-text text-transparent">
                   AI Digital Business Card
                 </span>{" "}
-                for Modern Professionals
+                For Modern Professionals
               </h1>
               <p className={`mt-3 text-xl font-semibold tracking-tight sm:text-2xl ${
                 isDark ? "text-slate-300" : "text-slate-600"
@@ -1300,7 +1300,7 @@ export function LandingPage() {
       >
         <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-3/4 max-w-3xl rounded-full bg-gradient-to-tr from-[#E70C65]/20 via-[#6366f1]/15 to-transparent blur-[120px] opacity-75" />
 
-        <SectionHeading eyebrow="Features" title="Everything to make a lasting impression." subtitle="Thoughtful details, refined visuals, and AI where it actually helps." />
+        <SectionHeading eyebrow="Features" title="Everything To Make A Lasting Impression." subtitle="Thoughtful details, refined visuals, and AI where it actually helps." />
 
         <div 
           ref={featuresGridRef} 
@@ -1488,7 +1488,7 @@ export function LandingPage() {
         <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[350px] w-3/4 max-w-4xl rounded-full bg-gradient-to-r from-[#E70C65]/15 via-[#6366f1]/15 to-[#9F1C44]/15 blur-[120px] opacity-75" />
 
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <SectionHeading eyebrow="Use Cases" title="How professionals use Aicardly." subtitle="Example ways founders, consultants and creators use their card." />
+          <SectionHeading eyebrow="Use Cases" title="How Professionals Use Aicardly." subtitle="Example ways founders, consultants and creators use their card." />
         </div>
 
         <div className="relative mt-16 w-full overflow-hidden">
@@ -1546,7 +1546,7 @@ export function LandingPage() {
       >
         <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[450px] w-3/4 max-w-4xl rounded-full bg-gradient-to-r from-[#E70C65]/15 via-[#6366f1]/15 to-[#9F1C44]/15 blur-[130px] opacity-70" />
 
-        <SectionHeading eyebrow="How It Works" title="Your card, live in four simple steps." subtitle="From sign-up to sharing — no design skills, no app installs, no waiting." />
+        <SectionHeading eyebrow="How It Works" title="Your Card, Live In Four Simple Steps." subtitle="From sign-up to sharing — no design skills, no app installs, no waiting." />
         
         <StepsDemo isVisible={isHowItWorksVisible} />
 

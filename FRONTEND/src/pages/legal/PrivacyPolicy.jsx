@@ -19,7 +19,7 @@ const PrivacyPolicy = () => (
       {' '}{COMPANY.name} is the <strong>Data Fiduciary</strong>.
     </p>
 
-    <H2>1. Who this policy covers</H2>
+    <H2>1. Who This Policy Covers</H2>
     <ul>
       <li><strong>Card owners</strong>: people who create an account and a digital business card on Aicardly.</li>
       <li>
@@ -28,7 +28,7 @@ const PrivacyPolicy = () => (
       </li>
     </ul>
 
-    <H2>2. Personal data we collect</H2>
+    <H2>2. Personal Data We Collect</H2>
     <ul>
       <li><strong>Account data:</strong> name, email, mobile number and password (stored only as a one-way encrypted hash).</li>
       <li>
@@ -59,7 +59,7 @@ const PrivacyPolicy = () => (
       </li>
     </ul>
 
-    <H2>3. Why we use it (purpose and legal basis)</H2>
+    <H2>3. Why We Use It (Purpose And Legal Basis)</H2>
     <p>
       We process personal data only for the purposes listed below, on the basis of your <strong>consent</strong> or for a
       <strong> legitimate use</strong> permitted under Section 7 of the DPDP Act (for example, where you have voluntarily
@@ -76,7 +76,7 @@ const PrivacyPolicy = () => (
     </ul>
     <p>We do not sell personal data, and we do not use it for third-party advertising.</p>
 
-    <H2>4. Your public card</H2>
+    <H2>4. Your Public Card</H2>
     <p>
       Everything you publish on your card is visible to anyone who has its link, QR code or NFC tag, and it can be saved
       to their phone contacts. Only add details you are comfortable sharing publicly. You can edit or remove any of it at
@@ -85,7 +85,7 @@ const PrivacyPolicy = () => (
       "Search Engine Indexing" in Advanced Settings.
     </p>
 
-    <H2>5. Visitor data received by card owners</H2>
+    <H2>5. Visitor Data Received By Card Owners</H2>
     <p>
       When a visitor sends an enquiry through a card, after ticking a consent box, the details are shared with that card's owner so
       they can reply. For this data the card owner is the Data Fiduciary and we act as their processor under our{' '}
@@ -93,7 +93,7 @@ const PrivacyPolicy = () => (
       ask us to delete an enquiry they sent by writing to <Mail />.
     </p>
 
-    <H2>6. Who we share data with (Data Processors)</H2>
+    <H2>6. Who We Share Data With (Data Processors)</H2>
     <p>
       We use trusted service providers who process data only on our instructions and under contracts that require them to
       protect it:
@@ -121,7 +121,7 @@ const PrivacyPolicy = () => (
       country the Central Government has restricted.
     </p>
 
-    <H2>7. How long we keep data</H2>
+    <H2>7. How Long We Keep Data</H2>
     <ul>
       <li>Account and card data: for as long as your account is active.</li>
       <li>
@@ -134,7 +134,7 @@ const PrivacyPolicy = () => (
       <li>Payment and invoice records: for the period required by tax and accounting laws.</li>
     </ul>
 
-    <H2>8. Your rights under the DPDP Act</H2>
+    <H2>8. Your Rights Under The DPDP Act</H2>
     <ul>
       <li>
         <strong>Access:</strong> get a summary of the personal data we hold about you and how we process it, and the names
@@ -171,7 +171,7 @@ const PrivacyPolicy = () => (
       will inform the Data Protection Board of India and affected users as required by the DPDP Act.
     </p>
 
-    <H2>11. Cookies, local storage and analytics</H2>
+    <H2>11. Cookies, Local Storage And Analytics</H2>
     <ul>
       <li>
         <strong>Essential storage:</strong> to keep you signed in, remember your theme and similar preferences, and keep the
@@ -198,7 +198,7 @@ const PrivacyPolicy = () => (
       response, you may complain to the <strong>Data Protection Board of India</strong>.
     </p>
 
-    <H2>13. Changes to this policy</H2>
+    <H2>13. Changes To This Policy</H2>
     <p>
       We may update this policy from time to time. The "Last updated" date above shows the latest version. For important
       changes, we will notify registered users by email or on the dashboard.

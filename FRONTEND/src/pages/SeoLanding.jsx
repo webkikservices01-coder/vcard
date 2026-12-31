@@ -105,7 +105,7 @@ function HeroVisual({ eyebrow }) {
         <QrCode className="absolute bottom-5 right-6 h-10 w-10 text-white/85" aria-hidden="true" />
       </div>
       <div className="relative mt-5 flex justify-center gap-2 text-[11px] font-semibold" style={text2}>
-        {['NFC tap', 'QR code', 'Your link', 'AI assistant'].map((t) => (
+        {['NFC tap', 'QR Code', 'Your link', 'AI Assistant'].map((t) => (
           <span key={t} className="rounded-full border px-2.5 py-1" style={card}>{t}</span>
         ))}
       </div>
@@ -149,7 +149,7 @@ export default function SeoLanding() {
 
         {/* How it works */}
         <section className="mx-auto max-w-5xl px-6 py-10" aria-labelledby="how-h">
-          <h2 id="how-h" className="text-center text-2xl font-bold sm:text-3xl" style={text}>How to get yours</h2>
+          <h2 id="how-h" className="text-center text-2xl font-bold sm:text-3xl" style={text}>How To Get Yours</h2>
           <ol className="mt-8 grid gap-4 sm:grid-cols-3">
             {STEPS.map(({ icon: Icon, title, text: t }, i) => (
               <motion.li key={title} {...fadeUp} transition={{ duration: 0.4, delay: i * 0.08 }} className="rounded-2xl border p-5 text-center" style={card}>
@@ -177,7 +177,7 @@ export default function SeoLanding() {
           <section className="mx-auto max-w-5xl px-6 py-8" aria-labelledby="local-h">
             <div className="grid gap-6 rounded-3xl border p-6 shadow-xl sm:p-8 md:grid-cols-2" style={card}>
               <div>
-                <h2 id="local-h" className="text-xl font-bold" style={text}>Aicardly in {local.place}</h2>
+                <h2 id="local-h" className="text-xl font-bold" style={text}>Aicardly In {local.place}</h2>
                 <p className="mt-3 flex gap-2 text-sm" style={text2}>
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E70C65]" />
                   <span>{COMPANY.name}, {COMPANY.addressLines.join(' ')}</span>
@@ -192,7 +192,7 @@ export default function SeoLanding() {
                 </div>
               </div>
               <div>
-                <h3 className="text-sm font-bold uppercase tracking-wider" style={text2}>Areas we serve</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wider" style={text2}>Areas We Serve</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {local.nearby.map((n) => (
                     <li key={n} className="rounded-full border px-3 py-1 text-xs font-medium" style={{ ...card, ...text }}>{n}</li>
@@ -242,7 +242,7 @@ export default function SeoLanding() {
 
       {/* Related pages */}
       <nav aria-label="Related" className="relative z-10 mx-auto max-w-5xl px-6 pb-14">
-        <h2 className="text-center text-sm font-bold uppercase tracking-wider" style={text2}>Also see</h2>
+        <h2 className="text-center text-sm font-bold uppercase tracking-wider" style={text2}>Also See</h2>
         <ul className="mt-4 flex flex-wrap justify-center gap-3">
           {p.related.map((r) => (
             <li key={r}>

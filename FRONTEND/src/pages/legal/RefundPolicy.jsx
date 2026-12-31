@@ -20,7 +20,7 @@ const RefundPolicy = () => (
       granted immediately, refunds are limited as described below.
     </p>
 
-    <H2>2. Eligibility for Refund</H2>
+    <H2>2. Eligibility For Refund</H2>
     <ul>
       <li>
         <strong>Duplicate or failed payment:</strong> if you were charged more than once for the same
@@ -73,7 +73,7 @@ const RefundPolicy = () => (
       Delivery times and charges are in our <a href="/shipping-policy">Shipping Policy</a>.
     </p>
 
-    <H2>5. How to Request a Refund</H2>
+    <H2>5. How To Request A Refund</H2>
     <p>
       Email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or call{' '}
       <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> with your registered email address and

@@ -130,7 +130,7 @@ export default function PricingPage() {
         </div>
 
         <section className="mt-16 overflow-x-auto rounded-3xl border" style={{ borderColor: 'var(--surface-border)', background: 'var(--surface-1)' }}>
-          <h2 className="px-6 pt-6 text-xl font-bold" style={{ color: 'var(--surface-text)' }}>Compare all features</h2>
+          <h2 className="px-6 pt-6 text-xl font-bold" style={{ color: 'var(--surface-text)' }}>Compare All Features</h2>
           <p className="px-6 pt-1 text-xs sm:hidden" style={{ color: 'var(--surface-text-2)' }} aria-hidden="true">
             Swipe sideways to see every plan →
           </p>

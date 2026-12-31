@@ -41,15 +41,15 @@ function CardGrid({ items }) {
 }
 
 const designSteps = [
-  { icon: IdCard, title: "Start with your identity", desc: "Add your name, designation, company, phone number and photo. A logo or cover image fills the card background, so visitors recognise your brand at first glance." },
-  { icon: Palette, title: "Pick a theme that fits", desc: "Choose a look that matches your business. All 10 themes are available on every plan, including Free." },
-  { icon: Bot, title: "Switch on your AI assistant", desc: "On Smart AI Card or AI Agent Pro, give your AI persona clear facts about your services, timings and common questions. It can then greet visitors, answer them and collect enquiries. This is what separates an AI digital name card from a simple image or PDF." },
+  { icon: IdCard, title: "Start With Your Identity", desc: "Add your name, designation, company, phone number and photo. A logo or cover image fills the card background, so visitors recognise your brand at first glance." },
+  { icon: Palette, title: "Pick A Theme That Fits", desc: "Choose a look that matches your business. All 10 themes are available on every plan, including Free." },
+  { icon: Bot, title: "Switch On Your AI Assistant", desc: "On Smart AI Card or AI Agent Pro, give your AI persona clear facts about your services, timings and common questions. It can then greet visitors, answer them and collect enquiries. This is what separates an AI digital name card from a simple image or PDF." },
 ];
 
 const tips = [
-  { icon: Type, title: "Say what you do", desc: "Replace vague titles with plain words. \"Interior Designer for Small Offices\" tells a visitor more than \"Creative Head\", and it helps the right people get in touch." },
-  { icon: BookOpen, title: "Teach your assistant", desc: "Write short answers about what you offer, where you work, when you are available and how to book. Review enquiries often and add any answer that was missing." },
-  { icon: QrCode, title: "Place your QR code well", desc: "Put it on your counter, brochure, packaging, event badge or email signature. Test the scan from a normal standing distance before you print in bulk." },
+  { icon: Type, title: "Say What You Do", desc: "Replace vague titles with plain words. \"Interior Designer for Small Offices\" tells a visitor more than \"Creative Head\", and it helps the right people get in touch." },
+  { icon: BookOpen, title: "Teach Your Assistant", desc: "Write short answers about what you offer, where you work, when you are available and how to book. Review enquiries often and add any answer that was missing." },
+  { icon: QrCode, title: "Place Your QR Code Well", desc: "Put it on your counter, brochure, packaging, event badge or email signature. Test the scan from a normal standing distance before you print in bulk." },
 ];
 
 const compareRows = [
@@ -68,7 +68,7 @@ const sectionCls = "cv-auto relative mx-auto max-w-7xl px-6 py-24 lg:px-10 overf
 export function DesignFreeSection() {
   return (
     <section className={sectionCls} aria-labelledby="design-free-heading">
-      <Heading long title={<span id="design-free-heading">Design a Free AI Digital Visiting Card in Minutes</span>}>
+      <Heading long title={<span id="design-free-heading">Design A Free AI Digital Visiting Card In Minutes</span>}>
           A printed card stops working the moment your number, role or address changes. A digital card stays current. With Aicardly you can design AI digital visiting card pages that carry your identity, your work and an assistant that replies when you cannot. No design software or coding is needed.
       </Heading>
       <CardGrid items={designSteps} />
@@ -84,7 +84,7 @@ export function PaperVsDigital() {
   const td = `px-5 py-4 text-sm ${isDark ? "text-slate-300" : "text-slate-600"}`;
   return (
     <section className="cv-auto relative mx-auto max-w-5xl px-6 pb-24 lg:px-10" aria-labelledby="paper-vs-digital">
-      <Heading title={<span id="paper-vs-digital">Paper Visiting Card vs AI Digital Business Card</span>}>
+      <Heading title={<span id="paper-vs-digital">Paper Visiting Card Vs AI Digital Business Card</span>}>
         Paper cards are familiar, but they are easy to lose and hard to track. Here is how the two compare in everyday use.
       </Heading>
       <div className={`mt-12 overflow-x-auto rounded-3xl border shadow-lg ${isDark ? "border-white/10 bg-white/[0.03]" : "border-pink-100 bg-white shadow-pink-100/40"}`}>
@@ -92,7 +92,7 @@ export function PaperVsDigital() {
           <thead>
             <tr className={`border-b ${isDark ? "border-white/10" : "border-pink-100"}`}>
               <th scope="col" className={th}>What matters</th>
-              <th scope="col" className={th}>Paper card</th>
+              <th scope="col" className={th}>Paper Card</th>
               <th scope="col" className={`${th} text-[#E70C65]`}>Aicardly digital card</th>
             </tr>
           </thead>
@@ -117,7 +117,7 @@ export function WhichPlan() {
   const isDark = theme === "dark";
   return (
     <div className="relative z-10 mx-auto mt-10 max-w-[800px]">
-      <h3 className={`text-center text-xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>Which plan should you choose?</h3>
+      <h3 className={`text-center text-xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>Which Plan Should You Choose?</h3>
       <p className={`mt-3 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
         Start with the Free plan if you are an individual who mainly needs a link, QR code and digital card. Smart AI Card suits freelancers and small teams who want an AI chatbot and meeting bookings. AI Agent Pro is built for businesses that receive regular enquiries and want unlimited chats, voice and video calls and lead scoring. If you searched for free business card AI tools, use the Free plan first to check that the card fits your work.
       </p>
@@ -145,7 +145,7 @@ export function TeamSection() {
   return (
     <section className="cv-auto relative mx-auto max-w-[800px] px-6 pb-24" aria-labelledby="team-heading">
       <h2 id="team-heading" className={`text-center text-4xl font-semibold tracking-tight sm:text-5xl ${isDark ? "text-white" : "text-slate-900"}`}>
-        Design AI Digital Name Card Pages for Your Whole Team
+        Design AI Digital Name Card Pages For Your Whole Team
       </h2>
       <p className={`${p} mt-6`}>
         A single shared standard makes a business look organised. Every Aicardly account comes with its own card, so you can give key people their own page with their own contact details. An agency can give each account lead a separate link. When someone changes role or number, you edit the card instead of ordering a new print run.

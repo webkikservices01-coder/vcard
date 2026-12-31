@@ -5,7 +5,7 @@ import Logo from './ui/Logo';
 // Product facts only (no unproven user numbers or ratings).
 const stats = [
   ['10', 'Card themes'],
-  ['24/7', 'AI assistant'],
+  ['24/7', 'AI Assistant'],
   ['₹0', 'Free plan'],
 ];
 
@@ -75,9 +75,9 @@ const AuthBrandPanel = () => (
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-4xl font-extrabold leading-[1.15] tracking-tight text-white"
         >
-          The card you hand out <br /> when you mean{' '}
+          The Card You Hand Out <br /> When You Mean{' '}
           <span className="bg-gradient-to-r from-[#E70C65] via-[#ff6b9d] to-[#9F1C44] bg-clip-text text-transparent">
-            business.
+            Business.
           </span>
         </motion.h2>
 

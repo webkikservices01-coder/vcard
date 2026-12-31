@@ -36,7 +36,7 @@ export default function AiCardGuide({ onStart }) {
         works, what is free, what is not, and how to make a card that people will actually use.
       </P>
 
-      <H2>What is an AI digital business card?</H2>
+      <H2>What Is An AI Digital Business Card?</H2>
       <P>
         Think of it as a small personal web page built for one job: helping someone remember you and reach you. It holds your name, photo,
         role, short bio, services, photos and contact buttons. The person you share it with opens it in their browser. They do not have to
@@ -49,26 +49,26 @@ export default function AiCardGuide({ onStart }) {
       </P>
       <P>That is the real gap between this and a photo of your paper card sent on WhatsApp. A photo just sits there. This one responds.</P>
 
-      <H2>How to get a free AI digital business card</H2>
+      <H2>How To Get A Free AI Digital Business Card</H2>
       <P>There are three steps, and none of them need a designer.</P>
-      <H3>1. Claim your link</H3>
+      <H3>1. Claim Your Link</H3>
       <P>
         Pick the name you want in your card address. On Aicardly, your link looks like aicardly.com/your-name. Keep it short and easy to
         say on a phone call. If your own name is taken, add your profession or city. People also look for the platform as AI Cardly or
         Cardly AI, and both searches are about this same tool.
       </P>
-      <H3>2. Design it</H3>
+      <H3>2. Design It</H3>
       <P>
         Add your photo, write your bio and choose your colours. You will also enter your name, email and WhatsApp number, then confirm the
         number with a 6-digit code sent on WhatsApp. This keeps the card tied to a real person.
       </P>
-      <H3>3. Go live and share</H3>
+      <H3>3. Go Live And Share</H3>
       <P>
         Your card goes live free. Send the link to a few people, open it on a different phone, scan the QR code and see how it
         feels. No payment or bank card details are asked for at this stage.
       </P>
 
-      <H2>What does free really mean here?</H2>
+      <H2>What Does Free Really Mean Here?</H2>
       <P>
         A lot of people search for &quot;free business card AI&quot; and land on tools that mention the price only at the last step. So here
         it is upfront.
@@ -104,7 +104,7 @@ export default function AiCardGuide({ onStart }) {
         billing is also available.
       </P>
 
-      <H2>Name card design with AI: what to put on your card</H2>
+      <H2>Name Card Design With AI: What To Put On Your Card</H2>
       <P>
         People often spend an hour on colours and two minutes on the words. Try it the other way round. When you design a digital AI name
         card, the content does most of the work.
@@ -119,7 +119,7 @@ export default function AiCardGuide({ onStart }) {
       <P><B>Links that matter.</B> Website, Instagram, portfolio, map location. If a page has not been updated in two years, leave it out.</P>
       <P><B>One clear action.</B> Decide what you want the visitor to do first. Call? WhatsApp? Fill the form? Guide them towards that in your bio.</P>
 
-      <H2>Small design choices that make a big difference</H2>
+      <H2>Small Design Choices That Make A Big Difference</H2>
       <P>You do not need training to design an AI digital name card that looks good. A few simple habits are enough.</P>
       <P>
         Pick one main colour, ideally the one already in your logo or shop board. Check that the text is easy to read against the
@@ -131,7 +131,7 @@ export default function AiCardGuide({ onStart }) {
         colours.
       </P>
 
-      <H2>How to design an AI digital visiting card for your work</H2>
+      <H2>How To Design An AI Digital Visiting Card For Your Work</H2>
       <P>In India most of us still say visiting card, and the idea is the same. What changes is how each profession uses it.</P>
       <P><B>Real estate agents</B> can add photos of current properties and a WhatsApp button. When a flat is sold, swap the photo. The link stays the same.</P>
       <P>
@@ -142,7 +142,7 @@ export default function AiCardGuide({ onStart }) {
       <P><B>Shop owners</B> can print the QR code at the billing counter. A customer who liked the store can scan it and message you later about new stock.</P>
       <P><B>Sales teams</B> can give each person a separate card and see from the dashboard which ones are being opened.</P>
 
-      <H2>Visiting card design: AI or paper?</H2>
+      <H2>Visiting Card Design: AI Or Paper?</H2>
       <P>
         Paper cards are not useless. In some meetings, handing over a good card still feels right, and there is nothing wrong with that.
         The trouble starts when your details change.
@@ -157,7 +157,7 @@ export default function AiCardGuide({ onStart }) {
       </P>
       <P>Many people keep both. They print the QR code on a small batch of paper cards, so the design feels familiar and the information never goes stale.</P>
 
-      <H2>Where to share your card</H2>
+      <H2>Where To Share Your Card</H2>
       <P>Making the card takes a few minutes. Using it every day is what brings results. Start with these places:</P>
       <ul className="mt-4 list-disc space-y-1.5 pl-6" style={text2}>
         <li>WhatsApp Business profile and status</li>
@@ -172,7 +172,7 @@ export default function AiCardGuide({ onStart }) {
         to be hunting for it while someone waits.
       </P>
 
-      <H2>Mistakes to avoid</H2>
+      <H2>Mistakes To Avoid</H2>
       <P>The most common one is making the card and forgetting it. Check it once a month. Are the timings right? Is the offer still on?</P>
       <P>
         The second is leaving the AI assistant with nothing to work with. If you do not add your services, areas and working hours, it
@@ -183,7 +183,7 @@ export default function AiCardGuide({ onStart }) {
         inside&quot; will get opened far more readily than a bare link.
       </P>
 
-      <H2>Design a free AI digital business card today</H2>
+      <H2>Design A Free AI Digital Business Card Today</H2>
       <P>
         You already know most of what goes on it: your name, your number, what you do and why people come back to you. Put that down,
         choose a colour and see it live.

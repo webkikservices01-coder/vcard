@@ -143,7 +143,7 @@ const STEPS = [
 // What a plan adds to the card: shown locked while they design and after the free card is made,
 // so the next step is always "unlock it".
 const PREMIUM = [
-  { icon: Bot, title: 'AI assistant on your card', text: 'Answers your visitors 24/7 and collects their details', plan: 'Smart AI Card' },
+  { icon: Bot, title: 'AI Assistant On Your Card', text: 'Answers your visitors 24/7 and collects their details', plan: 'Smart AI Card' },
   { icon: BarChart3, title: 'Leads & analytics', text: 'See who viewed your card and tapped your links', plan: 'Smart AI Card' },
   { icon: PhoneCall, title: 'Live AI voice call', text: 'Visitors talk to your AI, it books meetings', plan: 'AI Agent Pro' },
   { icon: EyeOff, title: 'Hide Aicardly branding', text: 'Your card, only your name on it', plan: 'Smart AI Card' },
@@ -216,7 +216,7 @@ function ClaimStep({ d, slug, check, setField, setSlug, ready, onClaim }) {
         style={{ borderColor: 'var(--surface-border)', background: 'var(--surface-1)' }}
         aria-labelledby="claim-h"
       >
-        <h2 id="claim-h" className="text-center text-2xl font-bold" style={{ color: 'var(--surface-text)' }}>Claim your card link</h2>
+        <h2 id="claim-h" className="text-center text-2xl font-bold" style={{ color: 'var(--surface-text)' }}>Claim Your Card Link</h2>
         <p className="mt-1 text-center text-sm" style={{ color: 'var(--surface-text-2)' }}>This is the link you will share on WhatsApp, Instagram, email and your QR code.</p>
         <div className="mt-6 space-y-4">
           <div>

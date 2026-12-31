@@ -788,7 +788,7 @@ export function WebkikSignature(props) {
           )}
           {CARD.showQr && (
             <div style={{ padding: '24px 16px 0' }}>
-              <h2 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'QR code'}</h2>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Poppins',sans-serif", fontSize: '19px', fontWeight: '700' }}>{'QR Code'}</h2>
               <div
                 style={{
                   position: 'relative',

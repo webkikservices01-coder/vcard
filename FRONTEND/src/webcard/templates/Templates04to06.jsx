@@ -1005,7 +1005,7 @@ export function LuxeNoir(props) {
                 <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: 'italic', fontSize: '22px', color: '#C9A45C' }}>
                   {'07'}
                 </span>
-                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'QR code'}</h2>
+                <h2 style={{ margin: '0', fontFamily: "'Cormorant Garamond',serif", fontWeight: '600', fontSize: '26px' }}>{'QR Code'}</h2>
                 <span style={{ flex: '1', height: '1px', background: 'linear-gradient(90deg, rgba(201,164,92,.5), transparent)' }}></span>
               </div>
               <div
@@ -2245,7 +2245,7 @@ export function SplitHeroCorporate(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h2 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'QR code'}</h2>
+              <h2 style={{ margin: '0 0 12px', fontFamily: "'Manrope',sans-serif", fontSize: '19px', fontWeight: '800' }}>{'QR Code'}</h2>
               <div
                 style={{
                   display: 'flex',
@@ -3541,7 +3541,7 @@ export function SoftBentoWellness(props) {
           ) : null}
           {CARD.showQr ? (
             <div style={{ padding: '24px 16px 0' }}>
-              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'QR code'}</h2>
+              <h2 style={{ margin: '0 0 12px', fontSize: '19px', fontWeight: '800' }}>{'QR Code'}</h2>
               <div
                 style={{
                   display: 'flex',

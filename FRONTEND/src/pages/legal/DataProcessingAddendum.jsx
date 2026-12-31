@@ -28,7 +28,7 @@ const DataProcessingAddendum = () => (
       <li>For your own account data, Webkik is the Data Fiduciary, as described in our <Link to="/privacy-policy">Privacy Policy</Link>.</li>
     </ul>
 
-    <H2>2. What we process for you</H2>
+    <H2>2. What We Process For You</H2>
     <ul>
       <li><strong>Enquiries:</strong> name, phone, email and message that visitors send through your card.</li>
       <li>
@@ -38,7 +38,7 @@ const DataProcessingAddendum = () => (
       <li><strong>Usage:</strong> card views, link taps and QR scans.</li>
     </ul>
 
-    <H2>3. Our commitments as Processor</H2>
+    <H2>3. Our Commitments As Processor</H2>
     <ul>
       <li>Process visitor data only to provide the Service to you, and not for our own marketing or to sell it.</li>
       <li>Show visitors a notice and collect their consent before the AI processes their messages or an enquiry is sent.</li>
@@ -59,7 +59,7 @@ const DataProcessingAddendum = () => (
     </ul>
     <p>We will update this list on this page before adding a new sub-processor.</p>
 
-    <H2>5. Your responsibilities as Fiduciary</H2>
+    <H2>5. Your Responsibilities As Fiduciary</H2>
     <ul>
       <li>Use enquiries and ratings only to respond to and serve the visitor, and in line with the DPDP Act.</li>
       <li>Don't use the AI assistant, knowledge base or card to ask visitors for sensitive data you don't need (health records, ID numbers, financial details).</li>
@@ -68,7 +68,7 @@ const DataProcessingAddendum = () => (
       <li>If you are in a regulated profession (medical, legal, financial), follow your professional rules. The AI assistant is not a substitute for professional advice.</li>
     </ul>
 
-    <H2>6. Transfers outside India</H2>
+    <H2>6. Transfers Outside India</H2>
     <p>
       Some sub-processors may process data outside India. Transfers follow the DPDP Act and are not made to any country the Central
       Government has restricted.

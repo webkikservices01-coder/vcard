@@ -2,31 +2,31 @@
   "_about": "The homepage FAQ (src/pages/LandingPage.jsx). Same text as the FAQPage schema for \"/\" in public/seo-pages.json: change both together.",
   "faqs": [
     {
-      "q": "What is an AI digital business card?",
+      "q": "What Is An AI Digital Business Card?",
       "a": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
     },
     {
-      "q": "How does an NFC business card work?",
+      "q": "How Does An NFC Business Card Work?",
       "a": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
     },
     {
-      "q": "Do visitors need to install an app?",
+      "q": "Do Visitors Need To Install An App?",
       "a": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
     },
     {
-      "q": "Is there a free plan?",
+      "q": "Is There A Free Plan?",
       "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
     },
     {
-      "q": "How does the AI chat widget work?",
+      "q": "How Does The AI Chat Widget Work?",
       "a": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
     },
     {
-      "q": "Can I get a custom link like aicardly.com/yourname?",
+      "q": "Can I Get A Custom Link Like aicardly.com/yourname?",
       "a": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
     },
     {
-      "q": "Can I design a free AI digital business card on Cardly AI?",
+      "q": "Can I Design A Free AI Digital Business Card On Cardly AI?",
       "a": "If by Cardly AI you mean Aicardly, yes. You can preview your card without signing up, then create it and use it free with no time limit. The Free plan does not include the AI chatbot; for the chatbot and AI calls, choose a paid plan starting at ₹300 per month plus GST."
     }
   ]

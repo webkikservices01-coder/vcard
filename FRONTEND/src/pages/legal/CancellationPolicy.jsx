@@ -46,7 +46,7 @@ const CancellationPolicy = () => (
       any legal record-keeping requirements.
     </p>
 
-    <H2>How to Cancel</H2>
+    <H2>How To Cancel</H2>
     <p>
       Go to Dashboard → Plans and use the cancel option, or email{' '}
       <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> / call{' '}
