@@ -3,35 +3,35 @@
   "site": "https://aicardly.com",
   "pages": {
     "/": {
-      "title": "Free Aicardly Digital Business Card – Design Your Card | AI Cardly",
-      "description": "Get a free AI Cardly digital business card with Aicardly. Add your photo and bio, then share via link, QR code or NFC. No time limit or payment required.",
+      "title": "Aicardly: AI Digital Business Card & Visiting Card Maker",
+      "description": "Design an AI digital business card with QR, NFC and link sharing. Start free on Aicardly with no time limit. AI plans from ₹300/month + GST.",
       "faqs": [
         {
-          "q": "What is an AI digital business card?",
+          "q": "What Is An AI Digital Business Card?",
           "a": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
         },
         {
-          "q": "How does an NFC business card work?",
+          "q": "How Does An NFC Business Card Work?",
           "a": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
         },
         {
-          "q": "Do visitors need to install an app?",
+          "q": "Do Visitors Need To Install An App?",
           "a": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
         },
         {
-          "q": "Is there a free plan?",
+          "q": "Is There A Free Plan?",
           "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
-          "q": "How does the AI chat widget work?",
+          "q": "How Does The AI Chat Widget Work?",
           "a": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
         },
         {
-          "q": "Can I get a custom link like aicardly.com/yourname?",
+          "q": "Can I Get A Custom Link Like aicardly.com/yourname?",
           "a": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
         },
         {
-          "q": "Can I design a free AI digital business card on Cardly AI?",
+          "q": "Can I Design A Free AI Digital Business Card On Cardly AI?",
           "a": "If by Cardly AI you mean Aicardly, yes. You can preview your card without signing up, then create it and use it free with no time limit. The Free plan does not include the AI chatbot; for the chatbot and AI calls, choose a paid plan starting at ₹300 per month plus GST."
         }
       ],
@@ -104,8 +104,8 @@
               "@type": "WebPage",
               "@id": "https://aicardly.com/#webpage",
               "url": "https://aicardly.com/",
-              "name": "Free Aicardly Digital Business Card – Design Your Card | AI Cardly",
-              "description": "Get a free AI Cardly digital business card with Aicardly. Add your photo and bio, then share via link, QR code or NFC. No time limit or payment required.",
+              "name": "Aicardly: AI Digital Business Card & Visiting Card Maker",
+              "description": "Design an AI digital business card with QR, NFC and link sharing. Start free on Aicardly with no time limit. AI plans from ₹300/month + GST.",
               "inLanguage": "en-IN",
               "isPartOf": {
                 "@id": "https://aicardly.com/#website"
@@ -198,7 +198,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "What is an AI digital business card?",
+                  "name": "What Is An AI Digital Business Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
@@ -206,7 +206,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How does an NFC business card work?",
+                  "name": "How Does An NFC Business Card Work?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
@@ -214,7 +214,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Do visitors need to install an app?",
+                  "name": "Do Visitors Need To Install An App?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
@@ -222,7 +222,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is there a free plan?",
+                  "name": "Is There A Free Plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
@@ -230,7 +230,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How does the AI chat widget work?",
+                  "name": "How Does The AI Chat Widget Work?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
@@ -238,7 +238,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I get a custom link like aicardly.com/yourname?",
+                  "name": "Can I Get A Custom Link Like aicardly.com/yourname?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
@@ -246,7 +246,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I design a free AI digital business card on Cardly AI?",
+                  "name": "Can I Design A Free AI Digital Business Card On Cardly AI?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "If by Cardly AI you mean Aicardly, yes. You can preview your card without signing up, then create it and use it free with no time limit. The Free plan does not include the AI chatbot; for the chatbot and AI calls, choose a paid plan starting at ₹300 per month plus GST."
@@ -380,7 +380,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "How does the AI chat widget work?",
+                  "name": "How Does The AI Chat Widget Work?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
@@ -388,7 +388,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can the AI call visitors back?",
+                  "name": "Can The AI Call Visitors Back?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Smart AI Card includes the AI chatbot, and AI Agent Pro adds live AI voice and video calls and a WhatsApp Business bot."
@@ -396,7 +396,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Do visitors need to install an app?",
+                  "name": "Do Visitors Need To Install An App?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
@@ -404,7 +404,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I get a custom link like aicardly.com/yourname?",
+                  "name": "Can I Get A Custom Link Like aicardly.com/yourname?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
@@ -412,7 +412,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I see who viewed my card?",
+                  "name": "Can I See Who Viewed My Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Visit analytics in your dashboard show card views and the leads your card has captured."
@@ -420,7 +420,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I edit my card after sharing it?",
+                  "name": "Can I Edit My Card After Sharing It?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
@@ -433,27 +433,27 @@
       ],
       "faqs": [
         {
-          "q": "How does the AI chat widget work?",
+          "q": "How Does The AI Chat Widget Work?",
           "a": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
         },
         {
-          "q": "Can the AI call visitors back?",
+          "q": "Can The AI Call Visitors Back?",
           "a": "Smart AI Card includes the AI chatbot, and AI Agent Pro adds live AI voice and video calls and a WhatsApp Business bot."
         },
         {
-          "q": "Do visitors need to install an app?",
+          "q": "Do Visitors Need To Install An App?",
           "a": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
         },
         {
-          "q": "Can I get a custom link like aicardly.com/yourname?",
+          "q": "Can I Get A Custom Link Like aicardly.com/yourname?",
           "a": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
         },
         {
-          "q": "Can I see who viewed my card?",
+          "q": "Can I See Who Viewed My Card?",
           "a": "Yes. Visit analytics in your dashboard show card views and the leads your card has captured."
         },
         {
-          "q": "Can I edit my card after sharing it?",
+          "q": "Can I Edit My Card After Sharing It?",
           "a": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
         }
       ],
@@ -620,7 +620,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Is there a free plan?",
+                  "name": "Is There A Free Plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
@@ -628,7 +628,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How much does Aicardly cost?",
+                  "name": "How Much Does Aicardly Cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "There is a Free plan with no time limit. Paid plans: Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
@@ -636,7 +636,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is GST included in the price?",
+                  "name": "Is GST Included In The Price?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. All plan prices are plus GST."
@@ -644,7 +644,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Does the Free plan ever end?",
+                  "name": "Does The Free Plan Ever End?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. The Free plan has no time limit, so your card stays live. Choose a plan when you want the AI chatbot or AI calls."
@@ -652,7 +652,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I change my plan later?",
+                  "name": "Can I Change My Plan Later?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. You can upgrade at any time from Dashboard → Plans, and the new features activate immediately. See our Cancellation Policy for how downgrades and cancellations work."
@@ -660,7 +660,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What is your refund policy?",
+                  "name": "What Is Your Refund Policy?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Please read our Refund Policy and Cancellation Policy pages for full details before you subscribe."
@@ -673,27 +673,27 @@
       ],
       "faqs": [
         {
-          "q": "Is there a free plan?",
+          "q": "Is There A Free Plan?",
           "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
-          "q": "How much does Aicardly cost?",
+          "q": "How Much Does Aicardly Cost?",
           "a": "There is a Free plan with no time limit. Paid plans: Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
         },
         {
-          "q": "Is GST included in the price?",
+          "q": "Is GST Included In The Price?",
           "a": "No. All plan prices are plus GST."
         },
         {
-          "q": "Does the Free plan ever end?",
+          "q": "Does The Free Plan Ever End?",
           "a": "No. The Free plan has no time limit, so your card stays live. Choose a plan when you want the AI chatbot or AI calls."
         },
         {
-          "q": "Can I change my plan later?",
+          "q": "Can I Change My Plan Later?",
           "a": "Yes. You can upgrade at any time from Dashboard → Plans, and the new features activate immediately. See our Cancellation Policy for how downgrades and cancellations work."
         },
         {
-          "q": "What is your refund policy?",
+          "q": "What Is Your Refund Policy?",
           "a": "Please read our Refund Policy and Cancellation Policy pages for full details before you subscribe."
         }
       ],
@@ -704,19 +704,19 @@
       "description": "Aicardly is an AI digital business card platform built in India by Webkik Services, helping professionals share contacts and capture leads easily.",
       "faqs": [
         {
-          "q": "Is Aicardly made in India?",
+          "q": "Is Aicardly Made In India?",
           "a": "Yes. Aicardly is built and operated by Webkik Services in New Delhi, India."
         },
         {
-          "q": "Who founded Aicardly?",
+          "q": "Who Founded Aicardly?",
           "a": "Aicardly is built by Webkik Services and led by its founder, Shubham Khurana."
         },
         {
-          "q": "Who uses Aicardly?",
+          "q": "Who Uses Aicardly?",
           "a": "Founders, consultants, real estate professionals, creators, coaches, agencies, doctors and clinics, sales teams and event professionals."
         },
         {
-          "q": "What is an AI digital business card?",
+          "q": "What Is An AI Digital Business Card?",
           "a": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
         }
       ],
@@ -826,7 +826,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Is Aicardly made in India?",
+                  "name": "Is Aicardly Made In India?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Aicardly is built and operated by Webkik Services in New Delhi, India."
@@ -834,7 +834,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Who founded Aicardly?",
+                  "name": "Who Founded Aicardly?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Aicardly is built by Webkik Services and led by its founder, Shubham Khurana."
@@ -842,7 +842,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Who uses Aicardly?",
+                  "name": "Who Uses Aicardly?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Founders, consultants, real estate professionals, creators, coaches, agencies, doctors and clinics, sales teams and event professionals."
@@ -850,7 +850,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What is an AI digital business card?",
+                  "name": "What Is An AI Digital Business Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
@@ -867,15 +867,15 @@
       "description": "Need help with your digital business card? Call +91-9868698698, email supportaicardly@gmail.com or visit us in Tagore Garden, Delhi.",
       "faqs": [
         {
-          "q": "How do I contact Aicardly support?",
+          "q": "How Do I Contact Aicardly Support?",
           "a": "Call +91-9868698698 or email supportaicardly@gmail.com."
         },
         {
-          "q": "Where is Aicardly located?",
+          "q": "Where Is Aicardly Located?",
           "a": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi – 110027."
         },
         {
-          "q": "How do I delete my account?",
+          "q": "How Do I Delete My Account?",
           "a": "Use the Delete Account link in the footer, or contact support."
         }
       ],
@@ -985,7 +985,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "How do I contact Aicardly support?",
+                  "name": "How Do I Contact Aicardly Support?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Call +91-9868698698 or email supportaicardly@gmail.com."
@@ -993,7 +993,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Where is Aicardly located?",
+                  "name": "Where Is Aicardly Located?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi – 110027."
@@ -1001,7 +1001,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How do I delete my account?",
+                  "name": "How Do I Delete My Account?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Use the Delete Account link in the footer, or contact support."
@@ -1018,59 +1018,59 @@
       "description": "Answers on how NFC cards work, the Free plan, pricing, custom links and the AI chat widget. Everything to know before creating your Aicardly card.",
       "faqs": [
         {
-          "q": "What is an AI digital business card?",
+          "q": "What Is An AI Digital Business Card?",
           "a": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
         },
         {
-          "q": "How does an NFC business card work?",
+          "q": "How Does An NFC Business Card Work?",
           "a": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
         },
         {
-          "q": "Do visitors need to install an app?",
+          "q": "Do Visitors Need To Install An App?",
           "a": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
         },
         {
-          "q": "How long does it take to create a card?",
+          "q": "How Long Does It Take To Create A Card?",
           "a": "About 60 seconds. Add your name, designation, company, phone and photo, pick a theme and your card is live. You can see a live preview before you sign up."
         },
         {
-          "q": "Can I edit my card after sharing it?",
+          "q": "Can I Edit My Card After Sharing It?",
           "a": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
         },
         {
-          "q": "Is there a free plan?",
+          "q": "Is There A Free Plan?",
           "a": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
         },
         {
-          "q": "How much does Aicardly cost?",
+          "q": "How Much Does Aicardly Cost?",
           "a": "There is a Free plan with no time limit. Paid plans: Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
         },
         {
-          "q": "Is GST included in the price?",
+          "q": "Is GST Included In The Price?",
           "a": "No. All plan prices are plus GST."
         },
         {
-          "q": "How does the AI chat widget work?",
+          "q": "How Does The AI Chat Widget Work?",
           "a": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
         },
         {
-          "q": "Can I get a custom link like aicardly.com/yourname?",
+          "q": "Can I Get A Custom Link Like aicardly.com/yourname?",
           "a": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
         },
         {
-          "q": "Can I see who viewed my card?",
+          "q": "Can I See Who Viewed My Card?",
           "a": "Yes. Visit analytics in your dashboard show card views and the leads your card has captured."
         },
         {
-          "q": "Who uses Aicardly?",
+          "q": "Who Uses Aicardly?",
           "a": "Founders, consultants, real estate professionals, creators, coaches, agencies, doctors and clinics, sales teams and event professionals."
         },
         {
-          "q": "Is Aicardly made in India?",
+          "q": "Is Aicardly Made In India?",
           "a": "Yes. Aicardly is built and operated by Webkik Services in New Delhi, India."
         },
         {
-          "q": "How is my data used by the AI?",
+          "q": "How Is My Data Used By The AI?",
           "a": "See our How our AI uses data page and Data Processing Addendum for full details."
         }
       ],
@@ -1180,7 +1180,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "What is an AI digital business card?",
+                  "name": "What Is An AI Digital Business Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "It is your business card as a smart web page. You get a personal link like aicardly.com/yourname and a QR code, and it can be shared with an NFC tap too. Visitors can save your contact in one tap, message you on WhatsApp, and ask the built-in AI assistant questions about you or your business at any hour."
@@ -1188,7 +1188,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How does an NFC business card work?",
+                  "name": "How Does An NFC Business Card Work?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "The card has an NFC chip linked to your Aicardly profile. When someone taps it on their phone, your digital card opens in the browser. No app is needed, and because the chip points to your profile, you can update your details any time without reprinting."
@@ -1196,7 +1196,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Do visitors need to install an app?",
+                  "name": "Do Visitors Need To Install An App?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. Your card opens in any phone browser from a QR scan, NFC tap or link. Visitors can save your contact or message you on WhatsApp straight away."
@@ -1204,7 +1204,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How long does it take to create a card?",
+                  "name": "How Long Does It Take To Create A Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "About 60 seconds. Add your name, designation, company, phone and photo, pick a theme and your card is live. You can see a live preview before you sign up."
@@ -1212,7 +1212,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I edit my card after sharing it?",
+                  "name": "Can I Edit My Card After Sharing It?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Change your details, photo or theme whenever you want. Anyone with your link, QR code or NFC card always sees the latest version, so there is nothing to reprint."
@@ -1220,7 +1220,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is there a free plan?",
+                  "name": "Is There A Free Plan?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. The Free plan has no time limit and needs no credit card. It includes 1 card and all 10 themes (no AI chatbot). Upgrade any time for the AI chatbot and AI calls."
@@ -1228,7 +1228,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How much does Aicardly cost?",
+                  "name": "How Much Does Aicardly Cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "There is a Free plan with no time limit. Paid plans: Smart AI Card is ₹300 a month (₹2,999 a year) and AI Agent Pro is ₹500 a month (₹5,999 a year), both plus GST."
@@ -1236,7 +1236,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is GST included in the price?",
+                  "name": "Is GST Included In The Price?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. All plan prices are plus GST."
@@ -1244,7 +1244,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How does the AI chat widget work?",
+                  "name": "How Does The AI Chat Widget Work?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "You set up an AI persona with details about you and your services. When someone opens your card, the assistant answers their questions 24/7 and captures their details as a lead, so you can follow up later."
@@ -1252,7 +1252,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I get a custom link like aicardly.com/yourname?",
+                  "name": "Can I Get A Custom Link Like aicardly.com/yourname?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Every card gets a custom public link in the format aicardly.com/yourname, which you can add to your email signature, WhatsApp and social bios."
@@ -1260,7 +1260,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I see who viewed my card?",
+                  "name": "Can I See Who Viewed My Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Visit analytics in your dashboard show card views and the leads your card has captured."
@@ -1268,7 +1268,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Who uses Aicardly?",
+                  "name": "Who Uses Aicardly?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Founders, consultants, real estate professionals, creators, coaches, agencies, doctors and clinics, sales teams and event professionals."
@@ -1276,7 +1276,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is Aicardly made in India?",
+                  "name": "Is Aicardly Made In India?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Aicardly is built and operated by Webkik Services in New Delhi, India."
@@ -1284,7 +1284,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How is my data used by the AI?",
+                  "name": "How Is My Data Used By The AI?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "See our How our AI uses data page and Data Processing Addendum for full details."
@@ -2307,7 +2307,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Are Aicardly digital invites free?",
+                  "name": "Are Aicardly Digital Invites Free?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes, you can create digital invites for free."
@@ -2315,7 +2315,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can guests RSVP from the invite?",
+                  "name": "Can Guests RSVP From The Invite?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Guests RSVP from the same link and you see the responses."
@@ -2323,7 +2323,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I share the invite on WhatsApp?",
+                  "name": "Can I Share The Invite On WhatsApp?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Every invite is one link you can share on WhatsApp, SMS or social media."
@@ -2331,7 +2331,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What does the AI host do?",
+                  "name": "What Does The AI Host Do?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "It answers guests' questions about the event, such as timings and directions to the venue."
@@ -2339,7 +2339,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Which events can I create invites for?",
+                  "name": "Which Events Can I Create Invites For?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Weddings, birthdays, Diwali and other festivals, anniversaries and corporate events."
@@ -2352,27 +2352,27 @@
       ],
       "faqs": [
         {
-          "q": "Are Aicardly digital invites free?",
+          "q": "Are Aicardly Digital Invites Free?",
           "a": "Yes, you can create digital invites for free."
         },
         {
-          "q": "Can guests RSVP from the invite?",
+          "q": "Can Guests RSVP From The Invite?",
           "a": "Yes. Guests RSVP from the same link and you see the responses."
         },
         {
-          "q": "Can I share the invite on WhatsApp?",
+          "q": "Can I Share The Invite On WhatsApp?",
           "a": "Yes. Every invite is one link you can share on WhatsApp, SMS or social media."
         },
         {
-          "q": "What does the AI host do?",
+          "q": "What Does The AI Host Do?",
           "a": "It answers guests' questions about the event, such as timings and directions to the venue."
         },
         {
-          "q": "Which events can I create invites for?",
+          "q": "Which Events Can I Create Invites For?",
           "a": "Weddings, birthdays, Diwali and other festivals, anniversaries and corporate events."
         }
       ],
-      "faqHeading": "Digital Invitation Cards for Weddings, Birthdays & Festivals: FAQs"
+      "faqHeading": "Digital Invitation Cards For Weddings, Birthdays & Festivals: FAQs"
     },
     "/delete-account": {
       "title": "Delete Your Aicardly Account | Aicardly",
@@ -2383,35 +2383,35 @@
       "description": "Get a free AI Cardly digital business card with Aicardly. Add your photo and bio, then share via link, QR code or NFC. No time limit or payment required.",
       "faqs": [
         {
-          "q": "Is the AI digital business card really free?",
+          "q": "Is The AI Digital Business Card Really Free?",
           "a": "Yes. You can create your card, publish it and share it without paying or entering any bank card details, and the Free plan has no time limit. Paid plans for more features start at ₹300 a month plus GST."
         },
         {
-          "q": "Will my free card stop working after some time?",
+          "q": "Will My Free Card Stop Working After Some Time?",
           "a": "No. The Free plan has no time limit, so your card stays live. When you upgrade, your link and design stay the same and the new features switch on at once."
         },
         {
-          "q": "Do I need design skills to make a card?",
+          "q": "Do I Need Design Skills To Make A Card?",
           "a": "No. You add a photo, write a short bio and choose your colours. If you can fill in a social media profile, you can make this card."
         },
         {
-          "q": "Does the other person need an app to open my card?",
+          "q": "Does The Other Person Need An App To Open My Card?",
           "a": "No. The card opens in a normal phone browser when someone taps your link, scans your QR code or taps your NFC card."
         },
         {
-          "q": "Can I change my details after sharing the card?",
+          "q": "Can I Change My Details After Sharing The Card?",
           "a": "Yes. You can edit your details, services, photos and links from the dashboard at any time. The link stays the same and visitors always see the latest version."
         },
         {
-          "q": "What does the AI assistant on the card do?",
+          "q": "What Does The AI Assistant On The Card Do?",
           "a": "It chats with people who visit your card and answers questions using the information you have added, even when you are not available. The number of AI chats you get each month depends on your plan."
         },
         {
-          "q": "Is a digital visiting card different from a digital business card?",
+          "q": "Is A Digital Visiting Card Different From A Digital Business Card?",
           "a": "No, they are the same thing. Visiting card is the more common term in India, and some people also call it a name card. All three mean a card you share by link, QR code or NFC tap."
         }
       ],
-      "faqHeading": "Frequently asked questions",
+      "faqHeading": "Frequently Asked Questions",
       "jsonld": [
         {
           "@context": "https://schema.org",
@@ -2454,7 +2454,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Is the AI digital business card really free?",
+                  "name": "Is The AI Digital Business Card Really Free?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. You can create your card, publish it and share it without paying or entering any bank card details, and the Free plan has no time limit. Paid plans for more features start at ₹300 a month plus GST."
@@ -2462,7 +2462,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Will my free card stop working after some time?",
+                  "name": "Will My Free Card Stop Working After Some Time?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. The Free plan has no time limit, so your card stays live. When you upgrade, your link and design stay the same and the new features switch on at once."
@@ -2470,7 +2470,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Do I need design skills to make a card?",
+                  "name": "Do I Need Design Skills To Make A Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. You add a photo, write a short bio and choose your colours. If you can fill in a social media profile, you can make this card."
@@ -2478,7 +2478,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Does the other person need an app to open my card?",
+                  "name": "Does The Other Person Need An App To Open My Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. The card opens in a normal phone browser when someone taps your link, scans your QR code or taps your NFC card."
@@ -2486,7 +2486,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I change my details after sharing the card?",
+                  "name": "Can I Change My Details After Sharing The Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. You can edit your details, services, photos and links from the dashboard at any time. The link stays the same and visitors always see the latest version."
@@ -2494,7 +2494,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What does the AI assistant on the card do?",
+                  "name": "What Does The AI Assistant On The Card Do?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "It chats with people who visit your card and answers questions using the information you have added, even when you are not available. The number of AI chats you get each month depends on your plan."
@@ -2502,7 +2502,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is a digital visiting card different from a digital business card?",
+                  "name": "Is A Digital Visiting Card Different From A Digital Business Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No, they are the same thing. Visiting card is the more common term in India, and some people also call it a name card. All three mean a card you share by link, QR code or NFC tap."
@@ -2519,31 +2519,31 @@
       "description": "Buy an AI digital business card online with Aicardly. Your card chats with visitors 24/7, captures leads and shares by QR, NFC or link. Start free today.",
       "faqs": [
         {
-          "q": "Can I buy an AI digital business card online without any app?",
+          "q": "Can I Buy An AI Digital Business Card Online Without Any App?",
           "a": "Yes. You sign up and build your Aicardly card in the browser, and the people you share it with open it in their browser too. Nobody has to install anything."
         },
         {
-          "q": "How long does it take to set up my card?",
+          "q": "How Long Does It Take To Set Up My Card?",
           "a": "Signing up takes under a minute. Most people have a working card with their photo, services and AI persona ready in 10 to 15 minutes. You can keep adding to it later."
         },
         {
-          "q": "What languages does the AI assistant reply in?",
+          "q": "What Languages Does The AI Assistant Reply In?",
           "a": "The assistant answers in English, Hindi and Hinglish, so visitors can type the way they normally talk."
         },
         {
-          "q": "Can I change my details after I've shared the card?",
+          "q": "Can I Change My Details After I've Shared The Card?",
           "a": "Yes, as many times as you like. Edit anything from your dashboard and the change shows up instantly for everyone who has your link or QR code."
         },
         {
-          "q": "Is there a free plan before I pay?",
+          "q": "Is There A Free Plan Before I Pay?",
           "a": "Yes. The Free plan gives you 1 card and all 10 themes, with no time limit and no credit card. Upgrade any time for the AI chatbot and AI calls."
         },
         {
-          "q": "Are the prices inclusive of GST?",
+          "q": "Are The Prices Inclusive Of GST?",
           "a": "No. Plans start at ₹300 a month plus GST. You get a proper GST invoice with every payment."
         },
         {
-          "q": "Is my visitors' data safe?",
+          "q": "Is My Visitors' Data Safe?",
           "a": "Visitors give consent before they chat or send an enquiry, the platform is designed for India's DPDP Act, and Aicardly does not sell user data."
         }
       ],
@@ -2676,7 +2676,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Can I buy an AI digital business card online without any app?",
+                  "name": "Can I Buy An AI Digital Business Card Online Without Any App?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. You sign up and build your Aicardly card in the browser, and the people you share it with open it in their browser too. Nobody has to install anything."
@@ -2684,7 +2684,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How long does it take to set up my card?",
+                  "name": "How Long Does It Take To Set Up My Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Signing up takes under a minute. Most people have a working card with their photo, services and AI persona ready in 10 to 15 minutes. You can keep adding to it later."
@@ -2692,7 +2692,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What languages does the AI assistant reply in?",
+                  "name": "What Languages Does The AI Assistant Reply In?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "The assistant answers in English, Hindi and Hinglish, so visitors can type the way they normally talk."
@@ -2700,7 +2700,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I change my details after I've shared the card?",
+                  "name": "Can I Change My Details After I've Shared The Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes, as many times as you like. Edit anything from your dashboard and the change shows up instantly for everyone who has your link or QR code."
@@ -2708,7 +2708,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is there a free plan before I pay?",
+                  "name": "Is There A Free Plan Before I Pay?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. The Free plan gives you 1 card and all 10 themes, with no time limit and no credit card. Upgrade any time for the AI chatbot and AI calls."
@@ -2716,7 +2716,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Are the prices inclusive of GST?",
+                  "name": "Are The Prices Inclusive Of GST?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. Plans start at ₹300 a month plus GST. You get a proper GST invoice with every payment."
@@ -2724,7 +2724,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is my visitors' data safe?",
+                  "name": "Is My Visitors' Data Safe?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Visitors give consent before they chat or send an enquiry, the platform is designed for India's DPDP Act, and Aicardly does not sell user data."
@@ -2741,31 +2741,31 @@
       "description": "Buy an AI smart NFC card online from Aicardly. One tap opens your profile, the AI answers visitors 24/7 and you track every lead. Plans from ₹300/month.",
       "faqs": [
         {
-          "q": "Does the other person need an app to read my AI smart NFC card?",
+          "q": "Does The Other Person Need An App To Read My AI Smart NFC Card?",
           "a": "No. Their phone reads the card and opens your Aicardly profile in the browser. No download, no sign-up."
         },
         {
-          "q": "Will my NFC card work with iPhones?",
+          "q": "Will My NFC Card Work With iPhones?",
           "a": "Yes. iPhone XR, XS and newer models read NFC tags in the background without an app. Older iPhones can scan your QR code instead."
         },
         {
-          "q": "What if my details change after I get the card?",
+          "q": "What If My Details Change After I Get The Card?",
           "a": "Just update them in your Aicardly dashboard. The chip only holds your link, so the next tap shows your new details. No reprinting."
         },
         {
-          "q": "Can I use an NFC card I already own?",
+          "q": "Can I Use An NFC Card I Already Own?",
           "a": "Yes. You can write your Aicardly link to any NFC card, sticker or key tag using a free NFC writer app."
         },
         {
-          "q": "How long does the metal NFC card take to arrive?",
+          "q": "How Long Does The Metal NFC Card Take To Arrive?",
           "a": "Delivery usually takes 5 to 7 working days from design approval, anywhere in India. Remote areas and public holidays can add a few days."
         },
         {
-          "q": "What happens if the chip stops working?",
+          "q": "What Happens If The Chip Stops Working?",
           "a": "If the chip doesn't open your card within 30 days of delivery, Aicardly replaces it free of cost."
         },
         {
-          "q": "Can I try it before buying?",
+          "q": "Can I Try It Before Buying?",
           "a": "Yes. The Free plan gives you 1 card and all 10 themes with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans."
         }
       ],
@@ -2898,7 +2898,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Does the other person need an app to read my AI smart NFC card?",
+                  "name": "Does The Other Person Need An App To Read My AI Smart NFC Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. Their phone reads the card and opens your Aicardly profile in the browser. No download, no sign-up."
@@ -2906,7 +2906,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Will my NFC card work with iPhones?",
+                  "name": "Will My NFC Card Work With iPhones?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. iPhone XR, XS and newer models read NFC tags in the background without an app. Older iPhones can scan your QR code instead."
@@ -2914,7 +2914,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What if my details change after I get the card?",
+                  "name": "What If My Details Change After I Get The Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Just update them in your Aicardly dashboard. The chip only holds your link, so the next tap shows your new details. No reprinting."
@@ -2922,7 +2922,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I use an NFC card I already own?",
+                  "name": "Can I Use An NFC Card I Already Own?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. You can write your Aicardly link to any NFC card, sticker or key tag using a free NFC writer app."
@@ -2930,7 +2930,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How long does the metal NFC card take to arrive?",
+                  "name": "How Long Does The Metal NFC Card Take To Arrive?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Delivery usually takes 5 to 7 working days from design approval, anywhere in India. Remote areas and public holidays can add a few days."
@@ -2938,7 +2938,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What happens if the chip stops working?",
+                  "name": "What Happens If The Chip Stops Working?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "If the chip doesn't open your card within 30 days of delivery, Aicardly replaces it free of cost."
@@ -2946,7 +2946,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I try it before buying?",
+                  "name": "Can I Try It Before Buying?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. The Free plan gives you 1 card and all 10 themes with no time limit, and you don't need a credit card. The AI chatbot comes with the paid plans."
@@ -2963,31 +2963,31 @@
       "description": "Buy a smart digital contactless card online with Aicardly. Share by tap, QR or WhatsApp, let AI answer leads 24/7 and track every view. Free plan available.",
       "faqs": [
         {
-          "q": "What is a smart digital contactless card?",
+          "q": "What Is A Smart Digital Contactless Card?",
           "a": "It's a digital business card that people can open by NFC tap, QR scan or link, with no app needed. The \"smart\" part is the AI assistant, lead capture and analytics built into your Aicardly card."
         },
         {
-          "q": "Do I need a physical card to use it?",
+          "q": "Do I Need A Physical Card To Use It?",
           "a": "No. You can share only by QR code, WhatsApp and link. A physical NFC card is optional."
         },
         {
-          "q": "Can my whole team get cards?",
+          "q": "Can My Whole Team Get Cards?",
           "a": "Yes. Every plan has 1 card per account, so each team member makes their own account and card, on the Free plan or any paid plan."
         },
         {
-          "q": "How do I know if people opened my card?",
+          "q": "How Do I Know If People Opened My Card?",
           "a": "Your dashboard shows card views and link taps, and the enquiry form sends you an email alert every time someone fills it."
         },
         {
-          "q": "Can I print my QR code on flyers and standees?",
+          "q": "Can I Print My QR Code On Flyers And Standees?",
           "a": "Yes. The QR code points to your card link, so it keeps working even after you update your details."
         },
         {
-          "q": "Does my card appear on Google?",
+          "q": "Does My Card Appear On Google?",
           "a": "It can. Aicardly cards can show up in search results, and you can turn search indexing off any time if you'd rather keep it private."
         },
         {
-          "q": "What payment methods can I use?",
+          "q": "What Payment Methods Can I Use?",
           "a": "UPI, debit or credit card and net banking, through Cashfree. You receive a GST invoice for every payment."
         }
       ],
@@ -3120,7 +3120,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "What is a smart digital contactless card?",
+                  "name": "What Is A Smart Digital Contactless Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "It's a digital business card that people can open by NFC tap, QR scan or link, with no app needed. The \"smart\" part is the AI assistant, lead capture and analytics built into your Aicardly card."
@@ -3128,7 +3128,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Do I need a physical card to use it?",
+                  "name": "Do I Need A Physical Card To Use It?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. You can share only by QR code, WhatsApp and link. A physical NFC card is optional."
@@ -3136,7 +3136,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can my whole team get cards?",
+                  "name": "Can My Whole Team Get Cards?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Every plan has 1 card per account, so each team member makes their own account and card, on the Free plan or any paid plan."
@@ -3144,7 +3144,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How do I know if people opened my card?",
+                  "name": "How Do I Know If People Opened My Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Your dashboard shows card views and link taps, and the enquiry form sends you an email alert every time someone fills it."
@@ -3152,7 +3152,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I print my QR code on flyers and standees?",
+                  "name": "Can I Print My QR Code On Flyers And Standees?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. The QR code points to your card link, so it keeps working even after you update your details."
@@ -3160,7 +3160,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Does my card appear on Google?",
+                  "name": "Does My Card Appear On Google?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "It can. Aicardly cards can show up in search results, and you can turn search indexing off any time if you'd rather keep it private."
@@ -3168,7 +3168,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "What payment methods can I use?",
+                  "name": "What Payment Methods Can I Use?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "UPI, debit or credit card and net banking, through Cashfree. You receive a GST invoice for every payment."
@@ -3185,31 +3185,31 @@
       "description": "Buy an NFC digital contactless card online from Aicardly. Tap to share your profile, update details anytime, capture leads with AI. Plans from ₹300/month.",
       "faqs": [
         {
-          "q": "Does an NFC digital contactless card need a battery or charging?",
+          "q": "Does An NFC Digital Contactless Card Need A Battery Or Charging?",
           "a": "No. The chip has no battery. The other person's phone powers it for a moment when they tap."
         },
         {
-          "q": "Which phones can read my NFC card?",
+          "q": "Which Phones Can Read My NFC Card?",
           "a": "Most Android phones with NFC switched on, and iPhone XR, XS and newer. Anyone else can scan your QR code."
         },
         {
-          "q": "If I change my number, do I need a new card?",
+          "q": "If I Change My Number, Do I Need A New Card?",
           "a": "No. The card only holds your Aicardly link. Update your number in the dashboard and every future tap shows the new one."
         },
         {
-          "q": "How much does the NFC digital contactless card cost?",
+          "q": "How Much Does The NFC Digital Contactless Card Cost?",
           "a": "There is a Free plan, and paid plans start at ₹300 a month plus GST."
         },
         {
-          "q": "Do you deliver outside India?",
+          "q": "Do You Deliver Outside India?",
           "a": "Not at the moment. Physical cards ship to addresses anywhere in India."
         },
         {
-          "q": "Can I cancel my metal card order?",
+          "q": "Can I Cancel My Metal Card Order?",
           "a": "Yes, if you cancel before engraving starts you get a full refund. Once engraving begins, the order can't be cancelled because the card carries your name and logo."
         },
         {
-          "q": "Can I use the card without the AI features?",
+          "q": "Can I Use The Card Without The AI Features?",
           "a": "Yes. The AI assistant is there if you want it, but your card works perfectly well as a tap-to-share contact profile too."
         }
       ],
@@ -3342,7 +3342,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Does an NFC digital contactless card need a battery or charging?",
+                  "name": "Does An NFC Digital Contactless Card Need A Battery Or Charging?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. The chip has no battery. The other person's phone powers it for a moment when they tap."
@@ -3350,7 +3350,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Which phones can read my NFC card?",
+                  "name": "Which Phones Can Read My NFC Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Most Android phones with NFC switched on, and iPhone XR, XS and newer. Anyone else can scan your QR code."
@@ -3358,7 +3358,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "If I change my number, do I need a new card?",
+                  "name": "If I Change My Number, Do I Need A New Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. The card only holds your Aicardly link. Update your number in the dashboard and every future tap shows the new one."
@@ -3366,7 +3366,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How much does the NFC digital contactless card cost?",
+                  "name": "How Much Does The NFC Digital Contactless Card Cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "There is a Free plan, and paid plans start at ₹300 a month plus GST."
@@ -3374,7 +3374,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Do you deliver outside India?",
+                  "name": "Do You Deliver Outside India?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Not at the moment. Physical cards ship to addresses anywhere in India."
@@ -3382,7 +3382,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I cancel my metal card order?",
+                  "name": "Can I Cancel My Metal Card Order?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes, if you cancel before engraving starts you get a full refund. Once engraving begins, the order can't be cancelled because the card carries your name and logo."
@@ -3390,7 +3390,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I use the card without the AI features?",
+                  "name": "Can I Use The Card Without The AI Features?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. The AI assistant is there if you want it, but your card works perfectly well as a tap-to-share contact profile too."
@@ -3407,35 +3407,35 @@
       "description": "Buy NFC, AI and smart contactless digital business cards in Tagore Garden from Aicardly. Local Delhi team, tap-to-share, AI lead replies. Try free 24 hrs.",
       "faqs": [
         {
-          "q": "Where is Aicardly located in Tagore Garden?",
+          "q": "Where Is Aicardly Located In Tagore Garden?",
           "a": "Our office is at WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi 110027. Call or WhatsApp +91-9868698698, Monday to Saturday, 10 AM to 7 PM."
         },
         {
-          "q": "How fast can I get an NFC digital business card in Tagore Garden?",
+          "q": "How Fast Can I Get An NFC Digital Business Card In Tagore Garden?",
           "a": "Your digital profile goes live as soon as you sign up and set it up. The metal NFC card usually arrives in 5 to 7 working days after you approve the design."
         },
         {
-          "q": "Can the AI on my card reply in Hindi?",
+          "q": "Can The AI On My Card Reply In Hindi?",
           "a": "Yes. It answers in English, Hindi and Hinglish, so your customers can type the way they usually do."
         },
         {
-          "q": "I run a small shop. Which plan is enough?",
+          "q": "I Run A Small Shop. Which Plan Is Enough?",
           "a": "For most single shops, Smart AI Card at ₹300 a month plus GST is enough. It gives you your card with an AI chatbot (25 chats a month), a QR code, lead form and analytics. Start on the Free plan, and upgrade any time from your dashboard."
         },
         {
-          "q": "Do my customers need to download an app?",
+          "q": "Do My Customers Need To Download An App?",
           "a": "No. Your card opens in their phone browser after a tap, scan or link click."
         },
         {
-          "q": "Can I give cards to my staff too?",
+          "q": "Can I Give Cards To My Staff Too?",
           "a": "Yes. Every plan has 1 card per account, so each staff member makes their own account and card."
         },
         {
-          "q": "Can I print the QR code on my shop board and bills?",
+          "q": "Can I Print The QR Code On My Shop Board And Bills?",
           "a": "Yes. The QR code always points to your latest profile, so it keeps working even when your details change."
         }
       ],
-      "faqHeading": "NFC Digital Business Card in Tagore Garden: FAQs",
+      "faqHeading": "NFC Digital Business Card In Tagore Garden: FAQs",
       "jsonld": [
         {
           "@context": "https://schema.org",
@@ -3637,7 +3637,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Where is Aicardly located in Tagore Garden?",
+                  "name": "Where Is Aicardly Located In Tagore Garden?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Our office is at WZ-52, 2nd Floor, Above Shubham Band, Tagore Garden, Delhi 110027. Call or WhatsApp +91-9868698698, Monday to Saturday, 10 AM to 7 PM."
@@ -3645,7 +3645,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How fast can I get an NFC digital business card in Tagore Garden?",
+                  "name": "How Fast Can I Get An NFC Digital Business Card In Tagore Garden?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Your digital profile goes live as soon as you sign up and set it up. The metal NFC card usually arrives in 5 to 7 working days after you approve the design."
@@ -3653,7 +3653,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can the AI on my card reply in Hindi?",
+                  "name": "Can The AI On My Card Reply In Hindi?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. It answers in English, Hindi and Hinglish, so your customers can type the way they usually do."
@@ -3661,7 +3661,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "I run a small shop. Which plan is enough?",
+                  "name": "I Run A Small Shop. Which Plan Is Enough?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "For most single shops, Smart AI Card at ₹300 a month plus GST is enough. It gives you your card with an AI chatbot (25 chats a month), a QR code, lead form and analytics. Start on the Free plan, and upgrade any time from your dashboard."
@@ -3669,7 +3669,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Do my customers need to download an app?",
+                  "name": "Do My Customers Need To Download An App?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. Your card opens in their phone browser after a tap, scan or link click."
@@ -3677,7 +3677,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I give cards to my staff too?",
+                  "name": "Can I Give Cards To My Staff Too?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Every plan has 1 card per account, so each staff member makes their own account and card."
@@ -3685,7 +3685,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I print the QR code on my shop board and bills?",
+                  "name": "Can I Print The QR Code On My Shop Board And Bills?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. The QR code always points to your latest profile, so it keeps working even when your details change."
@@ -3702,35 +3702,35 @@
       "description": "Buy NFC contactless, AI smart NFC and digital business cards in West Delhi from Aicardly. Tap to share, AI replies to leads 24/7. Free plan available.",
       "faqs": [
         {
-          "q": "Which areas in West Delhi do you serve?",
+          "q": "Which Areas In West Delhi Do You Serve?",
           "a": "All of West Delhi, including Rajouri Garden, Janakpuri, Punjabi Bagh, Tilak Nagar, Subhash Nagar, Kirti Nagar, Vikaspuri, Paschim Vihar and Uttam Nagar. The digital card works anywhere, and physical cards ship across India."
         },
         {
-          "q": "How long does delivery of the metal NFC card take in West Delhi?",
+          "q": "How Long Does Delivery Of The Metal NFC Card Take In West Delhi?",
           "a": "Usually 5 to 7 working days after you approve the design. You get tracking details on WhatsApp or email."
         },
         {
-          "q": "Is the AI digital business card useful for a small shop?",
+          "q": "Is The AI Digital Business Card Useful For A Small Shop?",
           "a": "Yes. Even a single shop gets value from the AI answering basic questions like timings, prices and location while you're busy with customers."
         },
         {
-          "q": "Can my customers open the card without NFC on their phone?",
+          "q": "Can My Customers Open The Card Without NFC On Their Phone?",
           "a": "Yes. They can scan your QR code or open your link on WhatsApp. The NFC tap is just one of the options."
         },
         {
-          "q": "Can I add my catalogue or price list?",
+          "q": "Can I Add My Catalogue Or Price List?",
           "a": "Yes. Add products and services with prices, or upload brochures and PDFs to your card."
         },
         {
-          "q": "Does the Free plan ever end?",
+          "q": "Does The Free Plan Ever End?",
           "a": "No. The Free plan has no time limit, and nothing is ever charged automatically because no card details are needed."
         },
         {
-          "q": "Can I hide the Aicardly branding on my card?",
+          "q": "Can I Hide The Aicardly Branding On My Card?",
           "a": "Yes. Aicardly branding is hidden on the Smart AI Card and AI Agent Pro plans."
         }
       ],
-      "faqHeading": "NFC Digital Contactless Card in West Delhi: FAQs",
+      "faqHeading": "NFC Digital Contactless Card In West Delhi: FAQs",
       "jsonld": [
         {
           "@context": "https://schema.org",
@@ -3988,7 +3988,7 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Which areas in West Delhi do you serve?",
+                  "name": "Which Areas In West Delhi Do You Serve?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "All of West Delhi, including Rajouri Garden, Janakpuri, Punjabi Bagh, Tilak Nagar, Subhash Nagar, Kirti Nagar, Vikaspuri, Paschim Vihar and Uttam Nagar. The digital card works anywhere, and physical cards ship across India."
@@ -3996,7 +3996,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "How long does delivery of the metal NFC card take in West Delhi?",
+                  "name": "How Long Does Delivery Of The Metal NFC Card Take In West Delhi?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Usually 5 to 7 working days after you approve the design. You get tracking details on WhatsApp or email."
@@ -4004,7 +4004,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Is the AI digital business card useful for a small shop?",
+                  "name": "Is The AI Digital Business Card Useful For A Small Shop?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Even a single shop gets value from the AI answering basic questions like timings, prices and location while you're busy with customers."
@@ -4012,7 +4012,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can my customers open the card without NFC on their phone?",
+                  "name": "Can My Customers Open The Card Without NFC On Their Phone?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. They can scan your QR code or open your link on WhatsApp. The NFC tap is just one of the options."
@@ -4020,7 +4020,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I add my catalogue or price list?",
+                  "name": "Can I Add My Catalogue Or Price List?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Add products and services with prices, or upload brochures and PDFs to your card."
@@ -4028,7 +4028,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Does the Free plan ever end?",
+                  "name": "Does The Free Plan Ever End?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. The Free plan has no time limit, and nothing is ever charged automatically because no card details are needed."
@@ -4036,7 +4036,7 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can I hide the Aicardly branding on my card?",
+                  "name": "Can I Hide The Aicardly Branding On My Card?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Aicardly branding is hidden on the Smart AI Card and AI Agent Pro plans."
